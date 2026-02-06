@@ -1,0 +1,158 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  XIcon,
+  PlayIcon,
+  BuildingIcon,
+} from "lucide-react";
+import {
+  HyvaraDemoStepper,
+  demoSteps,
+} from "@/polymet/components/hyvara-demo-stepper";
+import { HyvaraDemoStepIngestion } from "@/polymet/components/hyvara-demo-step-ingestion";
+import { HyvaraDemoStepProblem } from "@/polymet/components/hyvara-demo-step-problem";
+import { HyvaraDemoStepOwnership } from "@/polymet/components/hyvara-demo-step-ownership";
+import { HyvaraDemoStepTrust } from "@/polymet/components/hyvara-demo-step-trust";
+import { HyvaraDemoStepDecision } from "@/polymet/components/hyvara-demo-step-decision";
+import { HyvaraDemoStepConnection } from "@/polymet/components/hyvara-demo-step-connection";
+import { HyvaraDemoStepMemory } from "@/polymet/components/hyvara-demo-step-memory";
+import { HyvaraDemoStepPortfolio } from "@/polymet/components/hyvara-demo-step-portfolio";
+import { HyvaraDemoStepValueRecap } from "@/polymet/components/hyvara-demo-step-value-recap";
+
+export function HyvaraDemoBrand() {
+  const [currentStep, setCurrentStep] = useState(0);
+
+  const renderStep = () => {
+    switch (currentStep) {
+      case 0:
+        return <HyvaraDemoStepProblem userRole="brand" />;
+      case 1:
+        return <HyvaraDemoStepOwnership />;
+      case 2:
+        return <HyvaraDemoStepIngestion />;
+      case 3:
+        return <HyvaraDemoStepTrust />;
+      case 4:
+        return <HyvaraDemoStepDecision />;
+      case 5:
+        return <HyvaraDemoStepConnection />;
+      case 6:
+        return <HyvaraDemoStepMemory />;
+      case 7:
+        return <HyvaraDemoStepPortfolio />;
+      case 8:
+        return <HyvaraDemoStepValueRecap />;
+      default:
+        return null;
+    }
+  };
+
+  const handleNext = () => {
+    if (currentStep < demoSteps.length - 1) {
+      setCurrentStep(currentStep + 1);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  const handlePrevious = () => {
+    if (currentStep > 0) {
+      setCurrentStep(currentStep - 1);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  const handleStepClick = (step: number) => {
+    setCurrentStep(step);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-950">
+      {/* Demo Mode Header */}
+      <div className="sticky top-0 z-50 bg-slate-900/95 backdrop-blur-sm border-b border-slate-800">
+        <div className="max-w-7xl mx-auto px-6 py-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-4">
+              <Link to="/demo">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="text-slate-400 hover:text-white hover:bg-slate-800"
+                >
+                  <XIcon className="w-4 h-4 mr-2" />
+                  Exit Demo
+                </Button>
+              </Link>
+              <div className="h-6 w-px bg-slate-800" />
+              <Badge className="bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 text-white border-0 shadow-sm shadow-orange-500/20">
+                <PlayIcon className="w-3 h-3 mr-1" />
+                Demo Mode
+              </Badge>
+              <span className="text-sm text-slate-400">
+                Read-only experience • Sample data
+              </span>
+            </div>
+            <div className="flex items-center gap-2 px-3 py-1.5 bg-slate-800/50 border border-slate-700 rounded-lg">
+              <BuildingIcon className="w-4 h-4 text-orange-400" />
+              <span className="text-sm font-medium text-white">
+                Brand Account Executive
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Demo Content */}
+      <div className="max-w-7xl mx-auto px-6 py-8">
+        {/* Progress Stepper */}
+        <div className="mb-12">
+          <HyvaraDemoStepper
+            currentStep={currentStep}
+            onStepClick={handleStepClick}
+          />
+        </div>
+
+        {/* Step Content */}
+        <div className="mb-8">{renderStep()}</div>
+
+        {/* Navigation */}
+        <div className="flex items-center justify-between pt-8 border-t border-slate-800">
+          <Button
+            onClick={handlePrevious}
+            disabled={currentStep === 0}
+            variant="outline"
+            className="border-slate-700 text-slate-300 hover:bg-slate-800 disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            <ArrowLeftIcon className="w-4 h-4 mr-2" />
+            Previous
+          </Button>
+
+          <div className="text-sm text-slate-500">
+            Step {currentStep + 1} of {demoSteps.length}
+          </div>
+
+          {currentStep < demoSteps.length - 1 ? (
+            <Button
+              onClick={handleNext}
+              className="bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 hover:from-orange-600 hover:via-amber-600 hover:to-orange-700 shadow-sm shadow-orange-500/20"
+            >
+              Next
+              <ArrowRightIcon className="w-4 h-4 ml-2" />
+            </Button>
+          ) : (
+            <Link to="/demo">
+              <Button className="bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 hover:from-orange-600 hover:via-amber-600 hover:to-orange-700 shadow-sm shadow-orange-500/20">
+                Finish Demo
+                <ArrowRightIcon className="w-4 h-4 ml-2" />
+              </Button>
+            </Link>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
