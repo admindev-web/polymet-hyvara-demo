@@ -21,13 +21,13 @@ import { HyvaraDemoStepTrust } from "@/polymet/components/hyvara-demo-step-trust
 import { HyvaraDemoStepDecisionPartner } from "@/polymet/components/hyvara-demo-step-decision-partner";
 import { HyvaraDemoStepConnectionPartner } from "@/polymet/components/hyvara-demo-step-connection-partner";
 import { HyvaraDemoStepPortfolio } from "@/polymet/components/hyvara-demo-step-portfolio";
-import { HyvaraDemoStepValueRecap } from "@/polymet/components/hyvara-demo-step-value-recap";
 
 // Polymet usage anchor - ensures static analysis detects component usage
 const _polymetUsageAnchor = HyvaraDemoStepConnectionPartner;
 
-// Partner-specific steps (excluding Memory at position 6)
-const partnerDemoSteps: DemoStep[] = demoSteps.filter((step) => step.id !== 6);
+// Partner-specific steps (excluding Memory at position 6 and Recap at position 8)
+// Partner flow ends at "The Partner Advantage" (step 7)
+const partnerDemoSteps: DemoStep[] = demoSteps.filter((step) => step.id !== 6 && step.id !== 8);
 
 export function HyvaraDemoPartner() {
   const [currentStep, setCurrentStep] = useState(0);
@@ -58,8 +58,6 @@ export function HyvaraDemoPartner() {
         return <HyvaraDemoStepConnectionPartner />;
       case 6:
         return <HyvaraDemoStepPortfolio />;
-      case 7:
-        return <HyvaraDemoStepValueRecap />;
       default:
         return null;
     }
@@ -171,9 +169,9 @@ export function HyvaraDemoPartner() {
                 <ArrowRightIcon className="w-4 h-4 ml-2" />
               </Button>
             ) : (
-              <Link to="/demo">
+              <Link to="/partner/dashboard">
                 <Button className="bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 hover:from-orange-600 hover:via-amber-600 hover:to-orange-700 shadow-sm shadow-orange-500/20">
-                  Finish Demo
+                  Return to Dashboard
                   <ArrowRightIcon className="w-4 h-4 ml-2" />
                 </Button>
               </Link>
