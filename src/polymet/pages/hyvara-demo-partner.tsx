@@ -26,6 +26,10 @@ import { HyvaraDemoStepValueRecap } from "@/polymet/components/hyvara-demo-step-
 export function HyvaraDemoPartner() {
   const [currentStep, setCurrentStep] = useState(0);
 
+  const handleDecisionAction = () => {
+    handleNext();
+  };
+
   const renderStep = () => {
     switch (currentStep) {
       case 0:
@@ -37,7 +41,13 @@ export function HyvaraDemoPartner() {
       case 3:
         return <HyvaraDemoStepTrust role="partner" />;
       case 4:
-        return <HyvaraDemoStepDecisionPartner />;
+        return (
+          <HyvaraDemoStepDecisionPartner
+            onActivateNow={handleDecisionAction}
+            onParallelPlays={handleDecisionAction}
+            onWarmUp={handleDecisionAction}
+          />
+        );
       case 5:
         return <HyvaraPartnerConnectionStep />;
       case 6:
@@ -130,39 +140,61 @@ export function HyvaraDemoPartner() {
         {/* Step Content */}
         <div className="mb-8">{renderStep()}</div>
 
-        {/* Navigation */}
-        <div className="flex items-center justify-between pt-8 border-t border-border">
-          <Button
-            onClick={handlePrevious}
-            disabled={currentStep === 0}
-            variant="outline"
-            className="border-border bg-card text-foreground hover:bg-popover hover:text-foreground hover:border-border disabled:opacity-30 disabled:cursor-not-allowed"
-          >
-            <ArrowLeftIcon className="w-4 h-4 mr-2" />
-            Previous
-          </Button>
-
-          <div className="text-sm text-muted-foreground">
-            Step {currentStep + 1} of {demoSteps.length}
-          </div>
-
-          {currentStep < demoSteps.length - 1 ? (
+        {/* Navigation - Hidden for Decision step */}
+        {currentStep !== 4 && (
+          <div className="flex items-center justify-between pt-8 border-t border-border">
             <Button
-              onClick={handleNext}
-              className="bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 hover:from-orange-600 hover:via-amber-600 hover:to-orange-700 shadow-sm shadow-orange-500/20"
+              onClick={handlePrevious}
+              disabled={currentStep === 0}
+              variant="outline"
+              className="border-border bg-card text-foreground hover:bg-popover hover:text-foreground hover:border-border disabled:opacity-30 disabled:cursor-not-allowed"
             >
-              {currentStep === 4 ? "Confirm Focus → Connection" : "Next"}
-              <ArrowRightIcon className="w-4 h-4 ml-2" />
+              <ArrowLeftIcon className="w-4 h-4 mr-2" />
+              Previous
             </Button>
-          ) : (
-            <Link to="/demo">
-              <Button className="bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 hover:from-orange-600 hover:via-amber-600 hover:to-orange-700 shadow-sm shadow-orange-500/20">
-                Finish Demo
+
+            <div className="text-sm text-muted-foreground">
+              Step {currentStep + 1} of {demoSteps.length}
+            </div>
+
+            {currentStep < demoSteps.length - 1 ? (
+              <Button
+                onClick={handleNext}
+                className="bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 hover:from-orange-600 hover:via-amber-600 hover:to-orange-700 shadow-sm shadow-orange-500/20"
+              >
+                Next
                 <ArrowRightIcon className="w-4 h-4 ml-2" />
               </Button>
-            </Link>
-          )}
-        </div>
+            ) : (
+              <Link to="/demo">
+                <Button className="bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 hover:from-orange-600 hover:via-amber-600 hover:to-orange-700 shadow-sm shadow-orange-500/20">
+                  Finish Demo
+                  <ArrowRightIcon className="w-4 h-4 ml-2" />
+                </Button>
+              </Link>
+            )}
+          </div>
+        )}
+
+        {/* Decision Step - Previous Only */}
+        {currentStep === 4 && (
+          <div className="flex items-center justify-between pt-8 border-t border-border">
+            <Button
+              onClick={handlePrevious}
+              variant="outline"
+              className="border-border bg-card text-foreground hover:bg-popover hover:text-foreground hover:border-border"
+            >
+              <ArrowLeftIcon className="w-4 h-4 mr-2" />
+              Previous
+            </Button>
+
+            <div className="text-sm text-muted-foreground">
+              Step {currentStep + 1} of {demoSteps.length}
+            </div>
+
+            <div className="w-[100px]" />
+          </div>
+        )}
       </div>
     </div>
   );

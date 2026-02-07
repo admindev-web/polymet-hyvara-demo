@@ -1,4 +1,5 @@
-import { SparklesIcon, ZapIcon, ThermometerIcon, CheckCircleIcon, ShieldCheckIcon, AwardIcon, UsersIcon } from "lucide-react";
+import { SparklesIcon, ZapIcon, ThermometerIcon, CheckCircleIcon, ShieldCheckIcon, AwardIcon, UsersIcon, ArrowRightIcon } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 interface ActivationOpportunity {
   customer: string;
@@ -66,7 +67,17 @@ const warmUpOpportunities = [
   },
 ];
 
-export function HyvaraDemoStepDecisionPartner() {
+interface HyvaraDemoStepDecisionPartnerProps {
+  onActivateNow?: () => void;
+  onParallelPlays?: () => void;
+  onWarmUp?: () => void;
+}
+
+export function HyvaraDemoStepDecisionPartner({
+  onActivateNow,
+  onParallelPlays,
+  onWarmUp,
+}: HyvaraDemoStepDecisionPartnerProps = {}) {
   return (
     <div className="space-y-12">
       {/* Header */}
@@ -137,6 +148,20 @@ export function HyvaraDemoStepDecisionPartner() {
               </div>
             ))}
           </div>
+
+          {/* Section Action */}
+          <div className="pt-4 space-y-2">
+            <Button
+              onClick={onActivateNow}
+              className="w-full bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 hover:from-orange-600 hover:via-amber-600 hover:to-orange-700 text-white shadow-lg shadow-orange-500/20"
+            >
+              Start Activation
+              <ArrowRightIcon className="w-4 h-4 ml-2" />
+            </Button>
+            <p className="text-xs text-slate-500 text-center">
+              Hyvara will coordinate intros and schedule joint calls for these accounts.
+            </p>
+          </div>
         </div>
 
         {/* B. Parallel Plays */}
@@ -185,6 +210,21 @@ export function HyvaraDemoStepDecisionPartner() {
               </div>
             ))}
           </div>
+
+          {/* Section Action */}
+          <div className="pt-4 space-y-2">
+            <Button
+              onClick={onParallelPlays}
+              variant="outline"
+              className="w-full border-blue-500/30 text-blue-400 hover:bg-blue-500/10 hover:border-blue-500/50"
+            >
+              Run Parallel Plays
+              <ArrowRightIcon className="w-4 h-4 ml-2" />
+            </Button>
+            <p className="text-xs text-slate-500 text-center">
+              Hyvara will orchestrate multiple brand motions concurrently.
+            </p>
+          </div>
         </div>
 
         {/* C. Warm Up */}
@@ -231,6 +271,21 @@ export function HyvaraDemoStepDecisionPartner() {
               </div>
             ))}
           </div>
+
+          {/* Section Action */}
+          <div className="pt-4 space-y-2">
+            <Button
+              onClick={onWarmUp}
+              variant="ghost"
+              className="w-full border border-slate-700/50 text-slate-400 hover:bg-slate-800/50 hover:text-slate-300 hover:border-slate-600"
+            >
+              Queue for Readiness
+              <ArrowRightIcon className="w-4 h-4 ml-2" />
+            </Button>
+            <p className="text-xs text-slate-500 text-center">
+              Hyvara will track missing signals and notify you when ready.
+            </p>
+          </div>
         </div>
       </div>
 
@@ -242,47 +297,6 @@ export function HyvaraDemoStepDecisionPartner() {
         <p className="text-sm text-slate-400">
           Hyvara shows you where momentum already exists.
         </p>
-      </div>
-
-      {/* Intent Confirmation Section */}
-      <div className="max-w-3xl mx-auto p-6 bg-gradient-to-br from-orange-950/30 via-slate-900/50 to-slate-900/30 border border-orange-500/20 rounded-xl space-y-4">
-        <div className="flex items-start gap-3">
-          <div className="p-2 rounded-lg bg-orange-500/10 border border-orange-500/20 mt-0.5">
-            <CheckCircleIcon className="w-5 h-5 text-orange-400" />
-          </div>
-          <div className="flex-1 space-y-3">
-            <h3 className="text-lg font-semibold text-white">
-              Your focus for this quarter
-            </h3>
-            
-            <div className="space-y-2 text-sm">
-              <div className="flex items-start gap-2">
-                <ZapIcon className="w-4 h-4 text-orange-400 mt-0.5 flex-shrink-0" />
-                <p className="text-slate-300">
-                  <span className="font-medium text-white">Activating now:</span> Nike, JPMorgan Chase
-                </p>
-              </div>
-              <div className="flex items-start gap-2">
-                <ZapIcon className="w-4 h-4 text-blue-400 mt-0.5 flex-shrink-0" />
-                <p className="text-slate-300">
-                  <span className="font-medium text-white">Parallel plays:</span> Walmart, Boeing
-                </p>
-              </div>
-              <div className="flex items-start gap-2">
-                <ThermometerIcon className="w-4 h-4 text-slate-400 mt-0.5 flex-shrink-0" />
-                <p className="text-slate-300">
-                  <span className="font-medium text-white">Warming up:</span> Pfizer
-                </p>
-              </div>
-            </div>
-
-            <div className="pt-3 border-t border-slate-700/50">
-              <p className="text-sm text-slate-400 leading-relaxed">
-                By continuing, Hyvara will coordinate introductions, assignments, and inbound Brand AE requests for these accounts.
-              </p>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   );
