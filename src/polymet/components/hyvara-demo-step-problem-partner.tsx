@@ -444,8 +444,8 @@ export function HyvaraDemoStepProblemPartner() {
               <EyeOffIcon className="w-6 h-6 text-red-400" />
             </div>
             <div>
-              <h4 className="text-lg font-bold text-foreground">What's Missing</h4>
-              <p className="text-xs text-muted-foreground">The visibility gap</p>
+              <h4 className="text-lg font-bold text-slate-900">What's Missing</h4>
+              <p className="text-xs text-slate-700">The visibility gap</p>
             </div>
           </div>
           <ul className="space-y-3 text-sm">
@@ -453,32 +453,32 @@ export function HyvaraDemoStepProblemPartner() {
               <div className="w-5 h-5 rounded-full bg-red-500/20 border border-red-500/30 flex items-center justify-center flex-shrink-0 mt-0.5">
                 <span className="text-xs text-red-400">✗</span>
               </div>
-              <span className="text-slate-200">
-                <strong className="text-white">No way to route value</strong> to the right Brand AE
+              <span className="text-slate-800">
+                <strong className="text-slate-900">No way to route value</strong> to the right Brand AE
               </span>
             </li>
             <li className="flex items-start gap-3">
               <div className="w-5 h-5 rounded-full bg-red-500/20 border border-red-500/30 flex items-center justify-center flex-shrink-0 mt-0.5">
                 <span className="text-xs text-red-400">✗</span>
               </div>
-              <span className="text-slate-200">
-                <strong className="text-white">No trust signal</strong> showing which AEs are partner-friendly
+              <span className="text-slate-800">
+                <strong className="text-slate-900">No trust signal</strong> showing which AEs are partner-friendly
               </span>
             </li>
             <li className="flex items-start gap-3">
               <div className="w-5 h-5 rounded-full bg-red-500/20 border border-red-500/30 flex items-center justify-center flex-shrink-0 mt-0.5">
                 <span className="text-xs text-red-400">✗</span>
               </div>
-              <span className="text-slate-200">
-                <strong className="text-white">No visibility</strong> into which AE owns multiple accounts
+              <span className="text-slate-800">
+                <strong className="text-slate-900">No visibility</strong> into which AE owns multiple accounts
               </span>
             </li>
             <li className="flex items-start gap-3">
               <div className="w-5 h-5 rounded-full bg-red-500/20 border border-red-500/30 flex items-center justify-center flex-shrink-0 mt-0.5">
                 <span className="text-xs text-red-400">✗</span>
               </div>
-              <span className="text-slate-200">
-                <strong className="text-white">No efficient path</strong> to offer presales help
+              <span className="text-slate-800">
+                <strong className="text-slate-900">No efficient path</strong> to offer presales help
               </span>
             </li>
           </ul>
