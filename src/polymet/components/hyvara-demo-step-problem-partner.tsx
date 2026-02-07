@@ -31,74 +31,86 @@ const overlapAccounts: OverlapAccount[] = [
 export function HyvaraDemoStepProblemPartner() {
 
   return (
-    <div className="space-y-8">
-      {/* Header */}
-      <div className="text-center space-y-4">
-        <div className="inline-flex items-center gap-3 px-6 py-3 bg-orange-500/10 border border-orange-500/20 rounded-full">
-          <AlertCircleIcon className="w-6 h-6 text-orange-400" />
-          <span className="text-4xl font-bold text-orange-400">The Problem</span>
+    <div className="space-y-10">
+      {/* Header with Spotlight */}
+      <div className="relative text-center space-y-5">
+        {/* Subtle spotlight glow behind headline */}
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
+          <div className="w-[600px] h-[300px] bg-orange-500/8 blur-[100px] rounded-full" />
+          <div className="absolute w-[400px] h-[200px] bg-blue-500/4 blur-[80px] rounded-full translate-x-32" />
         </div>
-        <h2 className="text-4xl font-bold text-white leading-tight">
+        
+        <div className="relative">
+          <div className="inline-flex items-center gap-3 px-6 py-3 bg-orange-500/15 border border-orange-500/30 rounded-full shadow-lg">
+            <AlertCircleIcon className="w-6 h-6 text-orange-400" />
+            <span className="text-4xl font-bold text-orange-400">The Problem</span>
+          </div>
+        </div>
+        
+        <h2 className="relative text-5xl font-bold text-white leading-tight">
           You Have Overlap Data,
           <br />
           <span className="text-orange-400">But You Can't Act On It</span>
         </h2>
-        <p className="text-lg text-slate-400 max-w-3xl mx-auto leading-relaxed">
-          As a Partner AE at <span className="font-semibold text-slate-300">Ensemble</span>, you support customers across Adobe, Microsoft, Salesforce, and ServiceNow.
+        
+        <p className="relative text-lg text-slate-300 max-w-3xl mx-auto leading-relaxed">
+          As a Partner AE at <span className="font-semibold text-white">Ensemble</span>, you support customers across Adobe, Microsoft, Salesforce, and ServiceNow.
           Your CRM shows account overlap—but not who owns those accounts, who's open to collaboration, or where to invest your time.
         </p>
       </div>
 
       {/* Current State: Overlap Without Context */}
-      <div className="space-y-4">
+      <div className="space-y-5">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-xl font-semibold text-slate-300">Account Overlap Detected</h3>
-            <p className="text-sm text-slate-500 mt-1">
+            <h3 className="text-2xl font-semibold text-white">Account Overlap Detected</h3>
+            <p className="text-sm text-slate-400 mt-1.5">
               Your CRM shows these accounts overlap with brand territories—but provides no actionable context
             </p>
           </div>
-          <div className="flex items-center gap-2 px-4 py-2 bg-slate-900/50 border border-slate-800 rounded-lg">
-            <EyeOffIcon className="w-4 h-4 text-slate-500" />
-            <span className="text-sm text-slate-500">Limited Visibility</span>
+          <div className="flex items-center gap-2 px-4 py-2 bg-slate-800/60 border border-slate-700 rounded-lg shadow-md">
+            <EyeOffIcon className="w-4 h-4 text-slate-400" />
+            <span className="text-sm font-medium text-slate-300">Limited Visibility</span>
           </div>
         </div>
       </div>
 
       {/* Flat, Minimal Account List */}
-      <div className="space-y-3">
-        <div className="bg-slate-900/30 border border-slate-800/50 rounded-lg overflow-hidden">
+      <div className="space-y-4">
+        <div className="bg-slate-900/60 border border-slate-700/60 rounded-xl overflow-hidden shadow-xl">
           {/* Table Header */}
-          <div className="grid grid-cols-12 gap-4 px-6 py-3 bg-slate-900/50 border-b border-slate-800/50">
-            <div className="col-span-3 text-xs font-medium text-slate-500 uppercase tracking-wide">Account Name</div>
-            <div className="col-span-2 text-xs font-medium text-slate-500 uppercase tracking-wide">Brand</div>
-            <div className="col-span-2 text-xs font-medium text-slate-500 uppercase tracking-wide">Overlap</div>
-            <div className="col-span-2 text-xs font-medium text-slate-500 uppercase tracking-wide">Owner</div>
-            <div className="col-span-3 text-xs font-medium text-slate-500 uppercase tracking-wide">Relationship Context</div>
+          <div className="grid grid-cols-12 gap-4 px-6 py-4 bg-slate-800/80 border-b border-slate-700">
+            <div className="col-span-3 text-xs font-semibold text-slate-300 uppercase tracking-wider">Account Name</div>
+            <div className="col-span-2 text-xs font-semibold text-slate-300 uppercase tracking-wider">Brand</div>
+            <div className="col-span-2 text-xs font-semibold text-slate-300 uppercase tracking-wider">Overlap</div>
+            <div className="col-span-2 text-xs font-semibold text-slate-300 uppercase tracking-wider">Owner</div>
+            <div className="col-span-3 text-xs font-semibold text-slate-300 uppercase tracking-wider">Relationship Context</div>
           </div>
 
-          {/* Account Rows */}
+          {/* Account Rows with Zebra Striping */}
           {overlapAccounts.map((account, index) => (
             <div
               key={index}
-              className="grid grid-cols-12 gap-4 px-6 py-4 border-b border-slate-800/30 hover:bg-slate-900/20 transition-colors"
+              className={`grid grid-cols-12 gap-4 px-6 py-4 border-b border-slate-800/40 hover:bg-slate-800/60 transition-colors ${
+                index % 2 === 0 ? 'bg-slate-900/40' : 'bg-slate-900/20'
+              }`}
             >
-              <div className="col-span-3 text-sm text-slate-300">{account.name}</div>
-              <div className="col-span-2 text-sm text-slate-500">{account.brand}</div>
+              <div className="col-span-3 text-sm font-medium text-slate-200">{account.name}</div>
+              <div className="col-span-2 text-sm text-slate-400">{account.brand}</div>
               <div className="col-span-2">
-                <div className="inline-flex items-center gap-1.5 px-2 py-1 bg-slate-800/50 border border-slate-700/50 rounded text-xs text-slate-400">
-                  <div className="w-1.5 h-1.5 rounded-full bg-slate-500" />
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-slate-700/60 border border-slate-600/60 rounded text-xs font-medium text-slate-300">
+                  <div className="w-1.5 h-1.5 rounded-full bg-slate-400" />
                   Detected
                 </div>
               </div>
               <div className="col-span-2">
-                <div className="inline-flex items-center gap-1.5 px-2 py-1 bg-slate-900/50 border border-slate-700/50 rounded text-xs text-slate-500">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-slate-800/70 border border-slate-700/60 rounded text-xs font-medium text-slate-400">
                   <LockIcon className="w-3 h-3" />
                   Unknown
                 </div>
               </div>
               <div className="col-span-3">
-                <div className="inline-flex items-center gap-1.5 px-2 py-1 bg-slate-900/50 border border-slate-700/50 rounded text-xs text-slate-600">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-slate-800/70 border border-slate-700/60 rounded text-xs font-medium text-slate-500">
                   <MinusCircleIcon className="w-3 h-3" />
                   None
                 </div>
@@ -107,56 +119,56 @@ export function HyvaraDemoStepProblemPartner() {
           ))}
         </div>
 
-        <p className="text-xs text-slate-600 italic text-center pt-2">
+        <p className="text-sm text-slate-400 italic text-center pt-1">
           This data exists in your CRM, but it doesn't tell you who to contact or where to invest time.
         </p>
       </div>
 
       {/* What's Missing */}
-      <Card className="bg-slate-900/30 border-slate-800/50 p-8">
+      <Card className="bg-slate-900/60 border-slate-700/60 p-8 shadow-xl">
         <div className="space-y-6">
           <div className="text-center space-y-3">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-orange-500/10 border border-orange-500/20 rounded-full">
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-orange-500/15 border border-orange-500/30 rounded-full shadow-md">
               <EyeOffIcon className="w-5 h-5 text-orange-400" />
               <span className="text-sm font-semibold text-orange-400">Critical Information Missing</span>
             </div>
-            <h3 className="text-2xl font-bold text-slate-300">
+            <h3 className="text-2xl font-bold text-white">
               Overlap Exists—But You Still Don't Know Who to Contact
             </h3>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="p-5 bg-slate-900/50 border border-slate-800/50 rounded-lg space-y-3">
-              <div className="w-10 h-10 rounded-lg bg-slate-800/50 border border-slate-700/50 flex items-center justify-center">
-                <LockIcon className="w-5 h-5 text-slate-500" />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="p-6 bg-slate-800/60 border border-slate-700/60 rounded-xl space-y-3 shadow-lg">
+              <div className="w-11 h-11 rounded-lg bg-slate-700/60 border border-slate-600/60 flex items-center justify-center">
+                <LockIcon className="w-5 h-5 text-slate-400" />
               </div>
               <div>
-                <h4 className="font-semibold text-slate-400 mb-1.5">No Named Owner</h4>
-                <p className="text-sm text-slate-600 leading-relaxed">
+                <h4 className="font-semibold text-slate-200 mb-2">No Named Owner</h4>
+                <p className="text-sm text-slate-400 leading-relaxed">
                   You don't know which Brand AE owns the account.
                 </p>
               </div>
             </div>
 
-            <div className="p-5 bg-slate-900/50 border border-slate-800/50 rounded-lg space-y-3">
-              <div className="w-10 h-10 rounded-lg bg-slate-800/50 border border-slate-700/50 flex items-center justify-center">
-                <EyeOffIcon className="w-5 h-5 text-slate-500" />
+            <div className="p-6 bg-slate-800/60 border border-slate-700/60 rounded-xl space-y-3 shadow-lg">
+              <div className="w-11 h-11 rounded-lg bg-slate-700/60 border border-slate-600/60 flex items-center justify-center">
+                <EyeOffIcon className="w-5 h-5 text-slate-400" />
               </div>
               <div>
-                <h4 className="font-semibold text-slate-400 mb-1.5">No Trust Signal</h4>
-                <p className="text-sm text-slate-600 leading-relaxed">
+                <h4 className="font-semibold text-slate-200 mb-2">No Trust Signal</h4>
+                <p className="text-sm text-slate-400 leading-relaxed">
                   You can't see who's open to partner collaboration.
                 </p>
               </div>
             </div>
 
-            <div className="p-5 bg-slate-900/50 border border-slate-800/50 rounded-lg space-y-3">
-              <div className="w-10 h-10 rounded-lg bg-slate-800/50 border border-slate-700/50 flex items-center justify-center">
-                <MinusCircleIcon className="w-5 h-5 text-slate-500" />
+            <div className="p-6 bg-slate-800/60 border border-slate-700/60 rounded-xl space-y-3 shadow-lg">
+              <div className="w-11 h-11 rounded-lg bg-slate-700/60 border border-slate-600/60 flex items-center justify-center">
+                <MinusCircleIcon className="w-5 h-5 text-slate-400" />
               </div>
               <div>
-                <h4 className="font-semibold text-slate-400 mb-1.5">No Context</h4>
-                <p className="text-sm text-slate-600 leading-relaxed">
+                <h4 className="font-semibold text-slate-200 mb-2">No Context</h4>
+                <p className="text-sm text-slate-400 leading-relaxed">
                   You have no relationship history or engagement data.
                 </p>
               </div>
@@ -170,9 +182,9 @@ export function HyvaraDemoStepProblemPartner() {
 
 
       {/* Bottom Line */}
-      <Card className="bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 border-orange-500 p-8 shadow-[0_0_40px_rgba(249,115,22,0.3)]">
-        <div className="flex items-start gap-5">
-          <div className="w-14 h-14 rounded-xl bg-orange-600/80 border-2 border-orange-700/50 flex items-center justify-center flex-shrink-0">
+      <Card className="bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 border-orange-500 p-8 shadow-[0_0_50px_rgba(249,115,22,0.4)]">
+        <div className="flex items-start gap-6">
+          <div className="w-14 h-14 rounded-xl bg-orange-600/80 border-2 border-orange-700/50 flex items-center justify-center flex-shrink-0 shadow-lg">
             <AlertCircleIcon className="w-7 h-7 text-white" />
           </div>
           <div className="space-y-3">
