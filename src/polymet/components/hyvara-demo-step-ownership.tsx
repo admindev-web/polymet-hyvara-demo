@@ -1,16 +1,107 @@
 import {
   CheckCircleIcon,
   UnlockIcon,
-  ArrowRightIcon,
   UsersIcon,
   ZapIcon,
+  BuildingIcon,
+  TrendingUpIcon,
+  AlertCircleIcon,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import { HyvaraTrustBadge } from "@/polymet/components/hyvara-trust-badge";
+
+// Mock data for partner-owned accounts with multi-brand overlaps
+const partnerAccounts = [
+  {
+    id: "1",
+    name: "GlobalRetail Corp",
+    industry: "Retail",
+    region: "North America",
+    employees: "5,000+",
+    trustScore: 87,
+    trustTier: "high" as const,
+    brandAEs: [
+      { name: "Sarah Mitchell", initials: "SM", brand: "Adobe" },
+      { name: "James Wilson", initials: "JW", brand: "Salesforce" },
+    ],
+    revenue: "$450K",
+    stage: "Discovery",
+  },
+  {
+    id: "2",
+    name: "TechVentures Inc",
+    industry: "Technology",
+    region: "North America",
+    employees: "2,500+",
+    trustScore: 72,
+    trustTier: "medium" as const,
+    brandAEs: [
+      { name: "Emily Rodriguez", initials: "ER", brand: "Microsoft" },
+    ],
+    revenue: "$280K",
+    stage: "Qualification",
+  },
+  {
+    id: "3",
+    name: "FinanceHub Solutions",
+    industry: "Financial Services",
+    region: "Europe",
+    employees: "8,000+",
+    trustScore: 91,
+    trustTier: "high" as const,
+    brandAEs: [
+      { name: "Michael Chang", initials: "MC", brand: "Oracle" },
+      { name: "Lisa Anderson", initials: "LA", brand: "SAP" },
+      { name: "David Kim", initials: "DK", brand: "Adobe" },
+    ],
+    revenue: "$720K",
+    stage: "Proposal",
+  },
+  {
+    id: "4",
+    name: "HealthCare Dynamics",
+    industry: "Healthcare",
+    region: "North America",
+    employees: "12,000+",
+    trustScore: 68,
+    trustTier: "medium" as const,
+    brandAEs: [
+      { name: "Rachel Green", initials: "RG", brand: "Salesforce" },
+    ],
+    revenue: "$520K",
+    stage: "Negotiation",
+  },
+  {
+    id: "5",
+    name: "Manufacturing Pro",
+    industry: "Manufacturing",
+    region: "Asia Pacific",
+    employees: "3,500+",
+    trustScore: 79,
+    trustTier: "medium" as const,
+    brandAEs: [
+      { name: "Tom Bradley", initials: "TB", brand: "Adobe" },
+      { name: "Nina Patel", initials: "NP", brand: "Microsoft" },
+    ],
+    revenue: "$340K",
+    stage: "Discovery",
+  },
+];
+
+const totalAccounts = partnerAccounts.length;
+const accountsWithMultipleBrands = partnerAccounts.filter(
+  (acc) => acc.brandAEs.length > 1
+).length;
+const totalRevenue = "$2.31M";
+const totalBrandConnections = partnerAccounts.reduce(
+  (sum, acc) => sum + acc.brandAEs.length,
+  0
+);
 
 export function HyvaraDemoStepOwnership() {
   return (
-    <div className="space-y-12">
+    <div className="space-y-8">
       {/* Headline - Lock Opening Moment */}
       <div className="text-center space-y-6 relative">
         {/* Dramatic spotlight glow */}
@@ -35,141 +126,164 @@ export function HyvaraDemoStepOwnership() {
         </div>
       </div>
 
-      {/* Single Revelation Card - Centered */}
-      <div className="max-w-3xl mx-auto">
-        <Card className="bg-card border-orange-500/40 p-10 space-y-8 relative overflow-hidden shadow-2xl shadow-orange-500/20">
-          {/* Dramatic glow effects */}
-          <div className="absolute inset-0 bg-gradient-to-br from-orange-500/10 via-amber-500/5 to-transparent pointer-events-none" />
-          <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-orange-500/60 to-transparent" />
-          <div className="absolute bottom-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-orange-500/60 to-transparent" />
-
-          {/* Account Header */}
-          <div className="relative">
-            <div className="flex items-start justify-between">
-              <div className="space-y-2">
-                <h3 className="text-2xl font-bold text-foreground">
-                  GlobalRetail Corp
-                </h3>
-                <p className="text-sm text-muted-foreground">
-                  Retail • North America • 5,000+ employees
-                </p>
-              </div>
-              <HyvaraTrustBadge tier="high" score={87} size="lg" showLabel />
+      {/* Hidden Leverage Alert Banner */}
+      <div className="max-w-6xl mx-auto">
+        <div className="relative bg-gradient-to-r from-orange-500/20 via-amber-500/15 to-orange-500/20 border-2 border-orange-500/50 rounded-xl p-6 shadow-2xl shadow-orange-500/30">
+          <div className="absolute inset-0 bg-gradient-to-r from-orange-500/10 via-transparent to-orange-500/10 pointer-events-none" />
+          <div className="relative flex items-start gap-4">
+            <div className="flex-shrink-0 w-12 h-12 rounded-full bg-orange-500/30 flex items-center justify-center">
+              <ZapIcon className="w-6 h-6 text-orange-400" />
+            </div>
+            <div className="flex-1 space-y-2">
+              <p className="text-lg font-bold text-foreground">
+                Hidden Leverage Revealed: {accountsWithMultipleBrands} of {totalAccounts} accounts have multiple Brand AEs targeting them
+              </p>
+              <p className="text-sm text-muted-foreground">
+                You have {totalBrandConnections} verified Brand AE connections across your portfolio. Each overlap is a warm path to accelerate deals.
+              </p>
             </div>
           </div>
+        </div>
+      </div>
 
-          <div className="h-px bg-gradient-to-r from-transparent via-orange-500/40 to-transparent" />
-
-          {/* Ownership Chain - The Revelation */}
-          <div className="relative space-y-4">
-            <div className="flex items-center gap-2 mb-6">
-              <ZapIcon className="w-5 h-5 text-orange-400" />
-              <h4 className="text-lg font-semibold text-foreground">
-                Your Direct Path
-              </h4>
+      {/* Stats Overview */}
+      <div className="max-w-6xl mx-auto">
+        <div className="grid grid-cols-4 gap-4">
+          <Card className="bg-card border-border p-6">
+            <div className="space-y-2">
+              <p className="text-sm text-muted-foreground">Total Accounts</p>
+              <p className="text-3xl font-bold text-foreground">{totalAccounts}</p>
             </div>
-
-            {/* Brand AE */}
-            <div className="group relative">
-              <div className="flex items-center gap-4 p-4 bg-gradient-to-r from-orange-500/15 via-orange-500/10 to-transparent border border-orange-500/40 rounded-xl shadow-lg shadow-orange-500/10 transition-all hover:shadow-orange-500/20 hover:border-orange-500/60">
-                <div className="w-14 h-14 rounded-full bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-orange-500/30">
-                  SM
-                </div>
-                <div className="flex-1">
-                  <p className="text-base font-semibold text-foreground">
-                    Sarah Mitchell
-                  </p>
-                  <p className="text-sm text-orange-400 font-medium">
-                    Brand Account Executive
-                  </p>
-                </div>
-                <div className="flex items-center gap-2 px-3 py-1.5 bg-orange-500/20 border border-orange-500/30 rounded-lg">
-                  <CheckCircleIcon className="w-4 h-4 text-orange-400" />
-                  <span className="text-xs font-medium text-orange-400">Verified</span>
-                </div>
-              </div>
-              
-              {/* Connection Arrow */}
-              <div className="flex justify-center py-2">
-                <ArrowRightIcon className="w-5 h-5 text-orange-400 rotate-90" />
-              </div>
+          </Card>
+          <Card className="bg-card border-border p-6">
+            <div className="space-y-2">
+              <p className="text-sm text-muted-foreground">Multi-Brand Overlaps</p>
+              <p className="text-3xl font-bold text-orange-400">{accountsWithMultipleBrands}</p>
             </div>
-
-            {/* Partner AE */}
-            <div className="group relative">
-              <div className="flex items-center gap-4 p-4 bg-gradient-to-r from-orange-500/15 via-orange-500/10 to-transparent border border-orange-500/40 rounded-xl shadow-lg shadow-orange-500/10 transition-all hover:shadow-orange-500/20 hover:border-orange-500/60">
-                <div className="w-14 h-14 rounded-full bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-orange-500/30">
-                  RC
-                </div>
-                <div className="flex-1">
-                  <p className="text-base font-semibold text-foreground">
-                    Robert Chen
-                  </p>
-                  <p className="text-sm text-orange-400 font-medium">
-                    Partner Account Executive
-                  </p>
-                </div>
-                <div className="flex items-center gap-2 px-3 py-1.5 bg-orange-500/20 border border-orange-500/30 rounded-lg">
-                  <CheckCircleIcon className="w-4 h-4 text-orange-400" />
-                  <span className="text-xs font-medium text-orange-400">Verified</span>
-                </div>
-              </div>
-              
-              {/* Connection Arrow */}
-              <div className="flex justify-center py-2">
-                <ArrowRightIcon className="w-5 h-5 text-orange-400 rotate-90" />
-              </div>
+          </Card>
+          <Card className="bg-card border-border p-6">
+            <div className="space-y-2">
+              <p className="text-sm text-muted-foreground">Brand Connections</p>
+              <p className="text-3xl font-bold text-foreground">{totalBrandConnections}</p>
             </div>
-
-            {/* Presales Team */}
-            <div className="group relative">
-              <div className="flex items-center gap-4 p-4 bg-gradient-to-r from-orange-500/15 via-orange-500/10 to-transparent border border-orange-500/40 rounded-xl shadow-lg shadow-orange-500/10 transition-all hover:shadow-orange-500/20 hover:border-orange-500/60">
-                <div className="w-14 h-14 rounded-full bg-gradient-to-br from-popover to-popover/80 border-2 border-orange-500/30 flex items-center justify-center shadow-lg">
-                  <UsersIcon className="w-7 h-7 text-foreground" />
-                </div>
-                <div className="flex-1">
-                  <p className="text-base font-semibold text-foreground">
-                    Presales Team
-                  </p>
-                  <p className="text-sm text-muted-foreground">
-                    2 Solutions Architects • 1 Sales Engineer
-                  </p>
-                </div>
-                <div className="flex items-center gap-2 px-3 py-1.5 bg-orange-500/20 border border-orange-500/30 rounded-lg">
-                  <CheckCircleIcon className="w-4 h-4 text-orange-400" />
-                  <span className="text-xs font-medium text-orange-400">Ready</span>
-                </div>
-              </div>
+          </Card>
+          <Card className="bg-card border-border p-6">
+            <div className="space-y-2">
+              <p className="text-sm text-muted-foreground">Pipeline Value</p>
+              <p className="text-3xl font-bold text-foreground">{totalRevenue}</p>
             </div>
-          </div>
+          </Card>
+        </div>
+      </div>
 
-          <div className="h-px bg-gradient-to-r from-transparent via-orange-500/40 to-transparent" />
+      {/* Account Table - Dashboard View */}
+      <div className="max-w-6xl mx-auto">
+        <Card className="bg-card border-border overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead>
+                <tr className="border-b border-border bg-muted/30">
+                  <th className="text-left p-4 text-sm font-semibold text-muted-foreground">Account</th>
+                  <th className="text-left p-4 text-sm font-semibold text-muted-foreground">Trust</th>
+                  <th className="text-left p-4 text-sm font-semibold text-muted-foreground">Brand AEs Targeting</th>
+                  <th className="text-left p-4 text-sm font-semibold text-muted-foreground">Stage</th>
+                  <th className="text-right p-4 text-sm font-semibold text-muted-foreground">Revenue</th>
+                </tr>
+              </thead>
+              <tbody>
+                {partnerAccounts.map((account, index) => (
+                  <tr
+                    key={account.id}
+                    className={`border-b border-border transition-colors hover:bg-muted/20 ${
+                      account.brandAEs.length > 1
+                        ? "bg-gradient-to-r from-orange-500/10 via-orange-500/5 to-transparent"
+                        : ""
+                    }`}
+                  >
+                    {/* Account Info */}
+                    <td className="p-4">
+                      <div className="flex items-center gap-3">
+                        {account.brandAEs.length > 1 && (
+                          <div className="flex-shrink-0">
+                            <div className="w-8 h-8 rounded-full bg-orange-500/20 border border-orange-500/40 flex items-center justify-center">
+                              <ZapIcon className="w-4 h-4 text-orange-400" />
+                            </div>
+                          </div>
+                        )}
+                        <div>
+                          <p className="text-sm font-semibold text-foreground">
+                            {account.name}
+                          </p>
+                          <p className="text-xs text-muted-foreground">
+                            {account.industry} • {account.region} • {account.employees} employees
+                          </p>
+                        </div>
+                      </div>
+                    </td>
 
-          {/* Action Enablement Message */}
-          <div className="relative bg-gradient-to-r from-orange-500/10 to-transparent border border-orange-500/30 rounded-xl p-6">
-            <div className="flex items-start gap-4">
-              <div className="flex-shrink-0 w-10 h-10 rounded-full bg-orange-500/20 flex items-center justify-center">
-                <ZapIcon className="w-5 h-5 text-orange-400" />
-              </div>
-              <div className="space-y-2">
-                <p className="text-base font-semibold text-foreground">
-                  Why this removes hesitation
-                </p>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  You know Sarah owns this account. Her trust score is high. You can reach out directly with confidence—no cold outreach, no guessing, no friction. The path is clear.
-                </p>
-              </div>
-            </div>
+                    {/* Trust Score */}
+                    <td className="p-4">
+                      <HyvaraTrustBadge
+                        tier={account.trustTier}
+                        score={account.trustScore}
+                        size="sm"
+                        showLabel={false}
+                      />
+                    </td>
+
+                    {/* Brand AEs */}
+                    <td className="p-4">
+                      <div className="space-y-2">
+                        {account.brandAEs.map((ae, aeIndex) => (
+                          <div
+                            key={aeIndex}
+                            className="flex items-center gap-2 p-2 bg-gradient-to-r from-orange-500/15 via-orange-500/10 to-transparent border border-orange-500/30 rounded-lg"
+                          >
+                            <div className="w-7 h-7 rounded-full bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center text-white font-bold text-xs shadow-sm">
+                              {ae.initials}
+                            </div>
+                            <div className="flex-1 min-w-0">
+                              <p className="text-xs font-medium text-foreground truncate">
+                                {ae.name}
+                              </p>
+                              <p className="text-[10px] text-orange-400">{ae.brand}</p>
+                            </div>
+                            <CheckCircleIcon className="w-3.5 h-3.5 text-orange-400 flex-shrink-0" />
+                          </div>
+                        ))}
+                        {account.brandAEs.length > 1 && (
+                          <Badge className="bg-orange-500/20 text-orange-400 border-orange-500/30 text-[10px] px-2 py-0.5">
+                            {account.brandAEs.length} overlaps
+                          </Badge>
+                        )}
+                      </div>
+                    </td>
+
+                    {/* Stage */}
+                    <td className="p-4">
+                      <Badge variant="outline" className="border-border text-foreground text-xs">
+                        {account.stage}
+                      </Badge>
+                    </td>
+
+                    {/* Revenue */}
+                    <td className="p-4 text-right">
+                      <p className="text-sm font-semibold text-foreground">{account.revenue}</p>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </Card>
       </div>
 
       {/* Bottom Impact Statement */}
-      <div className="max-w-2xl mx-auto">
-        <div className="text-center space-y-4 p-8 bg-gradient-to-r from-transparent via-orange-500/5 to-transparent border-y border-orange-500/20">
+      <div className="max-w-4xl mx-auto">
+        <div className="text-center space-y-4 p-8 bg-gradient-to-r from-transparent via-orange-500/5 to-transparent border-y border-orange-500/20 rounded-xl">
           <p className="text-lg text-foreground leading-relaxed">
             <span className="text-orange-400 font-bold">This is the shortcut.</span>{" "}
-            Overlap that was noise becomes a clear signal to act. Speed replaces uncertainty.
+            Every Brand AE connection is a verified, warm path. No cold outreach. No guessing. No friction. Just immediate action.
           </p>
         </div>
       </div>
