@@ -15,14 +15,16 @@ import { Button } from "@/components/ui/button";
 import { HyvaraTrustBadge } from "@/polymet/components/hyvara-trust-badge";
 
 // Deal Readiness types
-type DealReadiness = "MSA Active" | "SME Ready" | "Customer Reference" | "Cert Verified" | "Compliance Ready" | "Previously Delivered";
+type DealReadiness = "Customer Reference" | "Cert Verified" | "Compliance Ready" | "Previously Delivered";
 
 // Mock data - Partner's customers with multi-brand trust + readiness
+// NDA is at PARTNER level - if we have NDA with Nike, it covers all brands
 const partnerAccountsTrust = [
   {
     id: "1",
     name: "Nike",
     industry: "Retail",
+    hasNDA: true, // Partner-level NDA
     brands: [
       {
         name: "Adobe",
@@ -30,7 +32,7 @@ const partnerAccountsTrust = [
         initials: "SM",
         trustScore: 94,
         trustTier: "high" as const,
-        readiness: ["MSA Active", "Previously Delivered", "Customer Reference"] as DealReadiness[],
+        readiness: ["Previously Delivered", "Customer Reference"] as DealReadiness[],
         whyTrust: "8-year relationship + proven delivery track record",
       },
       {
@@ -39,8 +41,8 @@ const partnerAccountsTrust = [
         initials: "JR",
         trustScore: 91,
         trustTier: "high" as const,
-        readiness: ["SME Ready", "MSA Active", "Cert Verified"] as DealReadiness[],
-        whyTrust: "Active MSA + certified team ready to engage",
+        readiness: ["Cert Verified"] as DealReadiness[],
+        whyTrust: "Certified team ready to engage",
       },
       {
         name: "ServiceNow",
@@ -57,6 +59,7 @@ const partnerAccountsTrust = [
     id: "2",
     name: "JPMorgan Chase",
     industry: "Financial Services",
+    hasNDA: true, // Partner-level NDA
     brands: [
       {
         name: "Adobe",
@@ -64,7 +67,7 @@ const partnerAccountsTrust = [
         initials: "MC",
         trustScore: 96,
         trustTier: "high" as const,
-        readiness: ["MSA Active", "Previously Delivered", "Compliance Ready"] as DealReadiness[],
+        readiness: ["Previously Delivered", "Compliance Ready"] as DealReadiness[],
         whyTrust: "C-suite access + compliance-ready for financial sector",
       },
       {
@@ -73,7 +76,7 @@ const partnerAccountsTrust = [
         initials: "LA",
         trustScore: 93,
         trustTier: "high" as const,
-        readiness: ["MSA Active", "Cert Verified", "SME Ready"] as DealReadiness[],
+        readiness: ["Cert Verified"] as DealReadiness[],
         whyTrust: "Engineering partnership + certified specialists",
       },
       {
@@ -82,8 +85,8 @@ const partnerAccountsTrust = [
         initials: "DK",
         trustScore: 89,
         trustTier: "high" as const,
-        readiness: ["SME Ready", "Customer Reference"] as DealReadiness[],
-        whyTrust: "Strong SME bench + referenceable customer",
+        readiness: ["Customer Reference"] as DealReadiness[],
+        whyTrust: "Referenceable customer",
       },
     ],
   },
@@ -91,6 +94,7 @@ const partnerAccountsTrust = [
     id: "3",
     name: "Walmart",
     industry: "Retail",
+    hasNDA: true, // Partner-level NDA
     brands: [
       {
         name: "Adobe",
@@ -98,7 +102,7 @@ const partnerAccountsTrust = [
         initials: "ER",
         trustScore: 92,
         trustTier: "high" as const,
-        readiness: ["Customer Reference", "MSA Active", "Previously Delivered"] as DealReadiness[],
+        readiness: ["Customer Reference", "Previously Delivered"] as DealReadiness[],
         whyTrust: "Executive access + willing to be a reference",
       },
       {
@@ -107,8 +111,8 @@ const partnerAccountsTrust = [
         initials: "CT",
         trustScore: 88,
         trustTier: "high" as const,
-        readiness: ["Previously Delivered", "SME Ready"] as DealReadiness[],
-        whyTrust: "Proven delivery + ready SME resources",
+        readiness: ["Previously Delivered"] as DealReadiness[],
+        whyTrust: "Proven delivery track record",
       },
       {
         name: "ServiceNow",
@@ -125,6 +129,7 @@ const partnerAccountsTrust = [
     id: "4",
     name: "Boeing",
     industry: "Manufacturing",
+    hasNDA: false, // No NDA yet
     brands: [
       {
         name: "Adobe",
@@ -132,7 +137,7 @@ const partnerAccountsTrust = [
         initials: "NP",
         trustScore: 86,
         trustTier: "high" as const,
-        readiness: ["Cert Verified", "SME Ready"] as DealReadiness[],
+        readiness: ["Cert Verified"] as DealReadiness[],
         whyTrust: "Certified team + manufacturing vertical expertise",
       },
       {
@@ -159,6 +164,7 @@ const partnerAccountsTrust = [
     id: "5",
     name: "Pfizer",
     industry: "Healthcare",
+    hasNDA: false, // No NDA yet
     brands: [
       {
         name: "Adobe",
@@ -184,8 +190,8 @@ const partnerAccountsTrust = [
         initials: "TB",
         trustScore: 90,
         trustTier: "high" as const,
-        readiness: ["MSA Active", "SME Ready", "Cert Verified"] as DealReadiness[],
-        whyTrust: "Active MSA + certified healthcare specialists",
+        readiness: ["Cert Verified"] as DealReadiness[],
+        whyTrust: "Certified healthcare specialists",
       },
     ],
   },
@@ -234,7 +240,7 @@ export function HyvaraTrustStepPartner() {
   };
 
   // Check if a cell matches active filters
-  const cellMatchesFilters = (brand: typeof partnerAccountsTrust[0]['brands'][0]) => {
+  const cellMatchesFilters = (brand: typeof partnerAccountsTrust[0]['brands'][0], account: typeof partnerAccountsTrust[0]) => {
     // If no filters active, all cells match
     if (activeFilters.length === 0) return true;
     
@@ -244,8 +250,7 @@ export function HyvaraTrustStepPartner() {
     // Check each active filter
     const checks = {
       "High Trust": brand.trustScore >= 90,
-      "MSA Active": brand.readiness.includes("MSA Active"),
-      "Has SME": brand.readiness.includes("SME Ready"),
+      "Has NDA": account.hasNDA, // NDA is at partner level
       "Has References": brand.readiness.includes("Customer Reference"),
       "Previously Delivered": brand.readiness.includes("Previously Delivered"),
     };
@@ -351,7 +356,7 @@ export function HyvaraTrustStepPartner() {
             <span className="text-sm font-semibold text-white">Quick Filters:</span>
           </div>
           <div className="flex flex-wrap gap-2">
-            {["High Trust", "MSA Active", "Has SME", "Has References", "Previously Delivered"].map((filter) => (
+            {["High Trust", "Has NDA", "Has References", "Previously Delivered"].map((filter) => (
               <Button
                 key={filter}
                 variant="outline"
@@ -425,7 +430,7 @@ export function HyvaraTrustStepPartner() {
                     {/* Brand Columns */}
                     {account.brands.map((brand, brandIndex) => {
                       const isInFocus = isBrandInFocus(brand.name);
-                      const matchesFilters = cellMatchesFilters(brand);
+                      const matchesFilters = cellMatchesFilters(brand, account);
                       const isAvailable = !brand.ae;
                       
                       // Determine cell opacity and styling
