@@ -14,7 +14,7 @@ import {
   demoSteps,
 } from "@/polymet/components/hyvara-demo-stepper";
 import { HyvaraDemoStepIngestion } from "@/polymet/components/hyvara-demo-step-ingestion";
-import { HyvaraDemoStepProblem } from "@/polymet/components/hyvara-demo-step-problem";
+import { HyvaraDemoStepProblemPartner } from "@/polymet/components/hyvara-demo-step-problem-partner";
 import { HyvaraDemoStepOwnership } from "@/polymet/components/hyvara-demo-step-ownership";
 import { HyvaraDemoStepTrust } from "@/polymet/components/hyvara-demo-step-trust";
 import { HyvaraDemoStepDecision } from "@/polymet/components/hyvara-demo-step-decision";
@@ -29,7 +29,7 @@ export function HyvaraDemoPartner() {
   const renderStep = () => {
     switch (currentStep) {
       case 0:
-        return <HyvaraDemoStepProblem userRole="partner" />;
+        return <HyvaraDemoStepProblemPartner />;
       case 1:
         return <HyvaraDemoStepOwnership />;
       case 2:
