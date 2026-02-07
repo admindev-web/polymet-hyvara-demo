@@ -15,7 +15,7 @@ import { Button } from "@/components/ui/button";
 import { HyvaraTrustBadge } from "@/polymet/components/hyvara-trust-badge";
 
 // Deal Readiness types
-type DealReadiness = "Customer Reference" | "Cert Verified" | "Compliance Ready" | "Previously Delivered";
+type DealReadiness = "Customer Reference" | "Cert Verified" | "Compliance Ready";
 
 // Mock data - Partner's customers with multi-brand trust + readiness
 // NDA is at PARTNER level - if we have NDA with Nike, it covers all brands
@@ -32,7 +32,8 @@ const partnerAccountsTrust = [
         initials: "SM",
         trustScore: 94,
         trustTier: "high" as const,
-        readiness: ["Previously Delivered", "Customer Reference"] as DealReadiness[],
+        readiness: ["Customer Reference"] as DealReadiness[],
+        previouslyWorkedWith: "Tom Chen", // Partner AE who worked with Sarah before
         whyTrust: "8-year relationship + proven delivery track record",
       },
       {
@@ -42,6 +43,7 @@ const partnerAccountsTrust = [
         trustScore: 91,
         trustTier: "high" as const,
         readiness: ["Cert Verified"] as DealReadiness[],
+        previouslyWorkedWith: null, // No prior relationship
         whyTrust: "Certified team ready to engage",
       },
       {
@@ -51,6 +53,7 @@ const partnerAccountsTrust = [
         trustScore: null,
         trustTier: null,
         readiness: [] as DealReadiness[],
+        previouslyWorkedWith: null,
         whyTrust: null,
       },
     ],
@@ -67,7 +70,8 @@ const partnerAccountsTrust = [
         initials: "MC",
         trustScore: 96,
         trustTier: "high" as const,
-        readiness: ["Previously Delivered", "Compliance Ready"] as DealReadiness[],
+        readiness: ["Compliance Ready"] as DealReadiness[],
+        previouslyWorkedWith: "Sarah Kim", // Partner AE who worked with Michael before
         whyTrust: "C-suite access + compliance-ready for financial sector",
       },
       {
@@ -77,6 +81,7 @@ const partnerAccountsTrust = [
         trustScore: 93,
         trustTier: "high" as const,
         readiness: ["Cert Verified"] as DealReadiness[],
+        previouslyWorkedWith: null,
         whyTrust: "Engineering partnership + certified specialists",
       },
       {
@@ -86,6 +91,7 @@ const partnerAccountsTrust = [
         trustScore: 89,
         trustTier: "high" as const,
         readiness: ["Customer Reference"] as DealReadiness[],
+        previouslyWorkedWith: null,
         whyTrust: "Referenceable customer",
       },
     ],
@@ -102,7 +108,8 @@ const partnerAccountsTrust = [
         initials: "ER",
         trustScore: 92,
         trustTier: "high" as const,
-        readiness: ["Customer Reference", "Previously Delivered"] as DealReadiness[],
+        readiness: ["Customer Reference"] as DealReadiness[],
+        previouslyWorkedWith: "Tom Chen", // Same Partner AE as Nike/Adobe - relationship history!
         whyTrust: "Executive access + willing to be a reference",
       },
       {
@@ -111,7 +118,8 @@ const partnerAccountsTrust = [
         initials: "CT",
         trustScore: 88,
         trustTier: "high" as const,
-        readiness: ["Previously Delivered"] as DealReadiness[],
+        readiness: [] as DealReadiness[],
+        previouslyWorkedWith: "Alex Martinez", // Partner AE who worked with Chris before
         whyTrust: "Proven delivery track record",
       },
       {
@@ -121,6 +129,7 @@ const partnerAccountsTrust = [
         trustScore: null,
         trustTier: null,
         readiness: [] as DealReadiness[],
+        previouslyWorkedWith: null,
         whyTrust: null,
       },
     ],
@@ -138,6 +147,7 @@ const partnerAccountsTrust = [
         trustScore: 86,
         trustTier: "high" as const,
         readiness: ["Cert Verified"] as DealReadiness[],
+        previouslyWorkedWith: null,
         whyTrust: "Certified team + manufacturing vertical expertise",
       },
       {
@@ -147,6 +157,7 @@ const partnerAccountsTrust = [
         trustScore: null,
         trustTier: null,
         readiness: [] as DealReadiness[],
+        previouslyWorkedWith: null,
         whyTrust: null,
       },
       {
@@ -156,6 +167,7 @@ const partnerAccountsTrust = [
         trustScore: null,
         trustTier: null,
         readiness: [] as DealReadiness[],
+        previouslyWorkedWith: null,
         whyTrust: null,
       },
     ],
@@ -173,6 +185,7 @@ const partnerAccountsTrust = [
         trustScore: null,
         trustTier: null,
         readiness: [] as DealReadiness[],
+        previouslyWorkedWith: null,
         whyTrust: null,
       },
       {
@@ -181,7 +194,8 @@ const partnerAccountsTrust = [
         initials: "RG",
         trustScore: 87,
         trustTier: "high" as const,
-        readiness: ["Previously Delivered", "Compliance Ready"] as DealReadiness[],
+        readiness: ["Compliance Ready"] as DealReadiness[],
+        previouslyWorkedWith: "Jordan Lee", // Partner AE who worked with Rachel before
         whyTrust: "Healthcare compliance + past successful delivery",
       },
       {
@@ -191,6 +205,7 @@ const partnerAccountsTrust = [
         trustScore: 90,
         trustTier: "high" as const,
         readiness: ["Cert Verified"] as DealReadiness[],
+        previouslyWorkedWith: null,
         whyTrust: "Certified healthcare specialists",
       },
     ],
@@ -252,7 +267,7 @@ export function HyvaraTrustStepPartner() {
       "High Trust": brand.trustScore >= 90,
       "Has NDA": account.hasNDA, // NDA is at partner level
       "Has References": brand.readiness.includes("Customer Reference"),
-      "Previously Delivered": brand.readiness.includes("Previously Delivered"),
+      "Previously Delivered": brand.previouslyWorkedWith !== null, // Has prior relationship with a Partner AE
     };
 
     // Cell matches if ALL active filters pass
@@ -498,9 +513,16 @@ export function HyvaraTrustStepPartner() {
                                 </p>
                               )}
 
+                              {/* Previously Worked With - Relationship History */}
+                              {brand.previouslyWorkedWith && (
+                                <div className="px-3 py-1.5 bg-green-500/20 border border-green-500/40 rounded text-[10px] font-bold text-green-300 shadow-sm">
+                                  Previously worked with {brand.previouslyWorkedWith}
+                                </div>
+                              )}
+
                               {/* Deal Readiness Chips - Rep Level Only */}
                               {brand.readiness && brand.readiness.length > 0 && (
-                                <div className="flex flex-col items-center gap-1.5 pt-2">
+                                <div className="flex flex-col items-center gap-1.5 pt-1">
                                   {brand.readiness.slice(0, 3).map((ready, readyIndex) => (
                                     <div
                                       key={readyIndex}
