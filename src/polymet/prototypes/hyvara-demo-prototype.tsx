@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { HyvaraDemoEntry } from "@/polymet/pages/hyvara-demo-entry";
 import { HyvaraDemoBrand } from "@/polymet/pages/hyvara-demo-brand";
 import { HyvaraDemoPartner } from "@/polymet/pages/hyvara-demo-partner";
+import { PartnerDashboard } from "@/polymet/pages/partner-dashboard";
 
 export default function HyvaraDemoPrototype() {
   // FORCE DARK MODE - Add 'dark' class to <html> element
@@ -24,6 +25,7 @@ export default function HyvaraDemoPrototype() {
         <Route path="/demo" element={<HyvaraDemoEntry />} />
         <Route path="/demo/brand" element={<HyvaraDemoBrand />} />
         <Route path="/demo/partner" element={<HyvaraDemoPartner />} />
+        <Route path="/partner/dashboard" element={<PartnerDashboard />} />
       </Routes>
     </Router>
   );

@@ -96,11 +96,22 @@ export function HyvaraDemoPartner() {
                 Read-only experience • Sample data
               </span>
             </div>
-            <div className="flex items-center gap-2 px-3 py-1.5 bg-popover border border-border rounded-lg">
-              <UsersIcon className="w-4 h-4 text-orange-400" />
-              <span className="text-sm font-medium text-foreground">
-                Partner Account Executive
-              </span>
+            <div className="flex items-center gap-3">
+              <Link to="/partner/dashboard">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="border-orange-500/30 text-orange-400 hover:bg-orange-500/10 hover:border-orange-500/50"
+                >
+                  View Dashboard
+                </Button>
+              </Link>
+              <div className="flex items-center gap-2 px-3 py-1.5 bg-popover border border-border rounded-lg">
+                <UsersIcon className="w-4 h-4 text-orange-400" />
+                <span className="text-sm font-medium text-foreground">
+                  Partner Account Executive
+                </span>
+              </div>
             </div>
           </div>
         </div>

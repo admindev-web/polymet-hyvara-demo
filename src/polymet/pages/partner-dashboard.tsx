@@ -236,6 +236,11 @@ export function PartnerDashboard() {
               </div>
             </div>
             <div className="flex items-center gap-3">
+              <Link to="/demo/partner">
+                <Button variant="outline" size="sm" className="border-border">
+                  Back to Demo
+                </Button>
+              </Link>
               <Button variant="outline" size="sm" className="border-border">
                 <FilterIcon className="w-4 h-4 mr-2" />
                 Filters
