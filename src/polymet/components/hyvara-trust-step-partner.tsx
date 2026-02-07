@@ -264,7 +264,41 @@ export function HyvaraTrustStepPartner() {
     );
   };
 
-  // Check if a cell matches active filters
+  // Check if a customer row matches active filters
+  const customerMatchesFilters = (account: typeof partnerAccountsTrust[0]) => {
+    // If no filters active, all customers match
+    if (activeFilters.length === 0) return true;
+
+    // "Previously Delivered" is CUSTOMER-level only
+    if (activeFilters.includes("Previously Delivered")) {
+      // Customer must have delivered projects
+      if (account.projectsDelivered === 0) return false;
+    }
+
+    // Other filters require at least one active brand cell to match
+    const otherFilters = activeFilters.filter(f => f !== "Previously Delivered");
+    if (otherFilters.length === 0) return true; // Only "Previously Delivered" was active
+
+    // Check if ANY brand cell matches the other filters
+    const hasMatchingBrand = account.brands.some(brand => {
+      // Skip "Available" cells
+      if (!brand.ae || !brand.trustScore) return false;
+
+      const checks = {
+        "High Trust": brand.trustScore >= 90,
+        "Has NDA": account.hasNDA,
+        "Has MSA": account.hasMSA,
+        "Has References": brand.readiness.includes("Customer Reference"),
+      };
+
+      // Brand matches if ALL active filters (except "Previously Delivered") pass
+      return otherFilters.every(filter => checks[filter as keyof typeof checks]);
+    });
+
+    return hasMatchingBrand;
+  };
+
+  // Check if a cell matches active filters (for individual cell styling)
   const cellMatchesFilters = (brand: typeof partnerAccountsTrust[0]['brands'][0], account: typeof partnerAccountsTrust[0]) => {
     // If no filters active, all cells match
     if (activeFilters.length === 0) return true;
@@ -272,17 +306,20 @@ export function HyvaraTrustStepPartner() {
     // If cell is "Available" (no AE), it never matches filters
     if (!brand.ae || !brand.trustScore) return false;
 
-    // Check each active filter
+    // "Previously Delivered" is customer-level, so ignore it for cell-level checks
+    const cellLevelFilters = activeFilters.filter(f => f !== "Previously Delivered");
+    if (cellLevelFilters.length === 0) return true; // Only customer-level filter active
+
+    // Check each active cell-level filter
     const checks = {
       "High Trust": brand.trustScore >= 90,
-      "Has NDA": account.hasNDA, // NDA is at partner level
-      "Has MSA": account.hasMSA, // MSA is at partner level
+      "Has NDA": account.hasNDA,
+      "Has MSA": account.hasMSA,
       "Has References": brand.readiness.includes("Customer Reference"),
-      "Previously Delivered": brand.previouslyWorkedWith === true, // YOU have worked with this person before
     };
 
-    // Cell matches if ALL active filters pass
-    return activeFilters.every(filter => checks[filter as keyof typeof checks]);
+    // Cell matches if ALL active cell-level filters pass
+    return cellLevelFilters.every(filter => checks[filter as keyof typeof checks]);
   };
 
   return (
@@ -431,6 +468,10 @@ export function HyvaraTrustStepPartner() {
               {partnerAccountsTrust.map((account) => {
                 const activeBrands = account.brands.filter(b => b.ae !== null).length;
                 const isMultiBrand = activeBrands > 1;
+                const customerMatches = customerMatchesFilters(account);
+
+                // If customer doesn't match filters, hide the entire row
+                if (!customerMatches) return null;
 
                 return (
                   <tr
