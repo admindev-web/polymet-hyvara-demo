@@ -77,9 +77,13 @@ export function HyvaraDemoPartner() {
     }
   };
 
-  const handleStepClick = (step: number) => {
-    setCurrentStep(step);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  const handleStepClick = (stepId: number) => {
+    // Find the array index for the given step ID
+    const stepIndex = partnerDemoSteps.findIndex((s) => s.id === stepId);
+    if (stepIndex !== -1) {
+      setCurrentStep(stepIndex);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   };
 
   return (
@@ -134,7 +138,7 @@ export function HyvaraDemoPartner() {
         {/* Progress Stepper */}
         <div className="mb-12">
           <HyvaraDemoStepper
-            currentStep={currentStep}
+            currentStep={partnerDemoSteps[currentStep]?.id ?? 0}
             onStepClick={handleStepClick}
             steps={partnerDemoSteps}
           />

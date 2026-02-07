@@ -8,7 +8,7 @@ import { Card } from "@/components/ui/card";
 
 export function HyvaraDemoStepPortfolio() {
   return (
-    <div className="space-y-12">
+    <div className="space-y-12 p-8 bg-slate-950 rounded-xl">
       {/* Primary Message */}
       <div className="text-center space-y-6">
         <h1 className="text-5xl font-bold text-white">
