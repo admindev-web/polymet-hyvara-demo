@@ -25,6 +25,8 @@ const partnerAccountsTrust = [
     name: "Nike",
     industry: "Retail",
     hasNDA: true, // Partner-level NDA
+    hasMSA: false, // Partner-level MSA
+    projectsDelivered: 2, // Number of projects delivered to this account
     brands: [
       {
         name: "Adobe",
@@ -63,6 +65,8 @@ const partnerAccountsTrust = [
     name: "JPMorgan Chase",
     industry: "Financial Services",
     hasNDA: true, // Partner-level NDA
+    hasMSA: true, // Partner-level MSA
+    projectsDelivered: 5, // Number of projects delivered to this account
     brands: [
       {
         name: "Adobe",
@@ -101,6 +105,8 @@ const partnerAccountsTrust = [
     name: "Walmart",
     industry: "Retail",
     hasNDA: true, // Partner-level NDA
+    hasMSA: true, // Partner-level MSA
+    projectsDelivered: 3, // Number of projects delivered to this account
     brands: [
       {
         name: "Adobe",
@@ -139,6 +145,8 @@ const partnerAccountsTrust = [
     name: "Boeing",
     industry: "Manufacturing",
     hasNDA: false, // No NDA yet
+    hasMSA: false, // No MSA yet
+    projectsDelivered: 0, // No projects delivered yet
     brands: [
       {
         name: "Adobe",
@@ -177,6 +185,8 @@ const partnerAccountsTrust = [
     name: "Pfizer",
     industry: "Healthcare",
     hasNDA: false, // No NDA yet
+    hasMSA: false, // No MSA yet
+    projectsDelivered: 0, // No projects delivered yet
     brands: [
       {
         name: "Adobe",
@@ -266,6 +276,7 @@ export function HyvaraTrustStepPartner() {
     const checks = {
       "High Trust": brand.trustScore >= 90,
       "Has NDA": account.hasNDA, // NDA is at partner level
+      "Has MSA": account.hasMSA, // MSA is at partner level
       "Has References": brand.readiness.includes("Customer Reference"),
       "Previously Delivered": brand.previouslyWorkedWith !== null, // Has prior relationship with a Partner AE
     };
@@ -371,7 +382,7 @@ export function HyvaraTrustStepPartner() {
             <span className="text-sm font-semibold text-white">Quick Filters:</span>
           </div>
           <div className="flex flex-wrap gap-2">
-            {["High Trust", "Has NDA", "Has References", "Previously Delivered"].map((filter) => (
+            {["High Trust", "Has NDA", "Has MSA", "Has References", "Previously Delivered"].map((filter) => (
               <Button
                 key={filter}
                 variant="outline"
@@ -441,12 +452,26 @@ export function HyvaraTrustStepPartner() {
                         </p>
                         
                         {/* Partner-Account Level Indicators */}
-                        {account.hasNDA && (
-                          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-green-500/20 border border-green-500/40 rounded text-[10px] font-bold text-green-300">
-                            <ShieldCheckIcon className="w-3 h-3" />
-                            NDA Active
-                          </div>
-                        )}
+                        <div className="flex flex-wrap gap-2">
+                          {account.hasNDA && (
+                            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-green-500/20 border border-green-500/40 rounded text-[10px] font-bold text-green-300">
+                              <ShieldCheckIcon className="w-3 h-3" />
+                              NDA Active
+                            </div>
+                          )}
+                          {account.hasMSA && (
+                            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-blue-500/20 border border-blue-500/40 rounded text-[10px] font-bold text-blue-300">
+                              <FileCheckIcon className="w-3 h-3" />
+                              MSA Active
+                            </div>
+                          )}
+                          {account.projectsDelivered > 0 && (
+                            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-orange-500/20 border border-orange-500/40 rounded text-[10px] font-bold text-orange-300">
+                              <AwardIcon className="w-3 h-3" />
+                              {account.projectsDelivered} Project{account.projectsDelivered !== 1 ? 's' : ''} Delivered
+                            </div>
+                          )}
+                        </div>
                       </div>
                     </td>
 
