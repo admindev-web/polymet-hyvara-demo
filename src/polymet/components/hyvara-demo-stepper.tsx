@@ -45,7 +45,7 @@ export const demoSteps: DemoStep[] = [
   },
   {
     id: 7,
-    title: "Your Advantage",
+    title: "The Partner Advantage",
     subtitle: "Partner AE value & ROI",
   },
   { id: 8, title: "The Recap", subtitle: "Value summary & next steps" },
