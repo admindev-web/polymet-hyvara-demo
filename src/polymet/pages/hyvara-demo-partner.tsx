@@ -35,7 +35,7 @@ export function HyvaraDemoPartner() {
       case 2:
         return <HyvaraDemoStepIngestion />;
       case 3:
-        return <HyvaraDemoStepTrust />;
+        return <HyvaraDemoStepTrust role="partner" />;
       case 4:
         return <HyvaraDemoStepDecision />;
       case 5:

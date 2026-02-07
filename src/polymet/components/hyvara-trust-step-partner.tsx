@@ -1,0 +1,420 @@
+import { useState } from "react";
+import {
+  SparklesIcon,
+  CheckCircleIcon,
+  UnlockIcon,
+  FilterIcon,
+  ShieldCheckIcon,
+  AwardIcon,
+  TrendingUpIcon,
+  FileCheckIcon,
+} from "lucide-react";
+import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { HyvaraTrustBadge } from "@/polymet/components/hyvara-trust-badge";
+
+// Deal Readiness types
+type DealReadiness = "MSA Active" | "SME Ready" | "Customer Reference" | "Cert Verified" | "Compliance Ready" | "Previously Delivered";
+
+// Mock data - Partner's customers with multi-brand trust + readiness
+const partnerAccountsTrust = [
+  {
+    id: "1",
+    name: "Nike",
+    industry: "Retail",
+    brands: [
+      {
+        name: "Adobe",
+        ae: "Sarah Mitchell",
+        initials: "SM",
+        trustScore: 94,
+        trustTier: "high" as const,
+        readiness: ["MSA Active", "Previously Delivered", "Customer Reference"] as DealReadiness[],
+        whyTrust: "8-year relationship + proven delivery track record",
+      },
+      {
+        name: "Microsoft",
+        ae: "James Rivera",
+        initials: "JR",
+        trustScore: 91,
+        trustTier: "high" as const,
+        readiness: ["SME Ready", "MSA Active", "Cert Verified"] as DealReadiness[],
+        whyTrust: "Active MSA + certified team ready to engage",
+      },
+      {
+        name: "ServiceNow",
+        ae: null,
+        initials: null,
+        trustScore: null,
+        trustTier: null,
+        readiness: [] as DealReadiness[],
+        whyTrust: null,
+      },
+    ],
+  },
+  {
+    id: "2",
+    name: "JPMorgan Chase",
+    industry: "Financial Services",
+    brands: [
+      {
+        name: "Adobe",
+        ae: "Michael Chang",
+        initials: "MC",
+        trustScore: 96,
+        trustTier: "high" as const,
+        readiness: ["MSA Active", "Previously Delivered", "Compliance Ready"] as DealReadiness[],
+        whyTrust: "C-suite access + compliance-ready for financial sector",
+      },
+      {
+        name: "Microsoft",
+        ae: "Lisa Anderson",
+        initials: "LA",
+        trustScore: 93,
+        trustTier: "high" as const,
+        readiness: ["MSA Active", "Cert Verified", "SME Ready"] as DealReadiness[],
+        whyTrust: "Engineering partnership + certified specialists",
+      },
+      {
+        name: "ServiceNow",
+        ae: "David Kim",
+        initials: "DK",
+        trustScore: 89,
+        trustTier: "high" as const,
+        readiness: ["SME Ready", "Customer Reference"] as DealReadiness[],
+        whyTrust: "Strong SME bench + referenceable customer",
+      },
+    ],
+  },
+  {
+    id: "3",
+    name: "Walmart",
+    industry: "Retail",
+    brands: [
+      {
+        name: "Adobe",
+        ae: "Emily Rodriguez",
+        initials: "ER",
+        trustScore: 92,
+        trustTier: "high" as const,
+        readiness: ["Customer Reference", "MSA Active", "Previously Delivered"] as DealReadiness[],
+        whyTrust: "Executive access + willing to be a reference",
+      },
+      {
+        name: "Microsoft",
+        ae: "Chris Thompson",
+        initials: "CT",
+        trustScore: 88,
+        trustTier: "high" as const,
+        readiness: ["Previously Delivered", "SME Ready"] as DealReadiness[],
+        whyTrust: "Proven delivery + ready SME resources",
+      },
+      {
+        name: "ServiceNow",
+        ae: null,
+        initials: null,
+        trustScore: null,
+        trustTier: null,
+        readiness: [] as DealReadiness[],
+        whyTrust: null,
+      },
+    ],
+  },
+  {
+    id: "4",
+    name: "Boeing",
+    industry: "Manufacturing",
+    brands: [
+      {
+        name: "Adobe",
+        ae: "Nina Patel",
+        initials: "NP",
+        trustScore: 86,
+        trustTier: "high" as const,
+        readiness: ["Cert Verified", "SME Ready"] as DealReadiness[],
+        whyTrust: "Certified team + manufacturing vertical expertise",
+      },
+      {
+        name: "Microsoft",
+        ae: null,
+        initials: null,
+        trustScore: null,
+        trustTier: null,
+        readiness: [] as DealReadiness[],
+        whyTrust: null,
+      },
+      {
+        name: "ServiceNow",
+        ae: null,
+        initials: null,
+        trustScore: null,
+        trustTier: null,
+        readiness: [] as DealReadiness[],
+        whyTrust: null,
+      },
+    ],
+  },
+  {
+    id: "5",
+    name: "Pfizer",
+    industry: "Healthcare",
+    brands: [
+      {
+        name: "Adobe",
+        ae: null,
+        initials: null,
+        trustScore: null,
+        trustTier: null,
+        readiness: [] as DealReadiness[],
+        whyTrust: null,
+      },
+      {
+        name: "Microsoft",
+        ae: "Rachel Green",
+        initials: "RG",
+        trustScore: 87,
+        trustTier: "high" as const,
+        readiness: ["Previously Delivered", "Compliance Ready"] as DealReadiness[],
+        whyTrust: "Healthcare compliance + past successful delivery",
+      },
+      {
+        name: "ServiceNow",
+        ae: "Tom Bradley",
+        initials: "TB",
+        trustScore: 90,
+        trustTier: "high" as const,
+        readiness: ["MSA Active", "SME Ready", "Cert Verified"] as DealReadiness[],
+        whyTrust: "Active MSA + certified healthcare specialists",
+      },
+    ],
+  },
+];
+
+export function HyvaraTrustStepPartner() {
+  const [activeFilters, setActiveFilters] = useState<string[]>([]);
+
+  const totalActiveBrands = partnerAccountsTrust.reduce(
+    (sum, acc) => sum + acc.brands.filter(b => b.ae !== null).length,
+    0
+  );
+
+  const toggleFilter = (filter: string) => {
+    setActiveFilters(prev =>
+      prev.includes(filter)
+        ? prev.filter(f => f !== filter)
+        : [...prev, filter]
+    );
+  };
+
+  return (
+    <div className="space-y-10">
+      {/* Header - Recognition Moment */}
+      <div className="text-center space-y-5">
+        <div className="flex justify-center mb-6">
+          <div className="w-20 h-20 rounded-full bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center shadow-2xl shadow-orange-500/50 animate-pulse">
+            <SparklesIcon className="w-10 h-10 text-white" />
+          </div>
+        </div>
+        <h2 className="text-5xl font-bold text-white tracking-tight">
+          Trust + Deal Readiness
+        </h2>
+        <p className="text-2xl text-orange-400 font-bold">
+          Beyond overlap: See who's ready to close deals.
+        </p>
+        <p className="text-lg text-slate-400 max-w-3xl mx-auto">
+          Overlap shows potential. Trust + readiness signals show who can actually execute.
+        </p>
+      </div>
+
+      {/* Trust Dimensions Banner */}
+      <Card className="bg-gradient-to-br from-orange-500/5 to-orange-600/5 border-orange-500/20 p-6">
+        <div className="flex items-center justify-between mb-6">
+          <div>
+            <h3 className="text-lg font-semibold text-white mb-1">
+              4 Trust Dimensions Analyzed
+            </h3>
+            <p className="text-sm text-slate-400">
+              Track Record • Profile Match • Engagement • Verification
+            </p>
+          </div>
+          <Badge className="bg-gradient-to-r from-orange-500 to-orange-600 text-white border-0">
+            {totalActiveBrands} Active Connections
+          </Badge>
+        </div>
+
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="bg-slate-800/90 border border-slate-700 rounded-lg p-4">
+            <TrendingUpIcon className="w-5 h-5 text-orange-500 mb-2" />
+            <div className="text-xs text-slate-300 mb-1">Track Record</div>
+            <div className="text-sm font-medium text-white">Past delivery</div>
+          </div>
+          <div className="bg-slate-800/90 border border-slate-700 rounded-lg p-4">
+            <AwardIcon className="w-5 h-5 text-orange-500 mb-2" />
+            <div className="text-xs text-slate-300 mb-1">Profile Match</div>
+            <div className="text-sm font-medium text-white">Vertical fit</div>
+          </div>
+          <div className="bg-slate-800/90 border border-slate-700 rounded-lg p-4">
+            <ShieldCheckIcon className="w-5 h-5 text-orange-500 mb-2" />
+            <div className="text-xs text-slate-300 mb-1">Engagement</div>
+            <div className="text-sm font-medium text-white">Response rate</div>
+          </div>
+          <div className="bg-slate-800/90 border border-slate-700 rounded-lg p-4">
+            <FileCheckIcon className="w-5 h-5 text-orange-500 mb-2" />
+            <div className="text-xs text-slate-300 mb-1">Verification</div>
+            <div className="text-sm font-medium text-white">Artifact-backed</div>
+          </div>
+        </div>
+      </Card>
+
+      {/* Filter Bar - Non-functional visual */}
+      <div className="flex items-center gap-3 p-4 bg-slate-900/50 border border-slate-800 rounded-xl">
+        <div className="flex items-center gap-2">
+          <FilterIcon className="w-5 h-5 text-orange-400" />
+          <span className="text-sm font-semibold text-white">Quick Filters:</span>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {["High Trust", "MSA Active", "Has SME", "Has References"].map((filter) => (
+            <Button
+              key={filter}
+              variant="outline"
+              size="sm"
+              onClick={() => toggleFilter(filter)}
+              className={
+                activeFilters.includes(filter)
+                  ? "bg-orange-500/20 border-orange-500/50 text-orange-300 hover:bg-orange-500/30"
+                  : "bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700"
+              }
+            >
+              {filter}
+            </Button>
+          ))}
+        </div>
+      </div>
+
+      {/* Account × Brand Trust Matrix */}
+      <div className="bg-gradient-to-b from-slate-900/50 to-slate-950/50 border-2 border-slate-800 rounded-2xl overflow-hidden shadow-2xl">
+        <div className="overflow-x-auto">
+          <table className="w-full">
+            <thead>
+              <tr className="border-b-2 border-slate-700 bg-slate-900/80">
+                <th className="text-left p-6 text-sm uppercase tracking-widest font-bold text-slate-400">
+                  Your Customer
+                </th>
+                <th className="text-center p-6 text-sm uppercase tracking-widest font-bold text-slate-300">
+                  Adobe
+                </th>
+                <th className="text-center p-6 text-sm uppercase tracking-widest font-bold text-slate-300">
+                  Microsoft
+                </th>
+                <th className="text-center p-6 text-sm uppercase tracking-widest font-bold text-slate-300">
+                  ServiceNow
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-800/50">
+              {partnerAccountsTrust.map((account) => {
+                const activeBrands = account.brands.filter(b => b.ae !== null).length;
+                const isMultiBrand = activeBrands > 1;
+
+                return (
+                  <tr
+                    key={account.id}
+                    className={`border-b border-slate-800/50 transition-all group ${
+                      isMultiBrand
+                        ? "bg-gradient-to-r from-orange-500/15 via-orange-500/8 to-transparent hover:from-orange-500/20 hover:via-orange-500/12"
+                        : "hover:bg-slate-800/30"
+                    }`}
+                  >
+                    {/* Account Info */}
+                    <td className="p-6">
+                      <div className="space-y-1.5">
+                        <p className="text-lg font-bold text-white">
+                          {account.name}
+                        </p>
+                        <p className="text-xs text-slate-400">
+                          {account.industry} • {activeBrands} brand{activeBrands !== 1 ? 's' : ''} active
+                        </p>
+                      </div>
+                    </td>
+
+                    {/* Brand Columns */}
+                    {account.brands.map((brand, brandIndex) => (
+                      <td key={brandIndex} className="p-6">
+                        {brand.ae ? (
+                          <div className="flex flex-col items-center gap-3">
+                            {/* Brand AE Avatar */}
+                            <div className="relative">
+                              <div className="w-14 h-14 rounded-full bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center text-white font-bold text-base shadow-xl shadow-orange-500/40 border-2 border-orange-400/60">
+                                {brand.initials}
+                              </div>
+                              <div className="absolute -bottom-1 -right-1 w-5 h-5 bg-green-500 rounded-full border-2 border-slate-950 flex items-center justify-center">
+                                <CheckCircleIcon className="w-3 h-3 text-slate-950" />
+                              </div>
+                            </div>
+
+                            <div className="text-center space-y-2">
+                              <p className="text-sm font-bold text-white">{brand.ae}</p>
+
+                              {/* Trust Score */}
+                              {brand.trustScore && brand.trustTier && (
+                                <HyvaraTrustBadge
+                                  tier={brand.trustTier}
+                                  score={brand.trustScore}
+                                  size="md"
+                                  showLabel={true}
+                                />
+                              )}
+
+                              {/* Why Trust */}
+                              {brand.whyTrust && (
+                                <p className="text-xs text-orange-300/90 font-medium max-w-[200px]">
+                                  {brand.whyTrust}
+                                </p>
+                              )}
+
+                              {/* Deal Readiness Chips */}
+                              {brand.readiness && brand.readiness.length > 0 && (
+                                <div className="flex flex-col items-center gap-1.5 pt-2">
+                                  {brand.readiness.slice(0, 3).map((ready, readyIndex) => (
+                                    <div
+                                      key={readyIndex}
+                                      className="px-2.5 py-1 bg-green-500/25 border border-green-500/50 rounded text-[10px] font-bold text-green-300 whitespace-nowrap shadow-sm"
+                                    >
+                                      {ready}
+                                    </div>
+                                  ))}
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                        ) : (
+                          <div className="flex flex-col items-center gap-3 opacity-40 group-hover:opacity-60 transition-opacity">
+                            <div className="w-14 h-14 rounded-full bg-slate-800/50 border-2 border-dashed border-slate-700 flex items-center justify-center">
+                              <UnlockIcon className="w-6 h-6 text-slate-600" />
+                            </div>
+                            <div className="text-center space-y-1">
+                              <p className="text-xs text-slate-600 uppercase tracking-wider font-bold">Available</p>
+                              <p className="text-[10px] text-slate-700">No owner / No trust data</p>
+                            </div>
+                          </div>
+                        )}
+                      </td>
+                    ))}
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* Bottom Insight */}
+      <div className="text-center pt-6">
+        <p className="text-xl text-orange-400 font-bold tracking-wide">
+          Overlap is the start. Trust tells you who to bet on.
+        </p>
+      </div>
+    </div>
+  );
+}

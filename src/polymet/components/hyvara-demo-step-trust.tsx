@@ -1,42 +1,22 @@
-import { useState, useEffect } from "react";
-import {
-  SparklesIcon,
-  ShieldCheckIcon,
-  AwardIcon,
-  TrendingUpIcon,
-  ChevronDownIcon,
-  ChevronUpIcon,
-  StarIcon,
-  FilterIcon,
-  XIcon,
-  BuildingIcon,
-  UsersIcon,
-  EyeIcon,
-  MessageSquareIcon,
-  MailIcon,
-  SmartphoneIcon,
-  CalendarIcon,
-  UserIcon,
-  CheckCircleIcon,
-  SearchIcon,
-} from "lucide-react";
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import { Textarea } from "@/components/ui/textarea";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Input } from "@/components/ui/input";
-import { cn } from "@/lib/utils";
-import { HyvaraTrustBadge } from "@/polymet/components/hyvara-trust-badge";
-import { HyvaraMSABadge } from "@/polymet/components/hyvara-msa-badge";
+import { HyvaraTrustStepBrand } from "@/polymet/components/hyvara-trust-step-brand";
+import { HyvaraTrustStepPartner } from "@/polymet/components/hyvara-trust-step-partner";
 
-export function HyvaraDemoStepTrust() {
+interface HyvaraDemoStepTrustProps {
+  role?: "brand" | "partner";
+}
+
+export function HyvaraDemoStepTrust({ role = "brand" }: HyvaraDemoStepTrustProps) {
+  // Route to appropriate variant based on role
+  if (role === "partner") {
+    return <HyvaraTrustStepPartner />;
+  }
+
+  return <HyvaraTrustStepBrand />;
+}
+
+// Legacy implementation below - kept for backward compatibility
+// This can be removed once all references are updated
+export function HyvaraDemoStepTrustLegacy() {
   const [expandedPartners, setExpandedPartners] = useState<Set<string>>(
     new Set()
   );
@@ -733,7 +713,7 @@ export function HyvaraDemoStepTrust() {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8" style={{ display: 'none' }}>
       {/* Narrative Header */}
       <div className="text-center space-y-4">
         <div className="inline-flex items-center gap-3 px-6 py-3 bg-gradient-to-r from-orange-500/10 to-orange-600/10 border border-orange-500/20 rounded-full">
