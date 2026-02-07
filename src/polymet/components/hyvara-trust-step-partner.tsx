@@ -216,16 +216,14 @@ export function HyvaraTrustStepPartner() {
     );
   };
 
-  // Filter brands based on scope
-  const getVisibleBrands = () => {
-    if (brandScope === "All Brands") {
-      return ["Adobe", "Microsoft", "ServiceNow"];
-    }
-    return [brandScope];
-  };
-
-  const visibleBrands = getVisibleBrands();
   const activeConnections = getActiveConnections();
+  const allBrands = ["Adobe", "Microsoft", "ServiceNow"];
+  
+  // Check if a brand is in focus
+  const isBrandInFocus = (brandName: string) => {
+    if (brandScope === "All Brands") return true;
+    return brandName === brandScope;
+  };
 
   const toggleFilter = (filter: string) => {
     setActiveFilters(prev =>
@@ -318,6 +316,11 @@ export function HyvaraTrustStepPartner() {
               </button>
             ))}
           </div>
+          {brandScope !== "All Brands" && (
+            <span className="text-xs text-slate-500 font-medium">
+              Focused on {brandScope}
+            </span>
+          )}
         </div>
 
         {/* Quick Filters */}
@@ -355,11 +358,21 @@ export function HyvaraTrustStepPartner() {
                 <th className="text-left p-6 text-sm uppercase tracking-widest font-bold text-slate-400">
                   Your Customer
                 </th>
-                {visibleBrands.map((brand) => (
-                  <th key={brand} className="text-center p-6 text-sm uppercase tracking-widest font-bold text-slate-300">
-                    {brand}
-                  </th>
-                ))}
+                {allBrands.map((brand) => {
+                  const isInFocus = isBrandInFocus(brand);
+                  return (
+                    <th 
+                      key={brand} 
+                      className={`text-center p-6 text-sm uppercase tracking-widest font-bold transition-all ${
+                        isInFocus 
+                          ? "text-slate-300 shadow-[0_0_20px_rgba(249,115,22,0.3)] border-l-2 border-r-2 border-t-2 border-orange-500/40" 
+                          : "text-slate-600 opacity-30"
+                      }`}
+                    >
+                      {brand}
+                    </th>
+                  );
+                })}
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-800/50">
@@ -389,10 +402,17 @@ export function HyvaraTrustStepPartner() {
                     </td>
 
                     {/* Brand Columns */}
-                    {account.brands
-                      .filter(brand => visibleBrands.includes(brand.name))
-                      .map((brand, brandIndex) => (
-                      <td key={brandIndex} className="p-6">
+                    {account.brands.map((brand, brandIndex) => {
+                      const isInFocus = isBrandInFocus(brand.name);
+                      return (
+                        <td 
+                          key={brandIndex} 
+                          className={`p-6 transition-all ${
+                            isInFocus 
+                              ? "shadow-[0_0_15px_rgba(249,115,22,0.15)] border-l-2 border-r-2 border-orange-500/30" 
+                              : "opacity-30 pointer-events-none"
+                          }`}
+                        >
                         {brand.ae ? (
                           <div className="flex flex-col items-center gap-3">
                             {/* Brand AE Avatar */}
@@ -451,8 +471,9 @@ export function HyvaraTrustStepPartner() {
                             </div>
                           </div>
                         )}
-                      </td>
-                    ))}
+                        </td>
+                      );
+                    })}
                   </tr>
                 );
               })}
