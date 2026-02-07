@@ -142,7 +142,7 @@ export function HyvaraDemoEntry() {
 
               {/* Partner Account Executive Option */}
               <Link to="/demo/partner">
-                <div className="group relative p-8 bg-slate-800/50 border-2 border-slate-700 rounded-xl hover:border-orange-500 hover:bg-slate-800 transition-all h-full">
+                <div className="group relative p-8 bg-card border-2 border-border rounded-xl hover:border-orange-500 hover:bg-popover transition-all h-full shadow-md">
                   <div className="absolute inset-0 bg-gradient-to-br from-orange-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-xl" />
 
                   <div className="relative space-y-6">
@@ -150,17 +150,17 @@ export function HyvaraDemoEntry() {
                       <div className="w-14 h-14 rounded-lg bg-gradient-to-br from-orange-500/20 to-amber-500/20 flex items-center justify-center border border-orange-500/30">
                         <UsersIcon className="w-7 h-7 text-orange-400" />
                       </div>
-                      <ArrowRightIcon className="w-5 h-5 text-slate-600 group-hover:text-orange-400 transition-colors" />
+                      <ArrowRightIcon className="w-5 h-5 text-muted-foreground group-hover:text-orange-400 transition-colors" />
                     </div>
 
                     <div>
-                      <h3 className="text-xl font-semibold text-white mb-2">
+                      <h3 className="text-xl font-semibold text-foreground mb-2">
                         Partner Account Executive
                       </h3>
-                      <p className="text-sm text-slate-400 mb-4">
+                      <p className="text-sm text-muted-foreground mb-4">
                         Partner seeking brand collaboration
                       </p>
-                      <ul className="space-y-3 text-sm text-slate-400">
+                      <ul className="space-y-3 text-sm text-muted-foreground">
                         <li className="flex items-start gap-2">
                           <CheckIcon className="w-4 h-4 text-orange-400 mt-0.5 flex-shrink-0" />
                           <span>Upload your target account list and CRM</span>
@@ -224,7 +224,7 @@ export function HyvaraDemoEntry() {
             </Card>
 
             {/* Feature 2 */}
-            <Card className="bg-slate-900/50 border-slate-800 p-6 relative overflow-hidden group hover:border-orange-500/30 transition-all">
+            <Card className="bg-card border-border p-6 relative overflow-hidden group hover:border-orange-500/30 transition-all shadow-md">
               <div className="absolute inset-0 bg-gradient-to-br from-amber-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
               <div className="relative space-y-4">
                 <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500/20 to-orange-500/20 flex items-center justify-center border border-amber-500/30">
@@ -243,10 +243,10 @@ export function HyvaraDemoEntry() {
                   </svg>
                 </div>
                 <div>
-                  <h3 className="text-lg font-semibold text-white mb-2">
+                  <h3 className="text-lg font-semibold text-foreground mb-2">
                     Score Partner Influence
                   </h3>
-                  <p className="text-sm text-slate-400">
+                  <p className="text-sm text-muted-foreground">
                     Our Hyvara Score™ shows who has the strongest relationships
                   </p>
                 </div>
@@ -254,7 +254,7 @@ export function HyvaraDemoEntry() {
             </Card>
 
             {/* Feature 3 */}
-            <Card className="bg-slate-900/50 border-slate-800 p-6 relative overflow-hidden group hover:border-orange-500/30 transition-all">
+            <Card className="bg-card border-border p-6 relative overflow-hidden group hover:border-orange-500/30 transition-all shadow-md">
               <div className="absolute inset-0 bg-gradient-to-br from-orange-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
               <div className="relative space-y-4">
                 <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500/20 to-amber-500/20 flex items-center justify-center border border-orange-500/30">
@@ -273,10 +273,10 @@ export function HyvaraDemoEntry() {
                   </svg>
                 </div>
                 <div>
-                  <h3 className="text-lg font-semibold text-white mb-2">
+                  <h3 className="text-lg font-semibold text-foreground mb-2">
                     Request Warm Intros
                   </h3>
-                  <p className="text-sm text-slate-400">
+                  <p className="text-sm text-muted-foreground">
                     Turn cold outreach into trusted referrals that close faster
                   </p>
                 </div>
