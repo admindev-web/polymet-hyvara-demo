@@ -12,6 +12,7 @@ import {
 import {
   HyvaraDemoStepper,
   demoSteps,
+  type DemoStep,
 } from "@/polymet/components/hyvara-demo-stepper";
 import { HyvaraDemoStepIngestion } from "@/polymet/components/hyvara-demo-step-ingestion";
 import { HyvaraDemoStepProblemPartner } from "@/polymet/components/hyvara-demo-step-problem-partner";
@@ -19,12 +20,14 @@ import { HyvaraDemoStepOwnership } from "@/polymet/components/hyvara-demo-step-o
 import { HyvaraDemoStepTrust } from "@/polymet/components/hyvara-demo-step-trust";
 import { HyvaraDemoStepDecisionPartner } from "@/polymet/components/hyvara-demo-step-decision-partner";
 import { HyvaraDemoStepConnectionPartner } from "@/polymet/components/hyvara-demo-step-connection-partner";
-import { HyvaraDemoStepMemory } from "@/polymet/components/hyvara-demo-step-memory";
 import { HyvaraDemoStepPortfolio } from "@/polymet/components/hyvara-demo-step-portfolio";
 import { HyvaraDemoStepValueRecap } from "@/polymet/components/hyvara-demo-step-value-recap";
 
 // Polymet usage anchor - ensures static analysis detects component usage
 const _polymetUsageAnchor = HyvaraDemoStepConnectionPartner;
+
+// Partner-specific steps (excluding Memory at position 6)
+const partnerDemoSteps: DemoStep[] = demoSteps.filter((step) => step.id !== 6);
 
 export function HyvaraDemoPartner() {
   const [currentStep, setCurrentStep] = useState(0);
@@ -54,10 +57,8 @@ export function HyvaraDemoPartner() {
       case 5:
         return <HyvaraDemoStepConnectionPartner />;
       case 6:
-        return <HyvaraDemoStepMemory />;
-      case 7:
         return <HyvaraDemoStepPortfolio />;
-      case 8:
+      case 7:
         return <HyvaraDemoStepValueRecap />;
       default:
         return null;
@@ -65,7 +66,7 @@ export function HyvaraDemoPartner() {
   };
 
   const handleNext = () => {
-    if (currentStep < demoSteps.length - 1) {
+    if (currentStep < partnerDemoSteps.length - 1) {
       setCurrentStep(currentStep + 1);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -137,6 +138,7 @@ export function HyvaraDemoPartner() {
           <HyvaraDemoStepper
             currentStep={currentStep}
             onStepClick={handleStepClick}
+            steps={partnerDemoSteps}
           />
         </div>
 
@@ -157,10 +159,10 @@ export function HyvaraDemoPartner() {
             </Button>
 
             <div className="text-sm text-muted-foreground">
-              Step {currentStep + 1} of {demoSteps.length}
+              Step {currentStep + 1} of {partnerDemoSteps.length}
             </div>
 
-            {currentStep < demoSteps.length - 1 ? (
+            {currentStep < partnerDemoSteps.length - 1 ? (
               <Button
                 onClick={handleNext}
                 className="bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 hover:from-orange-600 hover:via-amber-600 hover:to-orange-700 shadow-sm shadow-orange-500/20"
@@ -192,7 +194,7 @@ export function HyvaraDemoPartner() {
             </Button>
 
             <div className="text-sm text-muted-foreground">
-              Step {currentStep + 1} of {demoSteps.length}
+              Step {currentStep + 1} of {partnerDemoSteps.length}
             </div>
 
             <div className="w-[100px]" />

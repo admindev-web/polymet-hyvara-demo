@@ -55,17 +55,19 @@ interface HyvaraDemoStepperProps {
   currentStep: number;
   onStepClick?: (step: number) => void;
   className?: string;
+  steps?: DemoStep[]; // Optional custom steps array (defaults to demoSteps)
 }
 
 export function HyvaraDemoStepper({
   currentStep,
   onStepClick,
   className,
+  steps = demoSteps,
 }: HyvaraDemoStepperProps) {
   return (
     <div className={cn("w-full", className)}>
       <div className="flex items-center justify-between">
-        {demoSteps.map((step, index) => (
+        {steps.map((step, index) => (
           <div key={step.id} className="flex items-center flex-1">
             {/* Step Circle */}
             <button
@@ -127,7 +129,7 @@ export function HyvaraDemoStepper({
             </button>
 
             {/* Connector Line */}
-            {index < demoSteps.length - 1 && (
+            {index < steps.length - 1 && (
               <div
                 className={cn(
                   "h-[1px] flex-1 mx-2 transition-all",
