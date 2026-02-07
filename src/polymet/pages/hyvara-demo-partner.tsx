@@ -125,7 +125,7 @@ export function HyvaraDemoPartner() {
             onClick={handlePrevious}
             disabled={currentStep === 0}
             variant="outline"
-            className="border-slate-700 text-white hover:bg-slate-800 hover:text-white disabled:opacity-50 disabled:cursor-not-allowed"
+            className="border-slate-600 bg-slate-800/50 text-white hover:bg-slate-700 hover:text-white hover:border-slate-500 disabled:opacity-30 disabled:cursor-not-allowed"
           >
             <ArrowLeftIcon className="w-4 h-4 mr-2" />
             Previous
