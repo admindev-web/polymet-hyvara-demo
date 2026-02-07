@@ -417,13 +417,21 @@ export function HyvaraTrustStepPartner() {
                   >
                     {/* Account Info */}
                     <td className="p-6">
-                      <div className="space-y-1.5">
+                      <div className="space-y-2.5">
                         <p className="text-lg font-bold text-white">
                           {account.name}
                         </p>
                         <p className="text-xs text-slate-400">
                           {account.industry} • {activeBrands} brand{activeBrands !== 1 ? 's' : ''} active
                         </p>
+                        
+                        {/* Partner-Account Level Indicators */}
+                        {account.hasNDA && (
+                          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-green-500/20 border border-green-500/40 rounded text-[10px] font-bold text-green-300">
+                            <ShieldCheckIcon className="w-3 h-3" />
+                            NDA Active
+                          </div>
+                        )}
                       </div>
                     </td>
 
@@ -490,13 +498,13 @@ export function HyvaraTrustStepPartner() {
                                 </p>
                               )}
 
-                              {/* Deal Readiness Chips */}
+                              {/* Deal Readiness Chips - Rep Level Only */}
                               {brand.readiness && brand.readiness.length > 0 && (
                                 <div className="flex flex-col items-center gap-1.5 pt-2">
                                   {brand.readiness.slice(0, 3).map((ready, readyIndex) => (
                                     <div
                                       key={readyIndex}
-                                      className="px-2.5 py-1 bg-green-500/25 border border-green-500/50 rounded text-[10px] font-bold text-green-300 whitespace-nowrap shadow-sm"
+                                      className="px-2.5 py-1 bg-blue-500/20 border border-blue-500/40 rounded text-[10px] font-bold text-blue-300 whitespace-nowrap shadow-sm"
                                     >
                                       {ready}
                                     </div>
