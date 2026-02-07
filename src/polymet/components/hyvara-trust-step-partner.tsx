@@ -233,6 +233,26 @@ export function HyvaraTrustStepPartner() {
     );
   };
 
+  // Check if a cell matches active filters
+  const cellMatchesFilters = (brand: typeof partnerAccountsTrust[0]['brands'][0]) => {
+    // If no filters active, all cells match
+    if (activeFilters.length === 0) return true;
+    
+    // If cell is "Available" (no AE), it never matches filters
+    if (!brand.ae || !brand.trustScore) return false;
+
+    // Check each active filter
+    const checks = {
+      "High Trust": brand.trustScore >= 90,
+      "MSA Active": brand.readiness.includes("MSA Active"),
+      "Has SME": brand.readiness.includes("SME Ready"),
+      "Has References": brand.readiness.includes("Customer Reference"),
+    };
+
+    // Cell matches if ALL active filters pass
+    return activeFilters.every(filter => checks[filter as keyof typeof checks]);
+  };
+
   return (
     <div className="space-y-10">
       {/* Header - Recognition Moment */}
@@ -404,6 +424,25 @@ export function HyvaraTrustStepPartner() {
                     {/* Brand Columns */}
                     {account.brands.map((brand, brandIndex) => {
                       const isInFocus = isBrandInFocus(brand.name);
+                      const matchesFilters = cellMatchesFilters(brand);
+                      const isAvailable = !brand.ae;
+                      
+                      // Determine cell opacity and styling
+                      let cellOpacity = "opacity-100";
+                      let cellFilter = "";
+                      
+                      if (!isInFocus) {
+                        // Brand not in focus - always dimmed
+                        cellOpacity = "opacity-30";
+                      } else if (isAvailable) {
+                        // Available cells always muted
+                        cellOpacity = "opacity-40";
+                      } else if (activeFilters.length > 0 && !matchesFilters) {
+                        // Has active filters but doesn't match - mute with grayscale
+                        cellOpacity = "opacity-35";
+                        cellFilter = "grayscale";
+                      }
+                      
                       return (
                         <td 
                           key={brandIndex} 
@@ -414,7 +453,7 @@ export function HyvaraTrustStepPartner() {
                           }`}
                         >
                         {brand.ae ? (
-                          <div className="flex flex-col items-center gap-3">
+                          <div className={`flex flex-col items-center gap-3 transition-all duration-300 ${cellOpacity} ${cellFilter}`}>
                             {/* Brand AE Avatar */}
                             <div className="relative">
                               <div className="w-14 h-14 rounded-full bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center text-white font-bold text-base shadow-xl shadow-orange-500/40 border-2 border-orange-400/60">
@@ -461,7 +500,7 @@ export function HyvaraTrustStepPartner() {
                             </div>
                           </div>
                         ) : (
-                          <div className="flex flex-col items-center gap-3 opacity-40 group-hover:opacity-60 transition-opacity">
+                          <div className={`flex flex-col items-center gap-3 transition-all duration-300 ${cellOpacity}`}>
                             <div className="w-14 h-14 rounded-full bg-slate-800/50 border-2 border-dashed border-slate-700 flex items-center justify-center">
                               <UnlockIcon className="w-6 h-6 text-slate-600" />
                             </div>
