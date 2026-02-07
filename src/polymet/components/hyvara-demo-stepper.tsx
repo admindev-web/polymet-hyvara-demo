@@ -45,10 +45,10 @@ export const demoSteps: DemoStep[] = [
   },
   {
     id: 7,
-    title: "The Portfolio",
-    subtitle: "Aggregated insights for leaders",
+    title: "Your Advantage",
+    subtitle: "Partner AE value & ROI",
   },
-  { id: 8, title: "Your Advantage", subtitle: "Partner AE value & ROI" },
+  { id: 8, title: "The Recap", subtitle: "Value summary & next steps" },
 ];
 
 interface HyvaraDemoStepperProps {
