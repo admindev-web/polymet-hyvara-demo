@@ -6,6 +6,7 @@ import {
   BuildingIcon,
   TrendingUpIcon,
   AlertCircleIcon,
+  StarIcon,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -13,6 +14,56 @@ import { HyvaraTrustBadge } from "@/polymet/components/hyvara-trust-badge";
 
 // Partner Leverage types - what the Partner offers to accelerate Brand AE deals
 type PartnerLeverage = "SME Ready" | "Customer Reference" | "MSA Active" | "Previously Delivered" | "Engineering Partner" | "Fast-Track Legal";
+
+// Helper function to calculate account priority score
+function calculatePriorityScore(account: typeof partnerAccounts[0]) {
+  const activeBrands = account.brands.filter(b => b.ae !== null).length;
+  const totalLeverage = account.brands.reduce((sum, b) => sum + (b.leverage?.length || 0), 0);
+  const revenueValue = parseFloat(account.totalRevenue.replace(/[$M,]/g, ''));
+  
+  // Multi-brand accounts with high leverage get highest priority
+  return (activeBrands * 100) + (totalLeverage * 20) + (revenueValue * 10);
+}
+
+// Helper function to determine which brand to start with
+function getRecommendedBrand(brands: typeof partnerAccounts[0]['brands']) {
+  const activeBrands = brands.filter(b => b.ae !== null);
+  if (activeBrands.length === 0) return null;
+  
+  // Prioritize by: stage progression + leverage count
+  const stageScore: Record<string, number> = {
+    'Negotiation': 100,
+    'Proposal': 80,
+    'Discovery': 60,
+    'Qualification': 40,
+  };
+  
+  return activeBrands.reduce((best, current) => {
+    const currentScore = (stageScore[current.stage] || 0) + (current.leverage?.length || 0) * 10;
+    const bestScore = (stageScore[best.stage] || 0) + (best.leverage?.length || 0) * 10;
+    return currentScore > bestScore ? current : best;
+  });
+}
+
+// Helper function to generate account justification
+function getAccountJustification(account: typeof partnerAccounts[0]) {
+  const activeBrands = account.brands.filter(b => b.ae !== null).length;
+  const leverageTypes = [...new Set(account.brands.flatMap(b => b.leverage || []))];
+  
+  if (activeBrands > 1 && leverageTypes.includes('MSA Active')) {
+    return `${activeBrands} brands active + MSA in place`;
+  }
+  if (account.relationshipStrength.includes('Executive') && leverageTypes.includes('Customer Reference')) {
+    return 'Executive access + customer reference';
+  }
+  if (leverageTypes.includes('Fast-Track Legal') && leverageTypes.includes('SME Ready')) {
+    return 'Fast-track legal + SME ready';
+  }
+  if (leverageTypes.includes('Previously Delivered')) {
+    return `${account.relationshipStrength} + proven delivery`;
+  }
+  return `${activeBrands} brand${activeBrands > 1 ? 's' : ''} active • ${account.relationshipStrength}`;
+}
 
 // Mock data - Partner's customer relationships with multi-brand opportunities
 const partnerAccounts = [
@@ -112,6 +163,18 @@ const totalBrandOpportunities = partnerAccounts.reduce(
   0
 );
 const untappedOpportunities = totalBrandOpportunities - totalBrandConnections;
+
+// Calculate priority rankings
+const accountsWithPriority = partnerAccounts
+  .map(acc => ({
+    ...acc,
+    priorityScore: calculatePriorityScore(acc),
+    recommendedBrand: getRecommendedBrand(acc.brands),
+    justification: getAccountJustification(acc),
+  }))
+  .sort((a, b) => b.priorityScore - a.priorityScore);
+
+const topPriorityIds = accountsWithPriority.slice(0, 2).map(a => a.id);
 
 export function HyvaraDemoStepOwnership() {
   return (
@@ -229,15 +292,18 @@ export function HyvaraDemoStepOwnership() {
                 </tr>
               </thead>
               <tbody>
-                {partnerAccounts.map((account) => {
+                {accountsWithPriority.map((account) => {
                   const activeBrands = account.brands.filter(b => b.ae !== null).length;
                   const isMultiBrand = activeBrands > 1;
+                  const isTopPriority = topPriorityIds.includes(account.id);
                   
                   return (
                     <tr
                       key={account.id}
                       className={`border-b border-border/50 transition-all hover:bg-orange-500/5 ${
-                        isMultiBrand
+                        isTopPriority
+                          ? "bg-gradient-to-r from-orange-500/20 via-orange-500/10 to-transparent"
+                          : isMultiBrand
                           ? "bg-gradient-to-r from-orange-500/15 via-orange-500/8 to-transparent"
                           : ""
                       }`}
@@ -245,13 +311,22 @@ export function HyvaraDemoStepOwnership() {
                       {/* Account Info */}
                       <td className="p-6">
                         <div className="flex items-center gap-4">
-                          {isMultiBrand && (
+                          {/* Priority Indicator */}
+                          {isTopPriority ? (
+                            <div className="flex-shrink-0 relative">
+                              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-orange-500/40 to-orange-600/40 border-2 border-orange-400/70 flex items-center justify-center shadow-xl shadow-orange-500/50 animate-pulse">
+                                <StarIcon className="w-5 h-5 text-orange-300 fill-orange-300" />
+                              </div>
+                              <div className="absolute -top-1 -right-1 w-3 h-3 bg-orange-400 rounded-full border-2 border-background" />
+                            </div>
+                          ) : isMultiBrand ? (
                             <div className="flex-shrink-0">
                               <div className="w-10 h-10 rounded-full bg-gradient-to-br from-orange-500/30 to-orange-600/30 border-2 border-orange-500/50 flex items-center justify-center shadow-lg shadow-orange-500/30">
                                 <ZapIcon className="w-5 h-5 text-orange-400" />
                               </div>
                             </div>
-                          )}
+                          ) : null}
+                          
                           <div className="space-y-1">
                             <div className="flex items-center gap-2">
                               <p className="text-base font-bold text-foreground">
@@ -263,56 +338,86 @@ export function HyvaraDemoStepOwnership() {
                                 size="sm"
                                 showLabel={false}
                               />
+                              {isTopPriority && (
+                                <span className="text-[9px] font-bold text-orange-400 uppercase tracking-wider px-1.5 py-0.5 bg-orange-500/20 border border-orange-500/40 rounded">
+                                  Start Here
+                                </span>
+                              )}
                             </div>
-                            <p className="text-xs text-muted-foreground">
-                              {account.relationshipStrength} • {account.industry}
+                            {/* Justification micro-copy */}
+                            <p className="text-[11px] text-orange-300/90 font-medium">
+                              {account.justification}
                             </p>
                           </div>
                         </div>
                       </td>
 
                       {/* Brand Columns */}
-                      {account.brands.map((brand, brandIndex) => (
-                        <td key={brandIndex} className="p-6">
-                          {brand.ae ? (
-                            <div className="flex flex-col items-center gap-3">
-                              <div className="w-12 h-12 rounded-full bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center text-white font-bold text-sm shadow-lg shadow-orange-500/30 border-2 border-orange-400/50">
-                                {brand.initials}
-                              </div>
-                              <div className="text-center space-y-1.5">
-                                <p className="text-xs font-semibold text-foreground">{brand.ae}</p>
-                                <div className="flex items-center justify-center gap-1">
-                                  <CheckCircleIcon className="w-3 h-3 text-orange-400" />
-                                  <span className="text-[10px] text-orange-400 font-medium">Verified</span>
-                                </div>
-                                <p className="text-xs text-muted-foreground">{brand.stage}</p>
-                                <p className="text-sm font-bold text-foreground">{brand.revenue}</p>
-                                
-                                {/* Partner Leverage Badges */}
-                                {brand.leverage && brand.leverage.length > 0 && (
-                                  <div className="flex flex-col items-center gap-1 pt-1">
-                                    {brand.leverage.map((lev, levIndex) => (
-                                      <div
-                                        key={levIndex}
-                                        className="px-2 py-0.5 bg-orange-500/20 border border-orange-500/40 rounded text-[9px] font-medium text-orange-300 whitespace-nowrap"
-                                      >
-                                        {lev}
-                                      </div>
-                                    ))}
-                                  </div>
+                      {account.brands.map((brand, brandIndex) => {
+                        const isRecommendedBrand = account.recommendedBrand?.name === brand.name;
+                        
+                        return (
+                          <td key={brandIndex} className="p-6">
+                            {brand.ae ? (
+                              <div className={`flex flex-col items-center gap-3 relative ${
+                                isRecommendedBrand && isTopPriority ? 'ring-2 ring-orange-400/40 rounded-xl p-3 bg-orange-500/10' : ''
+                              }`}>
+                                {/* Recommended brand glow effect */}
+                                {isRecommendedBrand && isTopPriority && (
+                                  <div className="absolute inset-0 bg-gradient-to-br from-orange-500/20 to-transparent rounded-xl blur-sm" />
                                 )}
+                                
+                                <div className="relative">
+                                  <div className={`w-12 h-12 rounded-full bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center text-white font-bold text-sm shadow-lg shadow-orange-500/30 border-2 ${
+                                    isRecommendedBrand && isTopPriority
+                                      ? 'border-orange-300/80 shadow-orange-400/50'
+                                      : 'border-orange-400/50'
+                                  }`}>
+                                    {brand.initials}
+                                  </div>
+                                  {/* Recommended indicator */}
+                                  {isRecommendedBrand && isTopPriority && (
+                                    <div className="absolute -top-1 -right-1 w-4 h-4 bg-orange-400 rounded-full border-2 border-background flex items-center justify-center">
+                                      <StarIcon className="w-2.5 h-2.5 text-background fill-background" />
+                                    </div>
+                                  )}
+                                </div>
+                                
+                                <div className="text-center space-y-1.5 relative">
+                                  <p className="text-xs font-semibold text-foreground">{brand.ae}</p>
+                                  <div className="flex items-center justify-center gap-1">
+                                    <CheckCircleIcon className="w-3 h-3 text-orange-400" />
+                                    <span className="text-[10px] text-orange-400 font-medium">Verified</span>
+                                  </div>
+                                  <p className="text-xs text-muted-foreground">{brand.stage}</p>
+                                  <p className="text-sm font-bold text-foreground">{brand.revenue}</p>
+                                  
+                                  {/* Partner Leverage Badges */}
+                                  {brand.leverage && brand.leverage.length > 0 && (
+                                    <div className="flex flex-col items-center gap-1 pt-1">
+                                      {brand.leverage.map((lev, levIndex) => (
+                                        <div
+                                          key={levIndex}
+                                          className="px-2 py-0.5 bg-orange-500/20 border border-orange-500/40 rounded text-[9px] font-medium text-orange-300 whitespace-nowrap"
+                                        >
+                                          {lev}
+                                        </div>
+                                      ))}
+                                    </div>
+                                  )}
+                                </div>
                               </div>
-                            </div>
-                          ) : (
-                            <div className="flex flex-col items-center gap-2 opacity-30">
-                              <div className="w-12 h-12 rounded-full bg-muted/30 border-2 border-dashed border-border flex items-center justify-center">
-                                <AlertCircleIcon className="w-5 h-5 text-muted-foreground" />
+                            ) : (
+                              <div className="flex flex-col items-center gap-2 opacity-30">
+                                <div className="w-12 h-12 rounded-full bg-muted/30 border-2 border-dashed border-border flex items-center justify-center">
+                                  <AlertCircleIcon className="w-5 h-5 text-muted-foreground" />
+                                </div>
+                                <p className="text-[10px] text-muted-foreground uppercase tracking-wider">Available</p>
                               </div>
-                              <p className="text-[10px] text-muted-foreground uppercase tracking-wider">Available</p>
-                            </div>
-                          )}
-                        </td>
-                      ))}
+                            )}
+                          </td>
+                        );
+                      })}
 
                       {/* Total Revenue */}
                       <td className="p-6 text-right">
