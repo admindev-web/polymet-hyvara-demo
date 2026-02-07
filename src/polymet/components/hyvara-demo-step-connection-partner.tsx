@@ -331,12 +331,7 @@ export function HyvaraDemoStepConnectionPartner() {
   };
 
   const handleAccountClick = (accountId: string) => {
-    const account = accounts.find((a) => a.id === accountId);
-    if (account?.isGated) {
-      setShowUnlockModal(true);
-    } else {
-      setSelectedAccountId(accountId);
-    }
+    setSelectedAccountId(accountId);
   };
 
   return (
@@ -488,11 +483,11 @@ export function HyvaraDemoStepConnectionPartner() {
 
         {/* RIGHT COLUMN - Connection Panel */}
         <div className="col-span-8">
-          {selectedAccount && !selectedAccount.isGated ? (
-            <Card className="p-6 bg-slate-900/50 border-slate-800">
+          {selectedAccount ? (
+            <Card className="p-6 bg-slate-900/50 border-slate-800 relative">
               <div className="space-y-6">
                 {/* Account Header */}
-                <div>
+                <div className={selectedAccount.isGated ? "blur-sm" : ""}>
                   <h3 className="text-2xl font-bold text-white mb-1">
                     {selectedAccount.name}
                   </h3>
@@ -502,7 +497,7 @@ export function HyvaraDemoStepConnectionPartner() {
                 </div>
 
                 {/* Brand AE Cards */}
-                {brandActivity && brandActivity.brandAEs.length > 0 ? (
+                {!selectedAccount.isGated && brandActivity && brandActivity.brandAEs.length > 0 ? (
                   <div className="space-y-4">
                     {brandActivity.brandAEs.map((brandAE, idx) => (
                       <Card
@@ -583,7 +578,7 @@ export function HyvaraDemoStepConnectionPartner() {
                       </Card>
                     ))}
                   </div>
-                ) : (
+                ) : !selectedAccount.isGated ? (
                   <div className="text-center py-12">
                     <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-slate-800/50 border border-slate-700 mb-4">
                       <SparklesIcon className="w-8 h-8 text-slate-600" />
@@ -592,64 +587,68 @@ export function HyvaraDemoStepConnectionPartner() {
                       No {brandScope.charAt(0).toUpperCase() + brandScope.slice(1)} activity detected
                     </p>
                   </div>
-                )}
-              </div>
-            </Card>
-          ) : selectedAccount && selectedAccount.isGated ? (
-            <Card className="p-6 bg-slate-900/50 border-slate-800">
-              <div className="space-y-6">
-                {/* Account Header (Blurred) */}
-                <div className="blur-sm">
-                  <h3 className="text-2xl font-bold text-white mb-1">
-                    {selectedAccount.name}
-                  </h3>
-                  <p className="text-sm text-slate-400">
-                    {brandScope.charAt(0).toUpperCase() + brandScope.slice(1)} connections
-                  </p>
-                </div>
+                ) : null}
 
-                {/* Gated Content Placeholder */}
-                <div className="blur-sm pointer-events-none">
-                  <Card className="p-5 bg-slate-800/50 border-slate-700">
-                    <div className="flex items-start gap-4">
-                      <div className="w-14 h-14 rounded-full bg-slate-700" />
-                      <div className="flex-1 space-y-2">
-                        <div className="h-4 bg-slate-700 rounded w-32" />
-                        <div className="h-3 bg-slate-700 rounded w-24" />
-                        <div className="flex gap-2">
-                          <div className="h-6 bg-slate-700 rounded w-16" />
-                          <div className="h-6 bg-slate-700 rounded w-20" />
+                {/* Gated Content Overlay */}
+                {selectedAccount.isGated && (
+                  <>
+                    {/* Blurred Placeholder Cards */}
+                    <div className="blur-sm pointer-events-none space-y-4">
+                      <Card className="p-5 bg-slate-800/50 border-slate-700">
+                        <div className="flex items-start gap-4">
+                          <div className="w-14 h-14 rounded-full bg-slate-700" />
+                          <div className="flex-1 space-y-2">
+                            <div className="h-4 bg-slate-700 rounded w-32" />
+                            <div className="h-3 bg-slate-700 rounded w-24" />
+                            <div className="flex gap-2">
+                              <div className="h-6 bg-slate-700 rounded w-16" />
+                              <div className="h-6 bg-slate-700 rounded w-20" />
+                            </div>
+                          </div>
                         </div>
+                      </Card>
+                      <Card className="p-5 bg-slate-800/50 border-slate-700">
+                        <div className="flex items-start gap-4">
+                          <div className="w-14 h-14 rounded-full bg-slate-700" />
+                          <div className="flex-1 space-y-2">
+                            <div className="h-4 bg-slate-700 rounded w-40" />
+                            <div className="h-3 bg-slate-700 rounded w-28" />
+                            <div className="flex gap-2">
+                              <div className="h-6 bg-slate-700 rounded w-20" />
+                              <div className="h-6 bg-slate-700 rounded w-16" />
+                            </div>
+                          </div>
+                        </div>
+                      </Card>
+                    </div>
+
+                    {/* Unlock Overlay */}
+                    <div className="absolute inset-0 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm rounded-lg">
+                      <div className="text-center space-y-4 max-w-sm px-6">
+                        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-slate-800 border border-slate-700 mb-2">
+                          <LockIcon className="w-8 h-8 text-slate-500" />
+                        </div>
+                        <div>
+                          <h4 className="text-lg font-semibold text-white mb-2">
+                            Additional verified connections available
+                          </h4>
+                          <p className="text-sm text-slate-400">
+                            Unlock to see all Brand AE matches for this account
+                          </p>
+                        </div>
+                        <Button
+                          onClick={() => setShowUnlockModal(true)}
+                          className="bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white"
+                        >
+                          Unlock full access
+                        </Button>
+                        <p className="text-xs text-slate-500">
+                          Demo preview — pricing shown later
+                        </p>
                       </div>
                     </div>
-                  </Card>
-                </div>
-
-                {/* Unlock Overlay */}
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="text-center space-y-4 max-w-sm">
-                    <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-slate-800 border border-slate-700 mb-2">
-                      <LockIcon className="w-8 h-8 text-slate-500" />
-                    </div>
-                    <div>
-                      <h4 className="text-lg font-semibold text-white mb-2">
-                        More connections available
-                      </h4>
-                      <p className="text-sm text-slate-400">
-                        Additional verified matches exist for this account
-                      </p>
-                    </div>
-                    <Button
-                      onClick={() => setShowUnlockModal(true)}
-                      className="bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white"
-                    >
-                      Unlock Full Network Access
-                    </Button>
-                    <p className="text-xs text-slate-500">
-                      Demo preview — pricing shown later
-                    </p>
-                  </div>
-                </div>
+                  </>
+                )}
               </div>
             </Card>
           ) : null}
