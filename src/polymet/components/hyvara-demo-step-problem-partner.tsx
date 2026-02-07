@@ -198,9 +198,9 @@ export function HyvaraDemoStepProblemPartner() {
   const colors = brandColors[selectedBrand];
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-8">
       {/* Header */}
-      <div className="text-center space-y-5">
+      <div className="text-center space-y-4">
         <div className="inline-flex items-center gap-3 px-6 py-3 bg-red-500/10 border border-red-500/20 rounded-full">
           <AlertCircleIcon className="w-6 h-6 text-red-400" />
           <span className="text-4xl font-bold text-red-400">The Problem</span>
@@ -289,7 +289,7 @@ export function HyvaraDemoStepProblemPartner() {
                     <h4 className="font-semibold text-foreground text-base leading-tight">
                       {account.name}
                     </h4>
-                    <p className="text-xs text-green-400 mt-1">{account.yourRelationship}</p>
+                    <p className="text-sm font-semibold text-green-400 mt-1">{account.yourRelationship}</p>
                   </div>
                   <Badge variant="outline" className="border-slate-700 text-slate-400 text-xs whitespace-nowrap">
                     {account.revenue}
@@ -530,22 +530,22 @@ export function HyvaraDemoStepProblemPartner() {
       </Card>
 
       {/* Bottom Line */}
-      <Card className="bg-gradient-to-br from-slate-900 via-slate-900/50 to-slate-900 border-orange-500/30 p-8 shadow-[0_0_40px_rgba(249,115,22,0.1)]">
+      <Card className="bg-gradient-to-br from-orange-500 via-orange-600 to-orange-500 border-orange-600 p-8 shadow-[0_0_40px_rgba(249,115,22,0.3)]">
         <div className="flex items-start gap-5">
-          <div className="w-14 h-14 rounded-xl bg-orange-500/20 border border-orange-500/30 flex items-center justify-center flex-shrink-0">
-            <AlertCircleIcon className="w-7 h-7 text-orange-400" />
+          <div className="w-14 h-14 rounded-xl bg-red-500 border-2 border-red-600 flex items-center justify-center flex-shrink-0">
+            <AlertCircleIcon className="w-7 h-7 text-white" />
           </div>
           <div className="space-y-4">
-            <h3 className="text-2xl font-bold text-foreground">
+            <h3 className="text-2xl font-bold text-black">
               Your Strongest Relationships Are Invisible to the People Who Need Them
             </h3>
-            <p className="text-lg text-foreground/80 leading-relaxed">
+            <p className="text-lg text-black/90 leading-relaxed">
               You have valuable customer relationships across Adobe, Microsoft, Salesforce, and ServiceNow.
               You have SME resources ready to help. But overlap-only tools don't show you which Brand AEs own those accounts, where relationship density exists, or who's worth engaging.
             </p>
-            <div className="pt-3 border-t border-slate-800">
-              <p className="text-sm text-muted-foreground italic">
-                <strong className="text-orange-400">Existing tools show overlap.</strong> They don't show ownership, trust signals, relationship density, or where your presales investment will convert fastest.
+            <div className="pt-3 border-t border-orange-700">
+              <p className="text-sm text-black/80 italic">
+                <strong className="text-black font-bold">Existing tools show overlap.</strong> They don't show ownership, trust signals, relationship density, or where your presales investment will convert fastest.
               </p>
             </div>
           </div>
