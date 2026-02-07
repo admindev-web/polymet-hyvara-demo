@@ -11,6 +11,9 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { HyvaraTrustBadge } from "@/polymet/components/hyvara-trust-badge";
 
+// Partner Leverage types - what the Partner offers to accelerate Brand AE deals
+type PartnerLeverage = "SME Ready" | "Customer Reference" | "MSA Active" | "Previously Delivered" | "Engineering Partner" | "Fast-Track Legal";
+
 // Mock data - Partner's customer relationships with multi-brand opportunities
 const partnerAccounts = [
   {
@@ -23,9 +26,9 @@ const partnerAccounts = [
     trustTier: "high" as const,
     relationshipStrength: "Executive Access",
     brands: [
-      { name: "Adobe", ae: "Sarah Mitchell", initials: "SM", revenue: "$850K", stage: "Proposal" },
-      { name: "Microsoft", ae: "James Rivera", initials: "JR", revenue: "$620K", stage: "Discovery" },
-      { name: "ServiceNow", ae: null, initials: null, revenue: "—", stage: "—" },
+      { name: "Adobe", ae: "Sarah Mitchell", initials: "SM", revenue: "$850K", stage: "Proposal", leverage: ["Previously Delivered", "Customer Reference"] as PartnerLeverage[] },
+      { name: "Microsoft", ae: "James Rivera", initials: "JR", revenue: "$620K", stage: "Discovery", leverage: ["SME Ready", "MSA Active"] as PartnerLeverage[] },
+      { name: "ServiceNow", ae: null, initials: null, revenue: "—", stage: "—", leverage: [] as PartnerLeverage[] },
     ],
     totalRevenue: "$1.47M",
   },
@@ -39,9 +42,9 @@ const partnerAccounts = [
     trustTier: "high" as const,
     relationshipStrength: "C-Suite Access",
     brands: [
-      { name: "Adobe", ae: "Michael Chang", initials: "MC", revenue: "$1.2M", stage: "Negotiation" },
-      { name: "Microsoft", ae: "Lisa Anderson", initials: "LA", revenue: "$980K", stage: "Proposal" },
-      { name: "ServiceNow", ae: "David Kim", initials: "DK", revenue: "$740K", stage: "Discovery" },
+      { name: "Adobe", ae: "Michael Chang", initials: "MC", revenue: "$1.2M", stage: "Negotiation", leverage: ["Fast-Track Legal", "Previously Delivered"] as PartnerLeverage[] },
+      { name: "Microsoft", ae: "Lisa Anderson", initials: "LA", revenue: "$980K", stage: "Proposal", leverage: ["MSA Active", "Engineering Partner"] as PartnerLeverage[] },
+      { name: "ServiceNow", ae: "David Kim", initials: "DK", revenue: "$740K", stage: "Discovery", leverage: ["SME Ready", "Customer Reference"] as PartnerLeverage[] },
     ],
     totalRevenue: "$2.92M",
   },
@@ -55,9 +58,9 @@ const partnerAccounts = [
     trustTier: "high" as const,
     relationshipStrength: "VP-Level Access",
     brands: [
-      { name: "Adobe", ae: null, initials: null, revenue: "—", stage: "—" },
-      { name: "Microsoft", ae: "Rachel Green", initials: "RG", revenue: "$520K", stage: "Qualification" },
-      { name: "ServiceNow", ae: "Tom Bradley", initials: "TB", revenue: "$680K", stage: "Proposal" },
+      { name: "Adobe", ae: null, initials: null, revenue: "—", stage: "—", leverage: [] as PartnerLeverage[] },
+      { name: "Microsoft", ae: "Rachel Green", initials: "RG", revenue: "$520K", stage: "Qualification", leverage: ["Previously Delivered"] as PartnerLeverage[] },
+      { name: "ServiceNow", ae: "Tom Bradley", initials: "TB", revenue: "$680K", stage: "Proposal", leverage: ["MSA Active", "SME Ready"] as PartnerLeverage[] },
     ],
     totalRevenue: "$1.20M",
   },
@@ -71,9 +74,9 @@ const partnerAccounts = [
     trustTier: "high" as const,
     relationshipStrength: "Director-Level Access",
     brands: [
-      { name: "Adobe", ae: "Nina Patel", initials: "NP", revenue: "$440K", stage: "Discovery" },
-      { name: "Microsoft", ae: null, initials: null, revenue: "—", stage: "—" },
-      { name: "ServiceNow", ae: null, initials: null, revenue: "—", stage: "—" },
+      { name: "Adobe", ae: "Nina Patel", initials: "NP", revenue: "$440K", stage: "Discovery", leverage: ["Engineering Partner"] as PartnerLeverage[] },
+      { name: "Microsoft", ae: null, initials: null, revenue: "—", stage: "—", leverage: [] as PartnerLeverage[] },
+      { name: "ServiceNow", ae: null, initials: null, revenue: "—", stage: "—", leverage: [] as PartnerLeverage[] },
     ],
     totalRevenue: "$440K",
   },
@@ -87,9 +90,9 @@ const partnerAccounts = [
     trustTier: "high" as const,
     relationshipStrength: "Executive Access",
     brands: [
-      { name: "Adobe", ae: "Emily Rodriguez", initials: "ER", revenue: "$1.1M", stage: "Proposal" },
-      { name: "Microsoft", ae: "Chris Thompson", initials: "CT", revenue: "$890K", stage: "Discovery" },
-      { name: "ServiceNow", ae: null, initials: null, revenue: "—", stage: "—" },
+      { name: "Adobe", ae: "Emily Rodriguez", initials: "ER", revenue: "$1.1M", stage: "Proposal", leverage: ["Customer Reference", "Fast-Track Legal"] as PartnerLeverage[] },
+      { name: "Microsoft", ae: "Chris Thompson", initials: "CT", revenue: "$890K", stage: "Discovery", leverage: ["Previously Delivered", "SME Ready"] as PartnerLeverage[] },
+      { name: "ServiceNow", ae: null, initials: null, revenue: "—", stage: "—", leverage: [] as PartnerLeverage[] },
     ],
     totalRevenue: "$1.99M",
   },
@@ -276,7 +279,7 @@ export function HyvaraDemoStepOwnership() {
                               <div className="w-12 h-12 rounded-full bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center text-white font-bold text-sm shadow-lg shadow-orange-500/30 border-2 border-orange-400/50">
                                 {brand.initials}
                               </div>
-                              <div className="text-center space-y-1">
+                              <div className="text-center space-y-1.5">
                                 <p className="text-xs font-semibold text-foreground">{brand.ae}</p>
                                 <div className="flex items-center justify-center gap-1">
                                   <CheckCircleIcon className="w-3 h-3 text-orange-400" />
@@ -284,6 +287,20 @@ export function HyvaraDemoStepOwnership() {
                                 </div>
                                 <p className="text-xs text-muted-foreground">{brand.stage}</p>
                                 <p className="text-sm font-bold text-foreground">{brand.revenue}</p>
+                                
+                                {/* Partner Leverage Badges */}
+                                {brand.leverage && brand.leverage.length > 0 && (
+                                  <div className="flex flex-col items-center gap-1 pt-1">
+                                    {brand.leverage.map((lev, levIndex) => (
+                                      <div
+                                        key={levIndex}
+                                        className="px-2 py-0.5 bg-orange-500/20 border border-orange-500/40 rounded text-[9px] font-medium text-orange-300 whitespace-nowrap"
+                                      >
+                                        {lev}
+                                      </div>
+                                    ))}
+                                  </div>
+                                )}
                               </div>
                             </div>
                           ) : (
