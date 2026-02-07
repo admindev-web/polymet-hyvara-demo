@@ -53,8 +53,8 @@ export function HyvaraDemoStepProblemPartner() {
           <span className="text-orange-400">But You Can't Act On It</span>
         </h2>
         
-        <p className="relative text-lg text-slate-300 max-w-3xl mx-auto leading-relaxed">
-          As a Partner AE at <span className="font-semibold text-white">Ensemble</span>, you support customers across Adobe, Microsoft, Salesforce, and ServiceNow.
+        <p className="relative text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+          As a Partner AE at <span className="font-semibold text-foreground">Ensemble</span>, you support customers across Adobe, Microsoft, Salesforce, and ServiceNow.
           Your CRM shows account overlap—but not who owns those accounts, who's open to collaboration, or where to invest your time.
         </p>
       </div>
@@ -63,54 +63,54 @@ export function HyvaraDemoStepProblemPartner() {
       <div className="space-y-5">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-2xl font-semibold text-white">Account Overlap Detected</h3>
-            <p className="text-sm text-slate-400 mt-1.5">
+            <h3 className="text-2xl font-semibold text-foreground">Account Overlap Detected</h3>
+            <p className="text-sm text-muted-foreground mt-1.5">
               Your CRM shows these accounts overlap with brand territories—but provides no actionable context
             </p>
           </div>
-          <div className="flex items-center gap-2 px-4 py-2 bg-slate-800/60 border border-slate-700 rounded-lg shadow-md">
-            <EyeOffIcon className="w-4 h-4 text-slate-400" />
-            <span className="text-sm font-medium text-slate-300">Limited Visibility</span>
+          <div className="flex items-center gap-2 px-4 py-2 bg-card border border-border rounded-lg shadow-sm">
+            <EyeOffIcon className="w-4 h-4 text-muted-foreground" />
+            <span className="text-sm font-medium text-foreground">Limited Visibility</span>
           </div>
         </div>
       </div>
 
       {/* Flat, Minimal Account List */}
       <div className="space-y-4">
-        <div className="bg-slate-900/60 border border-slate-700/60 rounded-xl overflow-hidden shadow-xl">
+        <div className="bg-card border border-border rounded-xl overflow-hidden shadow-lg">
           {/* Table Header */}
-          <div className="grid grid-cols-12 gap-4 px-6 py-4 bg-slate-800/80 border-b border-slate-700">
-            <div className="col-span-3 text-xs font-semibold text-slate-300 uppercase tracking-wider">Account Name</div>
-            <div className="col-span-2 text-xs font-semibold text-slate-300 uppercase tracking-wider">Brand</div>
-            <div className="col-span-2 text-xs font-semibold text-slate-300 uppercase tracking-wider">Overlap</div>
-            <div className="col-span-2 text-xs font-semibold text-slate-300 uppercase tracking-wider">Owner</div>
-            <div className="col-span-3 text-xs font-semibold text-slate-300 uppercase tracking-wider">Relationship Context</div>
+          <div className="grid grid-cols-12 gap-4 px-6 py-4 bg-popover border-b border-border">
+            <div className="col-span-3 text-xs font-semibold text-foreground uppercase tracking-wider">Account Name</div>
+            <div className="col-span-2 text-xs font-semibold text-foreground uppercase tracking-wider">Brand</div>
+            <div className="col-span-2 text-xs font-semibold text-foreground uppercase tracking-wider">Overlap</div>
+            <div className="col-span-2 text-xs font-semibold text-foreground uppercase tracking-wider">Owner</div>
+            <div className="col-span-3 text-xs font-semibold text-foreground uppercase tracking-wider">Relationship Context</div>
           </div>
 
           {/* Account Rows with Zebra Striping */}
           {overlapAccounts.map((account, index) => (
             <div
               key={index}
-              className={`grid grid-cols-12 gap-4 px-6 py-4 border-b border-slate-800/40 hover:bg-slate-800/60 transition-colors ${
-                index % 2 === 0 ? 'bg-slate-900/40' : 'bg-slate-900/20'
+              className={`grid grid-cols-12 gap-4 px-6 py-4 border-b border-border hover:bg-popover transition-colors ${
+                index % 2 === 0 ? 'bg-card' : 'bg-background'
               }`}
             >
-              <div className="col-span-3 text-sm font-medium text-slate-200">{account.name}</div>
-              <div className="col-span-2 text-sm text-slate-400">{account.brand}</div>
+              <div className="col-span-3 text-sm font-medium text-foreground">{account.name}</div>
+              <div className="col-span-2 text-sm text-muted-foreground">{account.brand}</div>
               <div className="col-span-2">
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-slate-700/60 border border-slate-600/60 rounded text-xs font-medium text-slate-300">
-                  <div className="w-1.5 h-1.5 rounded-full bg-slate-400" />
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-popover border border-border rounded text-xs font-medium text-foreground">
+                  <div className="w-1.5 h-1.5 rounded-full bg-muted-foreground" />
                   Detected
                 </div>
               </div>
               <div className="col-span-2">
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-slate-800/70 border border-slate-700/60 rounded text-xs font-medium text-slate-400">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-popover border border-border rounded text-xs font-medium text-muted-foreground">
                   <LockIcon className="w-3 h-3" />
                   Unknown
                 </div>
               </div>
               <div className="col-span-3">
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-slate-800/70 border border-slate-700/60 rounded text-xs font-medium text-slate-500">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-popover border border-border rounded text-xs font-medium text-muted-foreground">
                   <MinusCircleIcon className="w-3 h-3" />
                   None
                 </div>
@@ -119,56 +119,56 @@ export function HyvaraDemoStepProblemPartner() {
           ))}
         </div>
 
-        <p className="text-sm text-slate-400 italic text-center pt-1">
+        <p className="text-sm text-muted-foreground italic text-center pt-1">
           This data exists in your CRM, but it doesn't tell you who to contact or where to invest time.
         </p>
       </div>
 
       {/* What's Missing */}
-      <Card className="bg-slate-900/60 border-slate-700/60 p-8 shadow-xl">
+      <Card className="bg-card border-border p-8 shadow-lg">
         <div className="space-y-6">
           <div className="text-center space-y-3">
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-orange-500/15 border border-orange-500/30 rounded-full shadow-md">
               <EyeOffIcon className="w-5 h-5 text-orange-400" />
               <span className="text-sm font-semibold text-orange-400">Critical Information Missing</span>
             </div>
-            <h3 className="text-2xl font-bold text-white">
+            <h3 className="text-2xl font-bold text-foreground">
               Overlap Exists—But You Still Don't Know Who to Contact
             </h3>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <div className="p-6 bg-slate-800/60 border border-slate-700/60 rounded-xl space-y-3 shadow-lg">
-              <div className="w-11 h-11 rounded-lg bg-slate-700/60 border border-slate-600/60 flex items-center justify-center">
-                <LockIcon className="w-5 h-5 text-slate-400" />
+            <div className="p-6 bg-popover border border-border rounded-xl space-y-3 shadow-md">
+              <div className="w-11 h-11 rounded-lg bg-card border border-border flex items-center justify-center">
+                <LockIcon className="w-5 h-5 text-muted-foreground" />
               </div>
               <div>
-                <h4 className="font-semibold text-slate-200 mb-2">No Named Owner</h4>
-                <p className="text-sm text-slate-400 leading-relaxed">
+                <h4 className="font-semibold text-foreground mb-2">No Named Owner</h4>
+                <p className="text-sm text-muted-foreground leading-relaxed">
                   You don't know which Brand AE owns the account.
                 </p>
               </div>
             </div>
 
-            <div className="p-6 bg-slate-800/60 border border-slate-700/60 rounded-xl space-y-3 shadow-lg">
-              <div className="w-11 h-11 rounded-lg bg-slate-700/60 border border-slate-600/60 flex items-center justify-center">
-                <EyeOffIcon className="w-5 h-5 text-slate-400" />
+            <div className="p-6 bg-popover border border-border rounded-xl space-y-3 shadow-md">
+              <div className="w-11 h-11 rounded-lg bg-card border border-border flex items-center justify-center">
+                <EyeOffIcon className="w-5 h-5 text-muted-foreground" />
               </div>
               <div>
-                <h4 className="font-semibold text-slate-200 mb-2">No Trust Signal</h4>
-                <p className="text-sm text-slate-400 leading-relaxed">
+                <h4 className="font-semibold text-foreground mb-2">No Trust Signal</h4>
+                <p className="text-sm text-muted-foreground leading-relaxed">
                   You can't see who's open to partner collaboration.
                 </p>
               </div>
             </div>
 
-            <div className="p-6 bg-slate-800/60 border border-slate-700/60 rounded-xl space-y-3 shadow-lg">
-              <div className="w-11 h-11 rounded-lg bg-slate-700/60 border border-slate-600/60 flex items-center justify-center">
-                <MinusCircleIcon className="w-5 h-5 text-slate-400" />
+            <div className="p-6 bg-popover border border-border rounded-xl space-y-3 shadow-md">
+              <div className="w-11 h-11 rounded-lg bg-card border border-border flex items-center justify-center">
+                <MinusCircleIcon className="w-5 h-5 text-muted-foreground" />
               </div>
               <div>
-                <h4 className="font-semibold text-slate-200 mb-2">No Context</h4>
-                <p className="text-sm text-slate-400 leading-relaxed">
+                <h4 className="font-semibold text-foreground mb-2">No Context</h4>
+                <p className="text-sm text-muted-foreground leading-relaxed">
                   You have no relationship history or engagement data.
                 </p>
               </div>
@@ -182,16 +182,16 @@ export function HyvaraDemoStepProblemPartner() {
 
 
       {/* Bottom Line */}
-      <Card className="bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 border-orange-500 p-8 shadow-[0_0_50px_rgba(249,115,22,0.4)]">
+      <Card className="bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 border border-orange-500 p-8 shadow-lg shadow-orange-500/20">
         <div className="flex items-start gap-6">
           <div className="w-14 h-14 rounded-xl bg-orange-600/80 border-2 border-orange-700/50 flex items-center justify-center flex-shrink-0 shadow-lg">
             <AlertCircleIcon className="w-7 h-7 text-white" />
           </div>
           <div className="space-y-3">
-            <h3 className="text-2xl font-bold text-slate-950">
+            <h3 className="text-2xl font-bold text-white">
               You Have Data, But You Can't Act On It
             </h3>
-            <p className="text-base text-slate-950/90 leading-relaxed">
+            <p className="text-base text-white/95 leading-relaxed">
               Your CRM shows account overlap across Adobe, Microsoft, Salesforce, and ServiceNow. But it doesn't tell you which Brand AE owns those accounts, who's open to collaboration, or where to invest your time. Overlap without context is just noise.
             </p>
           </div>
