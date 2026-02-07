@@ -210,8 +210,8 @@ export function HyvaraDemoStepProblemPartner() {
           <br />
           <span className="text-orange-400">Not People, Trust, or Opportunity</span>
         </h2>
-        <p className="text-lg text-slate-300 max-w-3xl mx-auto leading-relaxed">
-          As a Partner AE at <span className="font-semibold text-white">Ensemble</span>, you work across multiple brands.
+        <p className="text-lg text-foreground/80 max-w-3xl mx-auto leading-relaxed">
+          As a Partner AE at <span className="font-semibold text-foreground">Ensemble</span>, you work across multiple brands.
           You have deep customer relationships. But overlap-only tools don't tell you which Brand AEs own those accounts—or where to invest your time.
         </p>
       </div>
@@ -220,8 +220,8 @@ export function HyvaraDemoStepProblemPartner() {
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-xl font-semibold text-white">Multi-Brand Reality</h3>
-            <p className="text-sm text-slate-400 mt-1">
+            <h3 className="text-xl font-semibold text-foreground">Multi-Brand Reality</h3>
+            <p className="text-sm text-muted-foreground mt-1">
               You support customers across Adobe, Microsoft, Salesforce, ServiceNow
             </p>
           </div>
@@ -257,11 +257,11 @@ export function HyvaraDemoStepProblemPartner() {
       <div className="space-y-5">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-xl font-semibold text-white">
+            <h3 className="text-xl font-semibold text-foreground">
               Overlapping Accounts at{" "}
               <span className={`capitalize ${colors.text}`}>{selectedBrand}</span>
             </h3>
-            <p className="text-sm text-slate-400 mt-1">
+            <p className="text-sm text-muted-foreground mt-1">
               Your CRM shows overlap—but not ownership, trust, or opportunity
             </p>
           </div>
@@ -286,7 +286,7 @@ export function HyvaraDemoStepProblemPartner() {
               <div className="space-y-2">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <h4 className="font-semibold text-white text-base leading-tight">
+                    <h4 className="font-semibold text-foreground text-base leading-tight">
                       {account.name}
                     </h4>
                     <p className="text-xs text-green-400 mt-1">{account.yourRelationship}</p>
@@ -295,7 +295,7 @@ export function HyvaraDemoStepProblemPartner() {
                     {account.revenue}
                   </Badge>
                 </div>
-                <div className="flex items-center gap-3 text-xs text-slate-500">
+                <div className="flex items-center gap-3 text-xs text-muted-foreground">
                   <div className="flex items-center gap-1">
                     <BuildingIcon className="w-3 h-3" />
                     <span>{account.industry}</span>
@@ -310,20 +310,20 @@ export function HyvaraDemoStepProblemPartner() {
               {/* Overlap Status */}
               <div className="pt-3 border-t border-slate-800 space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs text-slate-400">Overlap Detected</span>
+                  <span className="text-xs text-muted-foreground">Overlap Detected</span>
                   <Badge variant="outline" className={`${colors.bg} ${colors.border} ${colors.text} text-xs`}>
                     ✓ Yes
                   </Badge>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-xs text-slate-400">Brand AE Owner</span>
+                  <span className="text-xs text-muted-foreground">Brand AE Owner</span>
                   <Badge variant="outline" className="border-red-500/30 text-red-400 bg-red-500/10 text-xs">
                     <HelpCircleIcon className="w-3 h-3 mr-1" />
                     Unknown
                   </Badge>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-xs text-slate-400">Trust Score</span>
+                  <span className="text-xs text-muted-foreground">Trust Score</span>
                   <Badge variant="outline" className="border-slate-700 text-slate-500 bg-slate-800/30 text-xs">
                     <EyeOffIcon className="w-3 h-3 mr-1" />
                     Hidden
@@ -351,7 +351,7 @@ export function HyvaraDemoStepProblemPartner() {
               <EyeOffIcon className="w-5 h-5 text-red-400" />
               <span className="text-sm font-semibold text-red-400">Missing Ownership Signal</span>
             </div>
-            <h3 className="text-2xl font-bold text-white">
+            <h3 className="text-2xl font-bold text-foreground">
               Which Brand AE Owns These Accounts?
             </h3>
           </div>
@@ -363,8 +363,8 @@ export function HyvaraDemoStepProblemPartner() {
                   <HelpCircleIcon className="w-5 h-5 text-red-400" />
                 </div>
                 <div>
-                  <h4 className="font-semibold text-white mb-1.5">No Named Owner</h4>
-                  <p className="text-sm text-slate-400 leading-relaxed">
+                  <h4 className="font-semibold text-foreground mb-1.5">No Named Owner</h4>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
                     You see overlap, but not which Brand AE owns the account. Cold outreach to the wrong person burns trust and wastes time.
                   </p>
                 </div>
@@ -377,8 +377,8 @@ export function HyvaraDemoStepProblemPartner() {
                   <TrendingUpIcon className="w-5 h-5 text-red-400" />
                 </div>
                 <div>
-                  <h4 className="font-semibold text-white mb-1.5">No Relationship Density</h4>
-                  <p className="text-sm text-slate-400 leading-relaxed">
+                  <h4 className="font-semibold text-foreground mb-1.5">No Relationship Density</h4>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
                     One Brand AE might own 5+ of your accounts. You can't see this pattern, so you miss high-value collaboration opportunities.
                   </p>
                 </div>
@@ -397,17 +397,17 @@ export function HyvaraDemoStepProblemPartner() {
               <ZapIcon className="w-6 h-6 text-green-400" />
             </div>
             <div>
-              <h4 className="text-lg font-bold text-white">What You Have</h4>
-              <p className="text-xs text-slate-400">Your strongest assets</p>
+              <h4 className="text-lg font-bold text-foreground">What You Have</h4>
+              <p className="text-xs text-muted-foreground">Your strongest assets</p>
             </div>
           </div>
-          <ul className="space-y-3 text-sm text-slate-300">
+          <ul className="space-y-3 text-sm text-foreground/80">
             <li className="flex items-start gap-3">
               <div className="w-5 h-5 rounded-full bg-green-500/20 border border-green-500/30 flex items-center justify-center flex-shrink-0 mt-0.5">
                 <span className="text-xs text-green-400">✓</span>
               </div>
               <span>
-                <strong className="text-white">Active customer relationships</strong> across multiple brands
+                <strong className="text-foreground">Active customer relationships</strong> across multiple brands
               </span>
             </li>
             <li className="flex items-start gap-3">
@@ -415,7 +415,7 @@ export function HyvaraDemoStepProblemPartner() {
                 <span className="text-xs text-green-400">✓</span>
               </div>
               <span>
-                <strong className="text-white">Deep technical expertise</strong> and SME resources
+                <strong className="text-foreground">Deep technical expertise</strong> and SME resources
               </span>
             </li>
             <li className="flex items-start gap-3">
@@ -423,7 +423,7 @@ export function HyvaraDemoStepProblemPartner() {
                 <span className="text-xs text-green-400">✓</span>
               </div>
               <span>
-                <strong className="text-white">Proven track record</strong> of successful implementations
+                <strong className="text-foreground">Proven track record</strong> of successful implementations
               </span>
             </li>
             <li className="flex items-start gap-3">
@@ -431,7 +431,7 @@ export function HyvaraDemoStepProblemPartner() {
                 <span className="text-xs text-green-400">✓</span>
               </div>
               <span>
-                <strong className="text-white">Presales support capacity</strong> to accelerate deals
+                <strong className="text-foreground">Presales support capacity</strong> to accelerate deals
               </span>
             </li>
           </ul>
@@ -444,8 +444,8 @@ export function HyvaraDemoStepProblemPartner() {
               <EyeOffIcon className="w-6 h-6 text-red-400" />
             </div>
             <div>
-              <h4 className="text-lg font-bold text-white">What's Missing</h4>
-              <p className="text-xs text-slate-400">The visibility gap</p>
+              <h4 className="text-lg font-bold text-foreground">What's Missing</h4>
+              <p className="text-xs text-muted-foreground">The visibility gap</p>
             </div>
           </div>
           <ul className="space-y-3 text-sm text-slate-300">
@@ -454,7 +454,7 @@ export function HyvaraDemoStepProblemPartner() {
                 <span className="text-xs text-red-400">✗</span>
               </div>
               <span>
-                <strong className="text-white">No way to route value</strong> to the right Brand AE
+                <strong className="text-foreground">No way to route value</strong> to the right Brand AE
               </span>
             </li>
             <li className="flex items-start gap-3">
@@ -462,7 +462,7 @@ export function HyvaraDemoStepProblemPartner() {
                 <span className="text-xs text-red-400">✗</span>
               </div>
               <span>
-                <strong className="text-white">No trust signal</strong> showing which AEs are partner-friendly
+                <strong className="text-foreground">No trust signal</strong> showing which AEs are partner-friendly
               </span>
             </li>
             <li className="flex items-start gap-3">
@@ -470,7 +470,7 @@ export function HyvaraDemoStepProblemPartner() {
                 <span className="text-xs text-red-400">✗</span>
               </div>
               <span>
-                <strong className="text-white">No visibility</strong> into which AE owns multiple accounts
+                <strong className="text-foreground">No visibility</strong> into which AE owns multiple accounts
               </span>
             </li>
             <li className="flex items-start gap-3">
@@ -478,7 +478,7 @@ export function HyvaraDemoStepProblemPartner() {
                 <span className="text-xs text-red-400">✗</span>
               </div>
               <span>
-                <strong className="text-white">No efficient path</strong> to offer presales help
+                <strong className="text-foreground">No efficient path</strong> to offer presales help
               </span>
             </li>
           </ul>
@@ -493,10 +493,10 @@ export function HyvaraDemoStepProblemPartner() {
           </div>
           <div className="space-y-4 flex-1">
             <div>
-              <h3 className="text-2xl font-bold text-white mb-2">
+              <h3 className="text-2xl font-bold text-foreground mb-2">
                 Presales Help Exists—But There's No Trusted Path to Offer It
               </h3>
-              <p className="text-slate-300 leading-relaxed">
+              <p className="text-foreground/80 leading-relaxed">
                 Your SMEs could help Brand AEs with early discovery, technical validation, and proof-of-concept work.
                 Brand AEs struggle to find internal SE resources. But without knowing who owns which accounts or who's open to collaboration, you can't efficiently offer support where it will convert fastest.
               </p>
@@ -507,8 +507,8 @@ export function HyvaraDemoStepProblemPartner() {
                   <AlertCircleIcon className="w-4 h-4 text-orange-400" />
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-white mb-1">Brand AEs Need Help</p>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-sm font-semibold text-foreground mb-1">Brand AEs Need Help</p>
+                  <p className="text-xs text-muted-foreground">
                     Internal SEs are overbooked. Early-stage deals need technical validation.
                   </p>
                 </div>
@@ -518,8 +518,8 @@ export function HyvaraDemoStepProblemPartner() {
                   <AlertCircleIcon className="w-4 h-4 text-orange-400" />
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-white mb-1">You Can't Reach Them</p>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-sm font-semibold text-foreground mb-1">You Can't Reach Them</p>
+                  <p className="text-xs text-muted-foreground">
                     No visibility into who needs help, who's open to it, or where it will convert.
                   </p>
                 </div>
@@ -536,15 +536,15 @@ export function HyvaraDemoStepProblemPartner() {
             <AlertCircleIcon className="w-7 h-7 text-orange-400" />
           </div>
           <div className="space-y-4">
-            <h3 className="text-2xl font-bold text-white">
+            <h3 className="text-2xl font-bold text-foreground">
               Your Strongest Relationships Are Invisible to the People Who Need Them
             </h3>
-            <p className="text-lg text-slate-300 leading-relaxed">
+            <p className="text-lg text-foreground/80 leading-relaxed">
               You have valuable customer relationships across Adobe, Microsoft, Salesforce, and ServiceNow.
               You have SME resources ready to help. But overlap-only tools don't show you which Brand AEs own those accounts, where relationship density exists, or who's worth engaging.
             </p>
             <div className="pt-3 border-t border-slate-800">
-              <p className="text-sm text-slate-400 italic">
+              <p className="text-sm text-muted-foreground italic">
                 <strong className="text-orange-400">Existing tools show overlap.</strong> They don't show ownership, trust signals, relationship density, or where your presales investment will convert fastest.
               </p>
             </div>
