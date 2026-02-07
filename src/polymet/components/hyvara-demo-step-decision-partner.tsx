@@ -243,6 +243,47 @@ export function HyvaraDemoStepDecisionPartner() {
           Hyvara shows you where momentum already exists.
         </p>
       </div>
+
+      {/* Intent Confirmation Section */}
+      <div className="max-w-3xl mx-auto p-6 bg-gradient-to-br from-orange-950/30 via-slate-900/50 to-slate-900/30 border border-orange-500/20 rounded-xl space-y-4">
+        <div className="flex items-start gap-3">
+          <div className="p-2 rounded-lg bg-orange-500/10 border border-orange-500/20 mt-0.5">
+            <CheckCircleIcon className="w-5 h-5 text-orange-400" />
+          </div>
+          <div className="flex-1 space-y-3">
+            <h3 className="text-lg font-semibold text-white">
+              Your focus for this quarter
+            </h3>
+            
+            <div className="space-y-2 text-sm">
+              <div className="flex items-start gap-2">
+                <ZapIcon className="w-4 h-4 text-orange-400 mt-0.5 flex-shrink-0" />
+                <p className="text-slate-300">
+                  <span className="font-medium text-white">Activating now:</span> Nike, JPMorgan Chase
+                </p>
+              </div>
+              <div className="flex items-start gap-2">
+                <ZapIcon className="w-4 h-4 text-blue-400 mt-0.5 flex-shrink-0" />
+                <p className="text-slate-300">
+                  <span className="font-medium text-white">Parallel plays:</span> Walmart, Boeing
+                </p>
+              </div>
+              <div className="flex items-start gap-2">
+                <ThermometerIcon className="w-4 h-4 text-slate-400 mt-0.5 flex-shrink-0" />
+                <p className="text-slate-300">
+                  <span className="font-medium text-white">Warming up:</span> Pfizer
+                </p>
+              </div>
+            </div>
+
+            <div className="pt-3 border-t border-slate-700/50">
+              <p className="text-sm text-slate-400 leading-relaxed">
+                By continuing, Hyvara will coordinate introductions, assignments, and inbound Brand AE requests for these accounts.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

@@ -151,7 +151,7 @@ export function HyvaraDemoPartner() {
               onClick={handleNext}
               className="bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 hover:from-orange-600 hover:via-amber-600 hover:to-orange-700 shadow-sm shadow-orange-500/20"
             >
-              Next
+              {currentStep === 4 ? "Confirm Focus → Connection" : "Next"}
               <ArrowRightIcon className="w-4 h-4 ml-2" />
             </Button>
           ) : (
