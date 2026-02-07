@@ -321,9 +321,8 @@ export function HyvaraDemoStepOwnership() {
                     </tr>
                   );
                 })}
-              </tbody>
-            </table>
-          </div>
+            </tbody>
+          </table>
         </div>
       </div>
 
