@@ -1,9 +1,22 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import { useEffect } from "react";
 import { HyvaraDemoEntry } from "@/polymet/pages/hyvara-demo-entry";
 import { HyvaraDemoBrand } from "@/polymet/pages/hyvara-demo-brand";
 import { HyvaraDemoPartner } from "@/polymet/pages/hyvara-demo-partner";
 
 export default function HyvaraDemoPrototype() {
+  // FORCE DARK MODE - Add 'dark' class to <html> element
+  useEffect(() => {
+    document.documentElement.classList.add('dark');
+    // Remove light mode class if it exists
+    document.documentElement.classList.remove('light');
+    
+    // Cleanup function to maintain dark mode
+    return () => {
+      document.documentElement.classList.add('dark');
+    };
+  }, []);
+
   return (
     <Router>
       <Routes>

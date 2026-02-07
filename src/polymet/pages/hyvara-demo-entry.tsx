@@ -13,9 +13,9 @@ import {
 
 export function HyvaraDemoEntry() {
   return (
-    <div className="min-h-screen bg-slate-950">
+    <div className="min-h-screen bg-background">
       {/* Demo Mode Header */}
-      <div className="sticky top-0 z-50 bg-slate-900/95 backdrop-blur-sm border-b border-slate-800">
+      <div className="sticky top-0 z-50 bg-card/95 backdrop-blur-sm border-b border-border">
         <div className="max-w-7xl mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
@@ -23,18 +23,18 @@ export function HyvaraDemoEntry() {
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="text-slate-400 hover:text-white hover:bg-slate-800"
+                  className="text-muted-foreground hover:text-foreground hover:bg-popover"
                 >
                   <XIcon className="w-4 h-4 mr-2" />
                   Exit Demo
                 </Button>
               </Link>
-              <div className="h-6 w-px bg-slate-800" />
+              <div className="h-6 w-px bg-border" />
               <Badge className="bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 text-white border-0 shadow-sm shadow-orange-500/20">
                 <PlayIcon className="w-3 h-3 mr-1" />
                 Demo Mode
               </Badge>
-              <span className="text-sm text-slate-400">
+              <span className="text-sm text-muted-foreground">
                 Read-only experience • Sample data
               </span>
             </div>
@@ -46,7 +46,7 @@ export function HyvaraDemoEntry() {
       <div className="max-w-7xl mx-auto px-6 py-8">
         <div className="space-y-8">
           {/* Hero Section */}
-          <div className="bg-slate-900/50 border border-slate-800 rounded-2xl p-12 relative overflow-hidden">
+          <div className="bg-card border border-border rounded-2xl p-12 relative overflow-hidden">
             {/* Multi-color subtle glow accents */}
             <div className="absolute inset-0 bg-gradient-to-br from-orange-500/5 via-amber-500/3 to-transparent pointer-events-none" />
             <div className="absolute inset-0 bg-gradient-to-tl from-violet-500/3 via-transparent to-transparent pointer-events-none" />
@@ -70,14 +70,14 @@ export function HyvaraDemoEntry() {
 
               {/* Main Headline */}
               <div className="space-y-4">
-                <h1 className="text-4xl md:text-5xl font-bold text-white leading-tight">
+                <h1 className="text-4xl md:text-5xl font-bold text-foreground leading-tight">
                   Know exactly who to call
                   <br />
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-amber-400 to-orange-500">
                     before you pick up the phone
                   </span>
                 </h1>
-                <p className="text-lg text-slate-400 max-w-3xl mx-auto">
+                <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
                   Hyvara connects both sides—brand and partner account
                   teams—by matching your CRMs and targeted account lists to
                   uncover shared opportunities and reveal who has real
@@ -90,10 +90,10 @@ export function HyvaraDemoEntry() {
           {/* Role Selection */}
           <div className="space-y-6">
             <div className="text-center">
-              <h2 className="text-2xl font-bold text-white mb-2">
+              <h2 className="text-2xl font-bold text-foreground mb-2">
                 Choose Your Demo Path
               </h2>
-              <p className="text-slate-400">
+              <p className="text-muted-foreground">
                 Select which perspective you'd like to experience
               </p>
             </div>
@@ -101,7 +101,7 @@ export function HyvaraDemoEntry() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
               {/* Brand Account Executive Option */}
               <Link to="/demo/brand">
-                <div className="group relative p-8 bg-slate-800/50 border-2 border-slate-700 rounded-xl hover:border-orange-500 hover:bg-slate-800 transition-all h-full">
+                <div className="group relative p-8 bg-card border-2 border-border rounded-xl hover:border-orange-500 hover:bg-popover transition-all h-full shadow-md">
                   <div className="absolute inset-0 bg-gradient-to-br from-orange-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-xl" />
 
                   <div className="relative space-y-6">
@@ -109,17 +109,17 @@ export function HyvaraDemoEntry() {
                       <div className="w-14 h-14 rounded-lg bg-gradient-to-br from-orange-500/20 to-amber-500/20 flex items-center justify-center border border-orange-500/30">
                         <BuildingIcon className="w-7 h-7 text-orange-400" />
                       </div>
-                      <ArrowRightIcon className="w-5 h-5 text-slate-600 group-hover:text-orange-400 transition-colors" />
+                      <ArrowRightIcon className="w-5 h-5 text-muted-foreground group-hover:text-orange-400 transition-colors" />
                     </div>
 
                     <div>
-                      <h3 className="text-xl font-semibold text-white mb-2">
+                      <h3 className="text-xl font-semibold text-foreground mb-2">
                         Brand Account Executive
                       </h3>
-                      <p className="text-sm text-slate-400 mb-4">
+                      <p className="text-sm text-muted-foreground mb-4">
                         Adobe Account Executive
                       </p>
-                      <ul className="space-y-3 text-sm text-slate-400">
+                      <ul className="space-y-3 text-sm text-muted-foreground">
                         <li className="flex items-start gap-2">
                           <CheckIcon className="w-4 h-4 text-orange-400 mt-0.5 flex-shrink-0" />
                           <span>Upload your target account list</span>
@@ -185,7 +185,7 @@ export function HyvaraDemoEntry() {
             </div>
 
             <div className="text-center">
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-muted-foreground">
                 ~3 minutes per demo path • No setup required
               </p>
             </div>
@@ -194,7 +194,7 @@ export function HyvaraDemoEntry() {
           {/* Feature Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Feature 1 */}
-            <Card className="bg-slate-900/50 border-slate-800 p-6 relative overflow-hidden group hover:border-orange-500/30 transition-all">
+            <Card className="bg-card border-border p-6 relative overflow-hidden group hover:border-orange-500/30 transition-all shadow-md">
               <div className="absolute inset-0 bg-gradient-to-br from-orange-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
               <div className="relative space-y-4">
                 <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500/20 to-amber-500/20 flex items-center justify-center border border-orange-500/30">
@@ -213,10 +213,10 @@ export function HyvaraDemoEntry() {
                   </svg>
                 </div>
                 <div>
-                  <h3 className="text-lg font-semibold text-white mb-2">
+                  <h3 className="text-lg font-semibold text-foreground mb-2">
                     Surface Hidden Overlaps
                   </h3>
-                  <p className="text-sm text-slate-400">
+                  <p className="text-sm text-muted-foreground">
                     Find which partners share your target accounts instantly
                   </p>
                 </div>

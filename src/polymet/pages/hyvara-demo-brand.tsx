@@ -71,9 +71,9 @@ export function HyvaraDemoBrand() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950">
+    <div className="min-h-screen bg-background">
       {/* Demo Mode Header */}
-      <div className="sticky top-0 z-50 bg-slate-900/95 backdrop-blur-sm border-b border-slate-800">
+      <div className="sticky top-0 z-50 bg-card/95 backdrop-blur-sm border-b border-border">
         <div className="max-w-7xl mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
@@ -81,24 +81,24 @@ export function HyvaraDemoBrand() {
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="text-slate-400 hover:text-white hover:bg-slate-800"
+                  className="text-muted-foreground hover:text-foreground hover:bg-popover"
                 >
                   <XIcon className="w-4 h-4 mr-2" />
                   Exit Demo
                 </Button>
               </Link>
-              <div className="h-6 w-px bg-slate-800" />
+              <div className="h-6 w-px bg-border" />
               <Badge className="bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 text-white border-0 shadow-sm shadow-orange-500/20">
                 <PlayIcon className="w-3 h-3 mr-1" />
                 Demo Mode
               </Badge>
-              <span className="text-sm text-slate-400">
+              <span className="text-sm text-muted-foreground">
                 Read-only experience • Sample data
               </span>
             </div>
-            <div className="flex items-center gap-2 px-3 py-1.5 bg-slate-800/50 border border-slate-700 rounded-lg">
+            <div className="flex items-center gap-2 px-3 py-1.5 bg-popover border border-border rounded-lg">
               <BuildingIcon className="w-4 h-4 text-orange-400" />
-              <span className="text-sm font-medium text-white">
+              <span className="text-sm font-medium text-foreground">
                 Brand Account Executive
               </span>
             </div>
@@ -120,18 +120,18 @@ export function HyvaraDemoBrand() {
         <div className="mb-8">{renderStep()}</div>
 
         {/* Navigation */}
-        <div className="flex items-center justify-between pt-8 border-t border-slate-800">
+        <div className="flex items-center justify-between pt-8 border-t border-border">
           <Button
             onClick={handlePrevious}
             disabled={currentStep === 0}
             variant="outline"
-            className="border-slate-700 text-slate-300 hover:bg-slate-800 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="border-border bg-card text-foreground hover:bg-popover hover:text-foreground hover:border-border disabled:opacity-30 disabled:cursor-not-allowed"
           >
             <ArrowLeftIcon className="w-4 h-4 mr-2" />
             Previous
           </Button>
 
-          <div className="text-sm text-slate-500">
+          <div className="text-sm text-muted-foreground">
             Step {currentStep + 1} of {demoSteps.length}
           </div>
 
