@@ -228,7 +228,7 @@ export function PartnerDashboard() {
         <div className="max-w-[1600px] mx-auto px-8 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-6">
-              <HyvaraLogo variant="full" size="md" />
+              <HyvaraLogo variant="full" size="lg" theme="dark" />
               <div className="h-6 w-px bg-border" />
               <div>
                 <h1 className="text-xl font-bold text-foreground">Partner Dashboard</h1>
