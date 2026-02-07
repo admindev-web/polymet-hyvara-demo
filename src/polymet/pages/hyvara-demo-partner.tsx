@@ -18,7 +18,7 @@ import { HyvaraDemoStepProblemPartner } from "@/polymet/components/hyvara-demo-s
 import { HyvaraDemoStepOwnership } from "@/polymet/components/hyvara-demo-step-ownership";
 import { HyvaraDemoStepTrust } from "@/polymet/components/hyvara-demo-step-trust";
 import { HyvaraDemoStepDecisionPartner } from "@/polymet/components/hyvara-demo-step-decision-partner";
-import { HyvaraPartnerConnectionStep } from "@/polymet/components/hyvara-partner-connection-step";
+import { HyvaraDemoStepConnectionPartner } from "@/polymet/components/hyvara-demo-step-connection-partner";
 import { HyvaraDemoStepMemory } from "@/polymet/components/hyvara-demo-step-memory";
 import { HyvaraDemoStepPortfolio } from "@/polymet/components/hyvara-demo-step-portfolio";
 import { HyvaraDemoStepValueRecap } from "@/polymet/components/hyvara-demo-step-value-recap";
@@ -49,7 +49,7 @@ export function HyvaraDemoPartner() {
           />
         );
       case 5:
-        return <HyvaraPartnerConnectionStep />;
+        return <HyvaraDemoStepConnectionPartner />;
       case 6:
         return <HyvaraDemoStepMemory />;
       case 7:
