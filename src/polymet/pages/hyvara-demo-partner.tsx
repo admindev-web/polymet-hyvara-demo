@@ -3,11 +3,22 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
   ArrowLeftIcon,
   ArrowRightIcon,
   XIcon,
   PlayIcon,
   UsersIcon,
+  CheckCircleIcon,
+  ShieldCheckIcon,
+  ZapIcon,
 } from "lucide-react";
 import {
   HyvaraDemoStepper,
@@ -31,6 +42,7 @@ const partnerDemoSteps: DemoStep[] = demoSteps.filter((step) => step.id !== 6 &&
 
 export function HyvaraDemoPartner() {
   const [currentStep, setCurrentStep] = useState(0);
+  const [showActivationModal, setShowActivationModal] = useState(false);
 
   const handleDecisionAction = () => {
     handleNext();
@@ -173,12 +185,13 @@ export function HyvaraDemoPartner() {
                 <ArrowRightIcon className="w-4 h-4 ml-2" />
               </Button>
             ) : (
-              <Link to="/partner/dashboard">
-                <Button className="bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 hover:from-orange-600 hover:via-amber-600 hover:to-orange-700 shadow-sm shadow-orange-500/20">
-                  Return to Dashboard
-                  <ArrowRightIcon className="w-4 h-4 ml-2" />
-                </Button>
-              </Link>
+              <Button
+                onClick={() => setShowActivationModal(true)}
+                className="bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 hover:from-orange-600 hover:via-amber-600 hover:to-orange-700 shadow-sm shadow-orange-500/20"
+              >
+                Finish Demo
+                <ArrowRightIcon className="w-4 h-4 ml-2" />
+              </Button>
             )}
           </div>
         )}
@@ -203,6 +216,88 @@ export function HyvaraDemoPartner() {
           </div>
         )}
       </div>
+
+      {/* Activation Modal */}
+      <Dialog open={showActivationModal} onOpenChange={setShowActivationModal}>
+        <DialogContent className="sm:max-w-[540px] bg-slate-950 border-slate-800">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-white">
+              Ready to activate your Partner Advantage?
+            </DialogTitle>
+            <DialogDescription className="text-slate-400 text-base mt-3">
+              Continuing requires login or signup to create your real partner workspace.
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="space-y-4 py-6">
+            <div className="flex items-start gap-3">
+              <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center">
+                <CheckCircleIcon className="w-5 h-5 text-orange-400" />
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-white mb-1">
+                  Access to Brand AEs
+                </p>
+                <p className="text-xs text-slate-400">
+                  Get inbound requests from Brand AEs who need your expertise
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3">
+              <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center">
+                <ShieldCheckIcon className="w-5 h-5 text-orange-400" />
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-white mb-1">
+                  Trust & Ownership
+                </p>
+                <p className="text-xs text-slate-400">
+                  Clear account ownership with verified trust signals
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3">
+              <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center">
+                <ZapIcon className="w-5 h-5 text-orange-400" />
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-white mb-1">
+                  Coordinated Execution
+                </p>
+                <p className="text-xs text-slate-400">
+                  Multi-brand leverage without channel conflict
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="p-4 bg-slate-900/50 border border-slate-800 rounded-lg">
+            <p className="text-xs text-slate-400">
+              This will create a real partner workspace where you can manage accounts,
+              coordinate with Brand AEs, and track your multi-brand opportunities.
+            </p>
+          </div>
+
+          <DialogFooter className="gap-3 sm:gap-3">
+            <Button
+              variant="outline"
+              onClick={() => setShowActivationModal(false)}
+              className="border-slate-700 text-slate-300 hover:bg-slate-800 hover:text-white"
+            >
+              Return to Demo
+            </Button>
+            <Link to="/login" className="flex-1 sm:flex-initial">
+              <Button
+                className="w-full bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 hover:from-orange-600 hover:via-amber-600 hover:to-orange-700 shadow-sm shadow-orange-500/20"
+              >
+                Continue to Login / Signup
+              </Button>
+            </Link>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

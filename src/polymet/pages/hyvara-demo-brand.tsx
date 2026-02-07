@@ -3,11 +3,22 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
   ArrowLeftIcon,
   ArrowRightIcon,
   XIcon,
   PlayIcon,
   BuildingIcon,
+  CheckCircleIcon,
+  ShieldCheckIcon,
+  ZapIcon,
 } from "lucide-react";
 import {
   HyvaraDemoStepper,
@@ -25,6 +36,7 @@ import { HyvaraDemoStepValueRecap } from "@/polymet/components/hyvara-demo-step-
 
 export function HyvaraDemoBrand() {
   const [currentStep, setCurrentStep] = useState(0);
+  const [showActivationModal, setShowActivationModal] = useState(false);
 
   const renderStep = () => {
     switch (currentStep) {
@@ -144,15 +156,98 @@ export function HyvaraDemoBrand() {
               <ArrowRightIcon className="w-4 h-4 ml-2" />
             </Button>
           ) : (
-            <Link to="/demo">
-              <Button className="bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 hover:from-orange-600 hover:via-amber-600 hover:to-orange-700 shadow-sm shadow-orange-500/20">
-                Finish Demo
-                <ArrowRightIcon className="w-4 h-4 ml-2" />
-              </Button>
-            </Link>
+            <Button
+              onClick={() => setShowActivationModal(true)}
+              className="bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 hover:from-orange-600 hover:via-amber-600 hover:to-orange-700 shadow-sm shadow-orange-500/20"
+            >
+              Finish Demo
+              <ArrowRightIcon className="w-4 h-4 ml-2" />
+            </Button>
           )}
         </div>
       </div>
+
+      {/* Activation Modal */}
+      <Dialog open={showActivationModal} onOpenChange={setShowActivationModal}>
+        <DialogContent className="sm:max-w-[540px] bg-slate-950 border-slate-800">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-white">
+              Ready to activate your Partner Advantage?
+            </DialogTitle>
+            <DialogDescription className="text-slate-400 text-base mt-3">
+              Continuing requires login or signup to create your real workspace.
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="space-y-4 py-6">
+            <div className="flex items-start gap-3">
+              <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center">
+                <CheckCircleIcon className="w-5 h-5 text-orange-400" />
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-white mb-1">
+                  Access to Trusted Partners
+                </p>
+                <p className="text-xs text-slate-400">
+                  Find and engage with verified partners who can help close deals
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3">
+              <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center">
+                <ShieldCheckIcon className="w-5 h-5 text-orange-400" />
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-white mb-1">
+                  Trust & Transparency
+                </p>
+                <p className="text-xs text-slate-400">
+                  See verified trust signals and partner capabilities
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3">
+              <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center">
+                <ZapIcon className="w-5 h-5 text-orange-400" />
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-white mb-1">
+                  Coordinated Execution
+                </p>
+                <p className="text-xs text-slate-400">
+                  Work seamlessly with partners to accelerate deals
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="p-4 bg-slate-900/50 border border-slate-800 rounded-lg">
+            <p className="text-xs text-slate-400">
+              This will create a real workspace where you can manage accounts,
+              coordinate with partners, and track your opportunities.
+            </p>
+          </div>
+
+          <DialogFooter className="gap-3 sm:gap-3">
+            <Button
+              variant="outline"
+              onClick={() => setShowActivationModal(false)}
+              className="border-slate-700 text-slate-300 hover:bg-slate-800 hover:text-white"
+            >
+              Return to Demo
+            </Button>
+            <Link to="/login" className="flex-1 sm:flex-initial">
+              <Button
+                className="w-full bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 hover:from-orange-600 hover:via-amber-600 hover:to-orange-700 shadow-sm shadow-orange-500/20"
+              >
+                Continue to Login / Signup
+              </Button>
+            </Link>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
