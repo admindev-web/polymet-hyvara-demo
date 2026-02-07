@@ -8,6 +8,8 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 
+// Partner AE Connection step - multi-brand inbound coordination
+
 interface AccountMotion {
   account: string;
   brands: Array<{
