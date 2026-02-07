@@ -247,6 +247,7 @@ export function HyvaraTrustStepPartner() {
       "MSA Active": brand.readiness.includes("MSA Active"),
       "Has SME": brand.readiness.includes("SME Ready"),
       "Has References": brand.readiness.includes("Customer Reference"),
+      "Previously Delivered": brand.readiness.includes("Previously Delivered"),
     };
 
     // Cell matches if ALL active filters pass
@@ -350,7 +351,7 @@ export function HyvaraTrustStepPartner() {
             <span className="text-sm font-semibold text-white">Quick Filters:</span>
           </div>
           <div className="flex flex-wrap gap-2">
-            {["High Trust", "MSA Active", "Has SME", "Has References"].map((filter) => (
+            {["High Trust", "MSA Active", "Has SME", "Has References", "Previously Delivered"].map((filter) => (
               <Button
                 key={filter}
                 variant="outline"
