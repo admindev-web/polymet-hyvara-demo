@@ -536,16 +536,16 @@ export function HyvaraDemoStepProblemPartner() {
             <AlertCircleIcon className="w-7 h-7 text-white" />
           </div>
           <div className="space-y-4">
-            <h3 className="text-2xl font-bold text-black">
+            <h3 className="text-2xl font-bold text-slate-950">
               Your Strongest Relationships Are Invisible to the People Who Need Them
             </h3>
-            <p className="text-lg text-black/90 leading-relaxed">
+            <p className="text-lg text-slate-950/90 leading-relaxed">
               You have valuable customer relationships across Adobe, Microsoft, Salesforce, and ServiceNow.
               You have SME resources ready to help. But overlap-only tools don't show you which Brand AEs own those accounts, where relationship density exists, or who's worth engaging.
             </p>
-            <div className="pt-3 border-t border-orange-700">
-              <p className="text-sm text-black/80 italic">
-                <strong className="text-black font-bold">Existing tools show overlap.</strong> They don't show ownership, trust signals, relationship density, or where your presales investment will convert fastest.
+            <div className="pt-3 border-t border-slate-950/20">
+              <p className="text-sm text-slate-950/80 italic">
+                <strong className="text-slate-950 font-bold">Existing tools show overlap.</strong> They don't show ownership, trust signals, relationship density, or where your presales investment will convert fastest.
               </p>
             </div>
           </div>
