@@ -125,13 +125,13 @@ export function HyvaraDemoPartner() {
             onClick={handlePrevious}
             disabled={currentStep === 0}
             variant="outline"
-            className="border-slate-700 text-slate-300 hover:bg-slate-800 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="border-slate-700 text-white hover:bg-slate-800 hover:text-white disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <ArrowLeftIcon className="w-4 h-4 mr-2" />
             Previous
           </Button>
 
-          <div className="text-sm text-slate-500">
+          <div className="text-sm text-slate-400">
             Step {currentStep + 1} of {demoSteps.length}
           </div>
 

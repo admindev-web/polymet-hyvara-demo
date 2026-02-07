@@ -357,28 +357,28 @@ export function HyvaraDemoStepProblemPartner() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <Card className="bg-slate-900/50 border-slate-800 p-5 space-y-3">
+            <Card className="bg-slate-800/80 border-slate-700 p-5 space-y-3">
               <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center flex-shrink-0">
+                <div className="w-10 h-10 rounded-lg bg-red-500/20 border border-red-500/30 flex items-center justify-center flex-shrink-0">
                   <HelpCircleIcon className="w-5 h-5 text-red-400" />
                 </div>
                 <div>
-                  <h4 className="font-semibold text-foreground mb-1.5">No Named Owner</h4>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
+                  <h4 className="font-semibold text-white mb-1.5">No Named Owner</h4>
+                  <p className="text-sm text-slate-300 leading-relaxed">
                     You see overlap, but not which Brand AE owns the account. Cold outreach to the wrong person burns trust and wastes time.
                   </p>
                 </div>
               </div>
             </Card>
 
-            <Card className="bg-slate-900/50 border-slate-800 p-5 space-y-3">
+            <Card className="bg-slate-800/80 border-slate-700 p-5 space-y-3">
               <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center flex-shrink-0">
+                <div className="w-10 h-10 rounded-lg bg-red-500/20 border border-red-500/30 flex items-center justify-center flex-shrink-0">
                   <TrendingUpIcon className="w-5 h-5 text-red-400" />
                 </div>
                 <div>
-                  <h4 className="font-semibold text-foreground mb-1.5">No Relationship Density</h4>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
+                  <h4 className="font-semibold text-white mb-1.5">No Relationship Density</h4>
+                  <p className="text-sm text-slate-300 leading-relaxed">
                     One Brand AE might own 5+ of your accounts. You can't see this pattern, so you miss high-value collaboration opportunities.
                   </p>
                 </div>
@@ -448,37 +448,37 @@ export function HyvaraDemoStepProblemPartner() {
               <p className="text-xs text-muted-foreground">The visibility gap</p>
             </div>
           </div>
-          <ul className="space-y-3 text-sm text-slate-300">
+          <ul className="space-y-3 text-sm">
             <li className="flex items-start gap-3">
               <div className="w-5 h-5 rounded-full bg-red-500/20 border border-red-500/30 flex items-center justify-center flex-shrink-0 mt-0.5">
                 <span className="text-xs text-red-400">✗</span>
               </div>
-              <span>
-                <strong className="text-foreground">No way to route value</strong> to the right Brand AE
+              <span className="text-slate-200">
+                <strong className="text-white">No way to route value</strong> to the right Brand AE
               </span>
             </li>
             <li className="flex items-start gap-3">
               <div className="w-5 h-5 rounded-full bg-red-500/20 border border-red-500/30 flex items-center justify-center flex-shrink-0 mt-0.5">
                 <span className="text-xs text-red-400">✗</span>
               </div>
-              <span>
-                <strong className="text-foreground">No trust signal</strong> showing which AEs are partner-friendly
+              <span className="text-slate-200">
+                <strong className="text-white">No trust signal</strong> showing which AEs are partner-friendly
               </span>
             </li>
             <li className="flex items-start gap-3">
               <div className="w-5 h-5 rounded-full bg-red-500/20 border border-red-500/30 flex items-center justify-center flex-shrink-0 mt-0.5">
                 <span className="text-xs text-red-400">✗</span>
               </div>
-              <span>
-                <strong className="text-foreground">No visibility</strong> into which AE owns multiple accounts
+              <span className="text-slate-200">
+                <strong className="text-white">No visibility</strong> into which AE owns multiple accounts
               </span>
             </li>
             <li className="flex items-start gap-3">
               <div className="w-5 h-5 rounded-full bg-red-500/20 border border-red-500/30 flex items-center justify-center flex-shrink-0 mt-0.5">
                 <span className="text-xs text-red-400">✗</span>
               </div>
-              <span>
-                <strong className="text-foreground">No efficient path</strong> to offer presales help
+              <span className="text-slate-200">
+                <strong className="text-white">No efficient path</strong> to offer presales help
               </span>
             </li>
           </ul>
@@ -493,10 +493,10 @@ export function HyvaraDemoStepProblemPartner() {
           </div>
           <div className="space-y-4 flex-1">
             <div>
-              <h3 className="text-2xl font-bold text-foreground mb-2">
+              <h3 className="text-2xl font-bold text-slate-900 mb-2">
                 Presales Help Exists—But There's No Trusted Path to Offer It
               </h3>
-              <p className="text-foreground/80 leading-relaxed">
+              <p className="text-slate-800 leading-relaxed">
                 Your SMEs could help Brand AEs with early discovery, technical validation, and proof-of-concept work.
                 Brand AEs struggle to find internal SE resources. But without knowing who owns which accounts or who's open to collaboration, you can't efficiently offer support where it will convert fastest.
               </p>
@@ -507,8 +507,8 @@ export function HyvaraDemoStepProblemPartner() {
                   <AlertCircleIcon className="w-4 h-4 text-orange-400" />
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-foreground mb-1">Brand AEs Need Help</p>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-sm font-semibold text-slate-900 mb-1">Brand AEs Need Help</p>
+                  <p className="text-xs text-slate-700">
                     Internal SEs are overbooked. Early-stage deals need technical validation.
                   </p>
                 </div>
@@ -518,8 +518,8 @@ export function HyvaraDemoStepProblemPartner() {
                   <AlertCircleIcon className="w-4 h-4 text-orange-400" />
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-foreground mb-1">You Can't Reach Them</p>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-sm font-semibold text-slate-900 mb-1">You Can't Reach Them</p>
+                  <p className="text-xs text-slate-700">
                     No visibility into who needs help, who's open to it, or where it will convert.
                   </p>
                 </div>
