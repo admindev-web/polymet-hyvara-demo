@@ -191,13 +191,41 @@ const partnerAccountsTrust = [
   },
 ];
 
+type BrandScope = "All Brands" | "Adobe" | "Microsoft" | "ServiceNow";
+
 export function HyvaraTrustStepPartner() {
   const [activeFilters, setActiveFilters] = useState<string[]>([]);
+  const [brandScope, setBrandScope] = useState<BrandScope>("All Brands");
 
   const totalActiveBrands = partnerAccountsTrust.reduce(
     (sum, acc) => sum + acc.brands.filter(b => b.ae !== null).length,
     0
   );
+
+  // Calculate active connections based on brand scope
+  const getActiveConnections = () => {
+    if (brandScope === "All Brands") {
+      return totalActiveBrands;
+    }
+    return partnerAccountsTrust.reduce(
+      (sum, acc) => {
+        const brand = acc.brands.find(b => b.name === brandScope);
+        return sum + (brand?.ae ? 1 : 0);
+      },
+      0
+    );
+  };
+
+  // Filter brands based on scope
+  const getVisibleBrands = () => {
+    if (brandScope === "All Brands") {
+      return ["Adobe", "Microsoft", "ServiceNow"];
+    }
+    return [brandScope];
+  };
+
+  const visibleBrands = getVisibleBrands();
+  const activeConnections = getActiveConnections();
 
   const toggleFilter = (filter: string) => {
     setActiveFilters(prev =>
@@ -220,7 +248,10 @@ export function HyvaraTrustStepPartner() {
           Trust + Deal Readiness
         </h2>
         <p className="text-2xl text-orange-400 font-bold">
-          Beyond overlap: See who's ready to close deals.
+          {brandScope === "All Brands" 
+            ? "Beyond overlap: See who's ready to close deals."
+            : `Brand scoped view: ${brandScope}`
+          }
         </p>
         <p className="text-lg text-slate-400 max-w-3xl mx-auto">
           Overlap shows potential. Trust + readiness signals show who can actually execute.
@@ -239,7 +270,7 @@ export function HyvaraTrustStepPartner() {
             </p>
           </div>
           <Badge className="bg-gradient-to-r from-orange-500 to-orange-600 text-white border-0">
-            {totalActiveBrands} Active Connections
+            {activeConnections} Active Connections
           </Badge>
         </div>
 
@@ -267,28 +298,51 @@ export function HyvaraTrustStepPartner() {
         </div>
       </Card>
 
-      {/* Filter Bar - Non-functional visual */}
-      <div className="flex items-center gap-3 p-4 bg-slate-900/50 border border-slate-800 rounded-xl">
-        <div className="flex items-center gap-2">
-          <FilterIcon className="w-5 h-5 text-orange-400" />
-          <span className="text-sm font-semibold text-white">Quick Filters:</span>
+      {/* Filter Bar with Brand Scope */}
+      <div className="flex flex-col md:flex-row items-start md:items-center gap-4 p-4 bg-slate-900/50 border border-slate-800 rounded-xl">
+        {/* Brand Scope Segmented Control */}
+        <div className="flex items-center gap-3">
+          <span className="text-sm font-semibold text-white whitespace-nowrap">Brand Scope:</span>
+          <div className="inline-flex bg-slate-800/80 border border-slate-700 rounded-lg p-1">
+            {(["All Brands", "Adobe", "Microsoft", "ServiceNow"] as BrandScope[]).map((scope) => (
+              <button
+                key={scope}
+                onClick={() => setBrandScope(scope)}
+                className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-all ${
+                  brandScope === scope
+                    ? "bg-gradient-to-r from-orange-500 to-orange-600 text-white shadow-lg shadow-orange-500/30"
+                    : "text-slate-400 hover:text-slate-200 hover:bg-slate-700/50"
+                }`}
+              >
+                {scope}
+              </button>
+            ))}
+          </div>
         </div>
-        <div className="flex flex-wrap gap-2">
-          {["High Trust", "MSA Active", "Has SME", "Has References"].map((filter) => (
-            <Button
-              key={filter}
-              variant="outline"
-              size="sm"
-              onClick={() => toggleFilter(filter)}
-              className={
-                activeFilters.includes(filter)
-                  ? "bg-orange-500/20 border-orange-500/50 text-orange-300 hover:bg-orange-500/30"
-                  : "bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700"
-              }
-            >
-              {filter}
-            </Button>
-          ))}
+
+        {/* Quick Filters */}
+        <div className="flex items-center gap-3 flex-1">
+          <div className="flex items-center gap-2">
+            <FilterIcon className="w-5 h-5 text-orange-400" />
+            <span className="text-sm font-semibold text-white">Quick Filters:</span>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {["High Trust", "MSA Active", "Has SME", "Has References"].map((filter) => (
+              <Button
+                key={filter}
+                variant="outline"
+                size="sm"
+                onClick={() => toggleFilter(filter)}
+                className={
+                  activeFilters.includes(filter)
+                    ? "bg-orange-500/20 border-orange-500/50 text-orange-300 hover:bg-orange-500/30"
+                    : "bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700"
+                }
+              >
+                {filter}
+              </Button>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -301,15 +355,11 @@ export function HyvaraTrustStepPartner() {
                 <th className="text-left p-6 text-sm uppercase tracking-widest font-bold text-slate-400">
                   Your Customer
                 </th>
-                <th className="text-center p-6 text-sm uppercase tracking-widest font-bold text-slate-300">
-                  Adobe
-                </th>
-                <th className="text-center p-6 text-sm uppercase tracking-widest font-bold text-slate-300">
-                  Microsoft
-                </th>
-                <th className="text-center p-6 text-sm uppercase tracking-widest font-bold text-slate-300">
-                  ServiceNow
-                </th>
+                {visibleBrands.map((brand) => (
+                  <th key={brand} className="text-center p-6 text-sm uppercase tracking-widest font-bold text-slate-300">
+                    {brand}
+                  </th>
+                ))}
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-800/50">
@@ -339,7 +389,9 @@ export function HyvaraTrustStepPartner() {
                     </td>
 
                     {/* Brand Columns */}
-                    {account.brands.map((brand, brandIndex) => (
+                    {account.brands
+                      .filter(brand => visibleBrands.includes(brand.name))
+                      .map((brand, brandIndex) => (
                       <td key={brandIndex} className="p-6">
                         {brand.ae ? (
                           <div className="flex flex-col items-center gap-3">
