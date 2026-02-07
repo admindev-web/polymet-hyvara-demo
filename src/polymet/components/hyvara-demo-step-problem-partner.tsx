@@ -530,7 +530,7 @@ export function HyvaraDemoStepProblemPartner() {
       </Card>
 
       {/* Bottom Line */}
-      <Card className="bg-gradient-to-br from-orange-500 via-orange-600 to-orange-500 border-orange-600 p-8 shadow-[0_0_40px_rgba(249,115,22,0.3)]">
+      <Card className="bg-gradient-to-br from-orange-500 via-orange-600 to-red-500 border-orange-600 p-8 shadow-[0_0_40px_rgba(249,115,22,0.3)]">
         <div className="flex items-start gap-5">
           <div className="w-14 h-14 rounded-xl bg-red-500 border-2 border-red-600 flex items-center justify-center flex-shrink-0">
             <AlertCircleIcon className="w-7 h-7 text-white" />
