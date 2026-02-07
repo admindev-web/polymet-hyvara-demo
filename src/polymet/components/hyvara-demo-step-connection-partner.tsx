@@ -3,176 +3,344 @@ import {
   SparklesIcon,
   CheckCircleIcon,
   LockIcon,
-  HeartIcon,
+  ShieldCheckIcon,
+  AwardIcon,
+  TrendingUpIcon,
+  DollarSignIcon,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
-// Partner AE Connection step - multi-brand inbound coordination
+// Partner AE Connection step - two-column layout with account navigation and brand-scoped connections
 
-type BrandScope = "all" | "adobe" | "microsoft" | "servicenow";
+type BrandScope = "adobe" | "microsoft" | "servicenow";
+type RelationshipType = "customer" | "prospect";
 
-interface BrandConnection {
-  brandName: string;
-  brandAE: string;
-  brandAEAvatar: string;
+interface BrandAE {
+  name: string;
+  avatar: string;
   trustScore: number;
   previouslyWorked: boolean;
+  readinessChips: string[];
+  connectionStatus: "connect" | "scheduled" | "pending";
 }
 
-interface AccountOpportunity {
-  accountName: string;
-  brands: BrandConnection[];
-  visible: boolean;
+interface BrandActivity {
+  brandName: string;
+  brandAEs: BrandAE[];
 }
 
-const opportunities: AccountOpportunity[] = [
+interface Account {
+  id: string;
+  name: string;
+  relationshipType: RelationshipType;
+  brandPresence: string[];
+  trustHints: string[];
+  valueHint?: string;
+  brandActivities: BrandActivity[];
+  isGated: boolean;
+}
+
+const accounts: Account[] = [
   {
-    accountName: "Nike",
-    visible: true,
-    brands: [
+    id: "1",
+    name: "Nike",
+    relationshipType: "customer",
+    brandPresence: ["Adobe", "Microsoft"],
+    trustHints: ["MSA Active", "Previously Delivered"],
+    valueHint: "$2.4M pipeline",
+    isGated: false,
+    brandActivities: [
       {
         brandName: "Adobe",
-        brandAE: "Sarah Chen",
-        brandAEAvatar: "https://github.com/kdrnp.png",
-        trustScore: 92,
-        previouslyWorked: true,
+        brandAEs: [
+          {
+            name: "Sarah Chen",
+            avatar: "https://github.com/kdrnp.png",
+            trustScore: 92,
+            previouslyWorked: true,
+            readinessChips: ["MSA", "SME Ready", "Reference"],
+            connectionStatus: "connect",
+          },
+        ],
       },
       {
         brandName: "Microsoft",
-        brandAE: "Tom Mitchell",
-        brandAEAvatar: "https://github.com/yusufhilmi.png",
-        trustScore: 88,
-        previouslyWorked: false,
+        brandAEs: [
+          {
+            name: "Tom Mitchell",
+            avatar: "https://github.com/yusufhilmi.png",
+            trustScore: 88,
+            previouslyWorked: false,
+            readinessChips: ["MSA", "SME Ready"],
+            connectionStatus: "connect",
+          },
+        ],
       },
     ],
   },
   {
-    accountName: "JPMorgan Chase",
-    visible: true,
-    brands: [
+    id: "2",
+    name: "JPMorgan Chase",
+    relationshipType: "customer",
+    brandPresence: ["Microsoft"],
+    trustHints: ["MSA Active"],
+    valueHint: "3 active motions",
+    isGated: false,
+    brandActivities: [
       {
         brandName: "Microsoft",
-        brandAE: "Tom Mitchell",
-        brandAEAvatar: "https://github.com/yusufhilmi.png",
-        trustScore: 88,
-        previouslyWorked: true,
+        brandAEs: [
+          {
+            name: "Tom Mitchell",
+            avatar: "https://github.com/yusufhilmi.png",
+            trustScore: 88,
+            previouslyWorked: true,
+            readinessChips: ["MSA", "Reference"],
+            connectionStatus: "scheduled",
+          },
+        ],
       },
     ],
   },
   {
-    accountName: "Walmart",
-    visible: true,
-    brands: [
+    id: "3",
+    name: "Walmart",
+    relationshipType: "prospect",
+    brandPresence: ["Adobe", "ServiceNow", "Microsoft"],
+    trustHints: ["Previously Delivered"],
+    valueHint: "$1.8M opportunity",
+    isGated: false,
+    brandActivities: [
       {
         brandName: "Adobe",
-        brandAE: "Sarah Chen",
-        brandAEAvatar: "https://github.com/kdrnp.png",
-        trustScore: 92,
-        previouslyWorked: false,
+        brandAEs: [
+          {
+            name: "Sarah Chen",
+            avatar: "https://github.com/kdrnp.png",
+            trustScore: 92,
+            previouslyWorked: false,
+            readinessChips: ["SME Ready"],
+            connectionStatus: "connect",
+          },
+        ],
       },
       {
         brandName: "ServiceNow",
-        brandAE: "Lisa Park",
-        brandAEAvatar: "https://github.com/shoaibux1.png",
-        trustScore: 85,
-        previouslyWorked: false,
+        brandAEs: [
+          {
+            name: "Lisa Park",
+            avatar: "https://github.com/shoaibux1.png",
+            trustScore: 85,
+            previouslyWorked: false,
+            readinessChips: ["MSA"],
+            connectionStatus: "pending",
+          },
+        ],
       },
       {
         brandName: "Microsoft",
-        brandAE: "Tom Mitchell",
-        brandAEAvatar: "https://github.com/yusufhilmi.png",
-        trustScore: 88,
-        previouslyWorked: false,
+        brandAEs: [
+          {
+            name: "Tom Mitchell",
+            avatar: "https://github.com/yusufhilmi.png",
+            trustScore: 88,
+            previouslyWorked: false,
+            readinessChips: ["MSA", "SME Ready"],
+            connectionStatus: "connect",
+          },
+        ],
       },
     ],
   },
   {
-    accountName: "Boeing",
-    visible: false,
-    brands: [
+    id: "4",
+    name: "Boeing",
+    relationshipType: "customer",
+    brandPresence: ["Adobe", "Microsoft"],
+    trustHints: ["MSA Active"],
+    valueHint: "$3.2M pipeline",
+    isGated: true,
+    brandActivities: [
       {
         brandName: "Adobe",
-        brandAE: "Sarah Chen",
-        brandAEAvatar: "https://github.com/kdrnp.png",
-        trustScore: 92,
-        previouslyWorked: false,
+        brandAEs: [
+          {
+            name: "Sarah Chen",
+            avatar: "https://github.com/kdrnp.png",
+            trustScore: 92,
+            previouslyWorked: false,
+            readinessChips: ["MSA", "Reference"],
+            connectionStatus: "connect",
+          },
+        ],
       },
       {
         brandName: "Microsoft",
-        brandAE: "Tom Mitchell",
-        brandAEAvatar: "https://github.com/yusufhilmi.png",
-        trustScore: 88,
-        previouslyWorked: true,
+        brandAEs: [
+          {
+            name: "Tom Mitchell",
+            avatar: "https://github.com/yusufhilmi.png",
+            trustScore: 88,
+            previouslyWorked: true,
+            readinessChips: ["MSA", "SME Ready", "Reference"],
+            connectionStatus: "connect",
+          },
+        ],
       },
     ],
   },
   {
-    accountName: "Target",
-    visible: false,
-    brands: [
+    id: "5",
+    name: "Target",
+    relationshipType: "prospect",
+    brandPresence: ["ServiceNow"],
+    trustHints: [],
+    valueHint: "2 motions",
+    isGated: true,
+    brandActivities: [
       {
         brandName: "ServiceNow",
-        brandAE: "Lisa Park",
-        brandAEAvatar: "https://github.com/shoaibux1.png",
-        trustScore: 85,
-        previouslyWorked: false,
+        brandAEs: [
+          {
+            name: "Lisa Park",
+            avatar: "https://github.com/shoaibux1.png",
+            trustScore: 85,
+            previouslyWorked: false,
+            readinessChips: ["SMA Ready"],
+            connectionStatus: "connect",
+          },
+        ],
       },
     ],
   },
   {
-    accountName: "Delta Airlines",
-    visible: false,
-    brands: [
+    id: "6",
+    name: "Delta Airlines",
+    relationshipType: "customer",
+    brandPresence: ["Adobe", "ServiceNow"],
+    trustHints: ["Previously Delivered"],
+    valueHint: "$1.5M opportunity",
+    isGated: true,
+    brandActivities: [
       {
         brandName: "Adobe",
-        brandAE: "Sarah Chen",
-        brandAEAvatar: "https://github.com/kdrnp.png",
-        trustScore: 92,
-        previouslyWorked: true,
+        brandAEs: [
+          {
+            name: "Sarah Chen",
+            avatar: "https://github.com/kdrnp.png",
+            trustScore: 92,
+            previouslyWorked: true,
+            readinessChips: ["MSA", "Reference"],
+            connectionStatus: "connect",
+          },
+        ],
       },
       {
         brandName: "ServiceNow",
-        brandAE: "Lisa Park",
-        brandAEAvatar: "https://github.com/shoaibux1.png",
-        trustScore: 85,
-        previouslyWorked: false,
+        brandAEs: [
+          {
+            name: "Lisa Park",
+            avatar: "https://github.com/shoaibux1.png",
+            trustScore: 85,
+            previouslyWorked: false,
+            readinessChips: ["MSA"],
+            connectionStatus: "connect",
+          },
+        ],
       },
     ],
   },
 ];
 
 export function HyvaraDemoStepConnectionPartner() {
-  const [brandScope, setBrandScope] = useState<BrandScope>("all");
-  const [clickedBlurred, setClickedBlurred] = useState<number | null>(null);
+  const [brandScope, setBrandScope] = useState<BrandScope>("adobe");
+  const [selectedAccountId, setSelectedAccountId] = useState<string>("1");
+  const [showUnlockModal, setShowUnlockModal] = useState(false);
 
-  const getBrandColor = (brandName: string) => {
+  const selectedAccount = accounts.find((a) => a.id === selectedAccountId);
+  const brandActivity = selectedAccount?.brandActivities.find(
+    (ba) => ba.brandName.toLowerCase() === brandScope
+  );
+
+  const getBrandDotColor = (brandName: string) => {
     switch (brandName.toLowerCase()) {
       case "adobe":
-        return "bg-red-500/10 border-red-500/30 text-red-400";
+        return "bg-red-500";
       case "microsoft":
-        return "bg-blue-500/10 border-blue-500/30 text-blue-400";
+        return "bg-blue-500";
       case "servicenow":
-        return "bg-emerald-500/10 border-emerald-500/30 text-emerald-400";
+        return "bg-emerald-500";
       default:
-        return "bg-slate-500/10 border-slate-500/30 text-slate-400";
+        return "bg-slate-500";
     }
   };
 
-  const shouldDimBrand = (brandName: string) => {
-    if (brandScope === "all") return false;
-    return brandName.toLowerCase() !== brandScope;
+  const getBrandScopeColor = (brand: BrandScope) => {
+    switch (brand) {
+      case "adobe":
+        return "bg-red-500/20 text-red-400 border-red-500/30";
+      case "microsoft":
+        return "bg-blue-500/20 text-blue-400 border-blue-500/30";
+      case "servicenow":
+        return "bg-emerald-500/20 text-emerald-400 border-emerald-500/30";
+    }
   };
 
-  const handleBlurredClick = (index: number) => {
-    setClickedBlurred(index);
-    setTimeout(() => setClickedBlurred(null), 3000);
+  const getConnectionStatusButton = (status: string) => {
+    switch (status) {
+      case "connect":
+        return (
+          <Button
+            size="sm"
+            className="bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white"
+          >
+            Connect
+          </Button>
+        );
+      case "scheduled":
+        return (
+          <Button
+            size="sm"
+            variant="outline"
+            className="border-emerald-500/30 text-emerald-400 bg-emerald-500/10"
+          >
+            Scheduled
+          </Button>
+        );
+      case "pending":
+        return (
+          <Button
+            size="sm"
+            variant="outline"
+            className="border-slate-600 text-slate-400"
+          >
+            Pending
+          </Button>
+        );
+    }
+  };
+
+  const handleAccountClick = (accountId: string) => {
+    const account = accounts.find((a) => a.id === accountId);
+    if (account?.isGated) {
+      setShowUnlockModal(true);
+    } else {
+      setSelectedAccountId(accountId);
+    }
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       {/* Header */}
       <div className="text-center space-y-4">
         <div className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-500/10 border border-emerald-500/30 rounded-full">
@@ -182,33 +350,21 @@ export function HyvaraDemoStepConnectionPartner() {
           </span>
         </div>
         <h2 className="text-3xl font-bold text-white">
-          Brands want to connect with you
+          Partner Connection Hub
         </h2>
         <p className="text-slate-400">
-          {opportunities.filter((o) => o.visible).length} active opportunities.
-          {" "}
-          {opportunities.filter((o) => !o.visible).length} more available with full network access.
+          Work one brand at a time — see multi-brand context without mixing execution
         </p>
       </div>
 
-      {/* Brand Scope Segmented Control */}
-      <div className="flex justify-center">
+      {/* Brand Scope Control (MODE) */}
+      <div className="flex flex-col items-center gap-2">
         <div className="inline-flex items-center gap-1 p-1 bg-slate-900/50 border border-slate-800 rounded-lg">
-          <button
-            onClick={() => setBrandScope("all")}
-            className={`px-4 py-2 rounded-md text-sm font-medium transition-all ${
-              brandScope === "all"
-                ? "bg-slate-700 text-white"
-                : "text-slate-400 hover:text-white"
-            }`}
-          >
-            All
-          </button>
           <button
             onClick={() => setBrandScope("adobe")}
             className={`px-4 py-2 rounded-md text-sm font-medium transition-all ${
               brandScope === "adobe"
-                ? "bg-red-500/20 text-red-400 border border-red-500/30"
+                ? getBrandScopeColor("adobe") + " border"
                 : "text-slate-400 hover:text-white"
             }`}
           >
@@ -218,7 +374,7 @@ export function HyvaraDemoStepConnectionPartner() {
             onClick={() => setBrandScope("microsoft")}
             className={`px-4 py-2 rounded-md text-sm font-medium transition-all ${
               brandScope === "microsoft"
-                ? "bg-blue-500/20 text-blue-400 border border-blue-500/30"
+                ? getBrandScopeColor("microsoft") + " border"
                 : "text-slate-400 hover:text-white"
             }`}
           >
@@ -228,137 +384,344 @@ export function HyvaraDemoStepConnectionPartner() {
             onClick={() => setBrandScope("servicenow")}
             className={`px-4 py-2 rounded-md text-sm font-medium transition-all ${
               brandScope === "servicenow"
-                ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"
+                ? getBrandScopeColor("servicenow") + " border"
                 : "text-slate-400 hover:text-white"
             }`}
           >
             ServiceNow
           </button>
         </div>
+        <p className="text-xs text-slate-500">
+          Viewing{" "}
+          <span className="font-semibold text-slate-400">
+            {brandScope.charAt(0).toUpperCase() + brandScope.slice(1)}
+          </span>{" "}
+          connections — other brand activity shown for context only
+        </p>
       </div>
 
-      {/* Opportunities List */}
-      <div className="space-y-4">
-        {opportunities.map((opportunity, index) => {
-          const isVisible = opportunity.visible;
-          const isBlurred = !isVisible;
-          const showMessage = clickedBlurred === index;
+      {/* Two-Column Layout */}
+      <div className="grid grid-cols-12 gap-6">
+        {/* LEFT COLUMN - Account List */}
+        <div className="col-span-4 space-y-2">
+          <div className="mb-3">
+            <h3 className="text-sm font-semibold text-slate-400 uppercase tracking-wide">
+              Your Accounts
+            </h3>
+          </div>
+          <div className="space-y-2 max-h-[600px] overflow-y-auto pr-2">
+            {accounts.map((account) => {
+              const isSelected = account.id === selectedAccountId;
+              const isGated = account.isGated;
 
-          return (
-            <div key={index} className="relative">
-              <Card
-                className={`p-6 border transition-all ${
-                  isVisible
-                    ? "bg-slate-900/50 border-slate-800 hover:border-slate-700"
-                    : "bg-slate-900/30 border-slate-800/50 cursor-pointer"
-                }`}
-                onClick={isBlurred ? () => handleBlurredClick(index) : undefined}
-              >
-                {/* Account Name + Brand Pills */}
-                <div
-                  className={`flex items-center justify-between mb-4 ${
-                    isBlurred ? "blur-sm" : ""
-                  }`}
+              return (
+                <Card
+                  key={account.id}
+                  className={`p-3 border cursor-pointer transition-all ${
+                    isSelected
+                      ? "bg-slate-800/80 border-slate-600"
+                      : "bg-slate-900/50 border-slate-800 hover:border-slate-700"
+                  } ${isGated ? "opacity-60" : ""}`}
+                  onClick={() => handleAccountClick(account.id)}
                 >
-                  <div className="flex items-center gap-3">
-                    <h3 className="text-xl font-bold text-white">
-                      {opportunity.accountName}
-                    </h3>
-                    <div className="flex items-center gap-2">
-                      {opportunity.brands.map((brand, brandIndex) => (
-                        <Badge
-                          key={brandIndex}
-                          variant="outline"
-                          className={`${
-                            getBrandColor(brand.brandName)
-                          } transition-opacity ${
-                            shouldDimBrand(brand.brandName) ? "opacity-30" : "opacity-100"
-                          }`}
-                        >
-                          {brand.brandName}
-                        </Badge>
-                      ))}
+                  <div className="space-y-2">
+                    {/* Account Name + Relationship */}
+                    <div className="flex items-start justify-between gap-2">
+                      <h4 className="font-semibold text-white text-sm leading-tight">
+                        {account.name}
+                      </h4>
+                      {isGated && <LockIcon className="w-3 h-3 text-slate-500 flex-shrink-0 mt-0.5" />}
                     </div>
-                  </div>
-                  {isVisible && (
-                    <HeartIcon className="w-5 h-5 text-pink-400 fill-pink-400/20" />
-                  )}
-                </div>
 
-                {/* Brand AE Rows */}
-                <div
-                  className={`space-y-3 ${
-                    isBlurred ? "blur-sm pointer-events-none" : ""
-                  }`}
-                >
-                  {opportunity.brands.map((brand, brandIndex) => (
-                    <div
-                      key={brandIndex}
-                      className={`flex items-center justify-between p-4 bg-slate-800/50 border border-slate-700 rounded-lg transition-opacity ${
-                        shouldDimBrand(brand.brandName) ? "opacity-40" : "opacity-100"
+                    {/* Relationship Badge */}
+                    <Badge
+                      variant="outline"
+                      className={`text-xs ${
+                        account.relationshipType === "customer"
+                          ? "border-emerald-500/30 text-emerald-400 bg-emerald-500/10"
+                          : "border-blue-500/30 text-blue-400 bg-blue-500/10"
                       }`}
                     >
-                      <div className="flex items-center gap-4">
-                        <Avatar className="w-12 h-12 border-2 border-slate-700">
-                          <AvatarImage src={brand.brandAEAvatar} />
-                          <AvatarFallback>{brand.brandAE[0]}</AvatarFallback>
-                        </Avatar>
-                        <div>
-                          <div className="flex items-center gap-2 mb-1">
-                            <span className="font-semibold text-white">
-                              {brand.brandAE}
-                            </span>
-                            {brand.previouslyWorked && (
-                              <Badge
-                                variant="outline"
-                                className="border-orange-500/30 text-orange-400 bg-orange-500/10 text-xs"
-                              >
-                                Previously worked with you
-                              </Badge>
-                            )}
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <CheckCircleIcon className="w-4 h-4 text-emerald-400" />
-                            <span className="text-sm font-medium text-emerald-400">
-                              Trust Score: {brand.trustScore}
-                            </span>
-                          </div>
-                        </div>
+                      {account.relationshipType === "customer" ? "Customer" : "Prospect"}
+                    </Badge>
+
+                    {/* Brand Presence Dots */}
+                    <div className="flex items-center gap-1.5">
+                      {account.brandPresence.map((brand, idx) => (
+                        <div
+                          key={idx}
+                          className={`w-2 h-2 rounded-full ${
+                            getBrandDotColor(brand)
+                          } ${brand.toLowerCase() !== brandScope ? "opacity-30" : ""}`}
+                          title={brand}
+                        />
+                      ))}
+                    </div>
+
+                    {/* Trust/Readiness Hints */}
+                    {account.trustHints.length > 0 && (
+                      <div className="flex flex-wrap gap-1">
+                        {account.trustHints.map((hint, idx) => (
+                          <span
+                            key={idx}
+                            className="text-xs text-slate-400 bg-slate-800/50 px-1.5 py-0.5 rounded"
+                          >
+                            {hint}
+                          </span>
+                        ))}
                       </div>
-                      {isVisible && (
-                        <Button
-                          size="sm"
-                          className="bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white"
-                        >
-                          Connect
-                        </Button>
-                      )}
-                    </div>
-                  ))}
-                </div>
+                    )}
 
-                {/* Blur Overlay for Non-Visible */}
-                {isBlurred && (
-                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                    <div className="flex items-center gap-2 text-slate-500">
-                      <LockIcon className="w-4 h-4" />
-                    </div>
+                    {/* Value Hint */}
+                    {account.valueHint && (
+                      <div className="flex items-center gap-1 text-xs text-slate-500">
+                        <DollarSignIcon className="w-3 h-3" />
+                        <span>{account.valueHint}</span>
+                      </div>
+                    )}
                   </div>
-                )}
-              </Card>
+                </Card>
+              );
+            })}
+          </div>
+        </div>
 
-              {/* Inline Message on Click */}
-              {showMessage && isBlurred && (
-                <div className="mt-2 p-3 bg-slate-800/80 border border-slate-700 rounded-lg text-center">
-                  <p className="text-sm text-slate-300">
-                    Additional connections available with full network access.
+        {/* RIGHT COLUMN - Connection Panel */}
+        <div className="col-span-8">
+          {selectedAccount && !selectedAccount.isGated ? (
+            <Card className="p-6 bg-slate-900/50 border-slate-800">
+              <div className="space-y-6">
+                {/* Account Header */}
+                <div>
+                  <h3 className="text-2xl font-bold text-white mb-1">
+                    {selectedAccount.name}
+                  </h3>
+                  <p className="text-sm text-slate-400">
+                    {brandScope.charAt(0).toUpperCase() + brandScope.slice(1)} connections
                   </p>
                 </div>
-              )}
-            </div>
-          );
-        })}
+
+                {/* Brand AE Cards */}
+                {brandActivity && brandActivity.brandAEs.length > 0 ? (
+                  <div className="space-y-4">
+                    {brandActivity.brandAEs.map((brandAE, idx) => (
+                      <Card
+                        key={idx}
+                        className="p-5 bg-slate-800/50 border-slate-700"
+                      >
+                        <div className="flex items-start justify-between gap-4">
+                          <div className="flex items-start gap-4 flex-1">
+                            {/* Avatar */}
+                            <Avatar className="w-14 h-14 border-2 border-slate-700">
+                              <AvatarImage src={brandAE.avatar} />
+                              <AvatarFallback>{brandAE.name[0]}</AvatarFallback>
+                            </Avatar>
+
+                            {/* Brand AE Info */}
+                            <div className="flex-1 space-y-3">
+                              {/* Name + Previously Worked Badge */}
+                              <div>
+                                <div className="flex items-center gap-2 mb-1">
+                                  <h4 className="font-semibold text-white text-lg">
+                                    {brandAE.name}
+                                  </h4>
+                                  {brandAE.previouslyWorked && (
+                                    <Badge
+                                      variant="outline"
+                                      className="border-orange-500/30 text-orange-400 bg-orange-500/10 text-xs"
+                                    >
+                                      Previously worked with you
+                                    </Badge>
+                                  )}
+                                </div>
+                                {/* Trust Score */}
+                                <div className="flex items-center gap-2">
+                                  <CheckCircleIcon className="w-4 h-4 text-emerald-400" />
+                                  <span className="text-sm font-medium text-emerald-400">
+                                    Trust Score: {brandAE.trustScore}
+                                  </span>
+                                </div>
+                              </div>
+
+                              {/* Readiness Chips */}
+                              <div className="flex flex-wrap gap-2">
+                                {brandAE.readinessChips.map((chip, chipIdx) => {
+                                  let icon = null;
+                                  let colorClass = "";
+
+                                  if (chip === "MSA") {
+                                    icon = <ShieldCheckIcon className="w-3 h-3" />;
+                                    colorClass = "border-emerald-500/30 text-emerald-400 bg-emerald-500/10";
+                                  } else if (chip === "SME Ready") {
+                                    icon = <AwardIcon className="w-3 h-3" />;
+                                    colorClass = "border-blue-500/30 text-blue-400 bg-blue-500/10";
+                                  } else if (chip === "Reference") {
+                                    icon = <TrendingUpIcon className="w-3 h-3" />;
+                                    colorClass = "border-orange-500/30 text-orange-400 bg-orange-500/10";
+                                  }
+
+                                  return (
+                                    <Badge
+                                      key={chipIdx}
+                                      variant="outline"
+                                      className={`text-xs flex items-center gap-1 ${colorClass}`}
+                                    >
+                                      {icon}
+                                      {chip}
+                                    </Badge>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          </div>
+
+                          {/* CTA Button */}
+                          <div className="flex-shrink-0">
+                            {getConnectionStatusButton(brandAE.connectionStatus)}
+                          </div>
+                        </div>
+                      </Card>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="text-center py-12">
+                    <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-slate-800/50 border border-slate-700 mb-4">
+                      <SparklesIcon className="w-8 h-8 text-slate-600" />
+                    </div>
+                    <p className="text-slate-500 text-sm">
+                      No {brandScope.charAt(0).toUpperCase() + brandScope.slice(1)} activity detected
+                    </p>
+                  </div>
+                )}
+              </div>
+            </Card>
+          ) : selectedAccount && selectedAccount.isGated ? (
+            <Card className="p-6 bg-slate-900/50 border-slate-800">
+              <div className="space-y-6">
+                {/* Account Header (Blurred) */}
+                <div className="blur-sm">
+                  <h3 className="text-2xl font-bold text-white mb-1">
+                    {selectedAccount.name}
+                  </h3>
+                  <p className="text-sm text-slate-400">
+                    {brandScope.charAt(0).toUpperCase() + brandScope.slice(1)} connections
+                  </p>
+                </div>
+
+                {/* Gated Content Placeholder */}
+                <div className="blur-sm pointer-events-none">
+                  <Card className="p-5 bg-slate-800/50 border-slate-700">
+                    <div className="flex items-start gap-4">
+                      <div className="w-14 h-14 rounded-full bg-slate-700" />
+                      <div className="flex-1 space-y-2">
+                        <div className="h-4 bg-slate-700 rounded w-32" />
+                        <div className="h-3 bg-slate-700 rounded w-24" />
+                        <div className="flex gap-2">
+                          <div className="h-6 bg-slate-700 rounded w-16" />
+                          <div className="h-6 bg-slate-700 rounded w-20" />
+                        </div>
+                      </div>
+                    </div>
+                  </Card>
+                </div>
+
+                {/* Unlock Overlay */}
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="text-center space-y-4 max-w-sm">
+                    <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-slate-800 border border-slate-700 mb-2">
+                      <LockIcon className="w-8 h-8 text-slate-500" />
+                    </div>
+                    <div>
+                      <h4 className="text-lg font-semibold text-white mb-2">
+                        More connections available
+                      </h4>
+                      <p className="text-sm text-slate-400">
+                        Additional verified matches exist for this account
+                      </p>
+                    </div>
+                    <Button
+                      onClick={() => setShowUnlockModal(true)}
+                      className="bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white"
+                    >
+                      Unlock Full Network Access
+                    </Button>
+                    <p className="text-xs text-slate-500">
+                      Demo preview — pricing shown later
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </Card>
+          ) : null}
+        </div>
       </div>
+
+      {/* Unlock Modal */}
+      <Dialog open={showUnlockModal} onOpenChange={setShowUnlockModal}>
+        <DialogContent className="bg-slate-900 border-slate-800">
+          <DialogHeader>
+            <DialogTitle className="text-white">More connections available</DialogTitle>
+            <DialogDescription className="text-slate-400">
+              Additional verified matches exist across your partner-owned accounts.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4 py-4">
+            <div className="p-4 bg-slate-800/50 border border-slate-700 rounded-lg">
+              <div className="flex items-start gap-3 mb-3">
+                <CheckCircleIcon className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
+                <div>
+                  <p className="text-sm font-medium text-white mb-1">
+                    Full Network Access
+                  </p>
+                  <p className="text-xs text-slate-400">
+                    Unlock all verified Brand AE connections across your entire account portfolio
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3 mb-3">
+                <CheckCircleIcon className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
+                <div>
+                  <p className="text-sm font-medium text-white mb-1">
+                    Multi-Brand Coordination
+                  </p>
+                  <p className="text-xs text-slate-400">
+                    See all brand activity per account while maintaining church & state execution
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <CheckCircleIcon className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
+                <div>
+                  <p className="text-sm font-medium text-white mb-1">
+                    Trust-Verified Matches
+                  </p>
+                  <p className="text-xs text-slate-400">
+                    Every connection backed by verified trust scores and relationship history
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div className="flex gap-3">
+              <Button
+                onClick={() => setShowUnlockModal(false)}
+                variant="outline"
+                className="flex-1 border-slate-700 text-slate-300"
+              >
+                Continue Demo
+              </Button>
+              <Button
+                onClick={() => setShowUnlockModal(false)}
+                className="flex-1 bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white"
+              >
+                Learn More
+              </Button>
+            </div>
+            <p className="text-xs text-center text-slate-500">
+              This is a demo preview — full pricing details available in the next step
+            </p>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
