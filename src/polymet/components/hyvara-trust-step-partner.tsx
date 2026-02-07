@@ -35,7 +35,7 @@ const partnerAccountsTrust = [
         trustScore: 94,
         trustTier: "high" as const,
         readiness: ["Customer Reference"] as DealReadiness[],
-        previouslyWorkedWith: "Tom Chen", // Partner AE who worked with Sarah before
+        previouslyWorkedWith: true, // YOU have worked with Sarah before
         whyTrust: "8-year relationship + proven delivery track record",
       },
       {
@@ -45,7 +45,7 @@ const partnerAccountsTrust = [
         trustScore: 91,
         trustTier: "high" as const,
         readiness: ["Cert Verified"] as DealReadiness[],
-        previouslyWorkedWith: null, // No prior relationship
+        previouslyWorkedWith: false, // No prior relationship
         whyTrust: "Certified team ready to engage",
       },
       {
@@ -55,7 +55,7 @@ const partnerAccountsTrust = [
         trustScore: null,
         trustTier: null,
         readiness: [] as DealReadiness[],
-        previouslyWorkedWith: null,
+        previouslyWorkedWith: false,
         whyTrust: null,
       },
     ],
@@ -75,7 +75,7 @@ const partnerAccountsTrust = [
         trustScore: 96,
         trustTier: "high" as const,
         readiness: ["Compliance Ready"] as DealReadiness[],
-        previouslyWorkedWith: "Sarah Kim", // Partner AE who worked with Michael before
+        previouslyWorkedWith: true, // YOU have worked with Michael before
         whyTrust: "C-suite access + compliance-ready for financial sector",
       },
       {
@@ -85,7 +85,7 @@ const partnerAccountsTrust = [
         trustScore: 93,
         trustTier: "high" as const,
         readiness: ["Cert Verified"] as DealReadiness[],
-        previouslyWorkedWith: null,
+        previouslyWorkedWith: false,
         whyTrust: "Engineering partnership + certified specialists",
       },
       {
@@ -95,7 +95,7 @@ const partnerAccountsTrust = [
         trustScore: 89,
         trustTier: "high" as const,
         readiness: ["Customer Reference"] as DealReadiness[],
-        previouslyWorkedWith: null,
+        previouslyWorkedWith: false,
         whyTrust: "Referenceable customer",
       },
     ],
@@ -115,7 +115,7 @@ const partnerAccountsTrust = [
         trustScore: 92,
         trustTier: "high" as const,
         readiness: ["Customer Reference"] as DealReadiness[],
-        previouslyWorkedWith: "Tom Chen", // Same Partner AE as Nike/Adobe - relationship history!
+        previouslyWorkedWith: true, // YOU have worked with Emily before
         whyTrust: "Executive access + willing to be a reference",
       },
       {
@@ -125,7 +125,7 @@ const partnerAccountsTrust = [
         trustScore: 88,
         trustTier: "high" as const,
         readiness: [] as DealReadiness[],
-        previouslyWorkedWith: "Alex Martinez", // Partner AE who worked with Chris before
+        previouslyWorkedWith: true, // YOU have worked with Chris before
         whyTrust: "Proven delivery track record",
       },
       {
@@ -135,7 +135,7 @@ const partnerAccountsTrust = [
         trustScore: null,
         trustTier: null,
         readiness: [] as DealReadiness[],
-        previouslyWorkedWith: null,
+        previouslyWorkedWith: false,
         whyTrust: null,
       },
     ],
@@ -155,7 +155,7 @@ const partnerAccountsTrust = [
         trustScore: 86,
         trustTier: "high" as const,
         readiness: ["Cert Verified"] as DealReadiness[],
-        previouslyWorkedWith: null,
+        previouslyWorkedWith: false,
         whyTrust: "Certified team + manufacturing vertical expertise",
       },
       {
@@ -165,7 +165,7 @@ const partnerAccountsTrust = [
         trustScore: null,
         trustTier: null,
         readiness: [] as DealReadiness[],
-        previouslyWorkedWith: null,
+        previouslyWorkedWith: false,
         whyTrust: null,
       },
       {
@@ -175,7 +175,7 @@ const partnerAccountsTrust = [
         trustScore: null,
         trustTier: null,
         readiness: [] as DealReadiness[],
-        previouslyWorkedWith: null,
+        previouslyWorkedWith: false,
         whyTrust: null,
       },
     ],
@@ -195,7 +195,7 @@ const partnerAccountsTrust = [
         trustScore: null,
         trustTier: null,
         readiness: [] as DealReadiness[],
-        previouslyWorkedWith: null,
+        previouslyWorkedWith: false,
         whyTrust: null,
       },
       {
@@ -205,7 +205,7 @@ const partnerAccountsTrust = [
         trustScore: 87,
         trustTier: "high" as const,
         readiness: ["Compliance Ready"] as DealReadiness[],
-        previouslyWorkedWith: "Jordan Lee", // Partner AE who worked with Rachel before
+        previouslyWorkedWith: true, // YOU have worked with Rachel before
         whyTrust: "Healthcare compliance + past successful delivery",
       },
       {
@@ -215,7 +215,7 @@ const partnerAccountsTrust = [
         trustScore: 90,
         trustTier: "high" as const,
         readiness: ["Cert Verified"] as DealReadiness[],
-        previouslyWorkedWith: null,
+        previouslyWorkedWith: false,
         whyTrust: "Certified healthcare specialists",
       },
     ],
@@ -278,7 +278,7 @@ export function HyvaraTrustStepPartner() {
       "Has NDA": account.hasNDA, // NDA is at partner level
       "Has MSA": account.hasMSA, // MSA is at partner level
       "Has References": brand.readiness.includes("Customer Reference"),
-      "Previously Delivered": brand.previouslyWorkedWith !== null, // Has prior relationship with a Partner AE
+      "Previously Delivered": brand.previouslyWorkedWith === true, // YOU have worked with this person before
     };
 
     // Cell matches if ALL active filters pass
@@ -541,7 +541,7 @@ export function HyvaraTrustStepPartner() {
                               {/* Previously Worked With - Relationship History */}
                               {brand.previouslyWorkedWith && (
                                 <div className="px-3 py-1.5 bg-green-500/20 border border-green-500/40 rounded text-[10px] font-bold text-green-300 shadow-sm">
-                                  Previously worked with {brand.previouslyWorkedWith}
+                                  Previously worked with {brand.ae}
                                 </div>
                               )}
 
