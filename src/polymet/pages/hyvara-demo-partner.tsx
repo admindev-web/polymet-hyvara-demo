@@ -31,6 +31,7 @@ import { HyvaraDemoStepTrust } from "@/polymet/components/hyvara-demo-step-trust
 import { HyvaraDemoStepDecisionPartner } from "@/polymet/components/hyvara-demo-step-decision-partner";
 import { HyvaraDemoStepConnectionPartner } from "@/polymet/components/hyvara-demo-step-connection-partner";
 import { HyvaraDemoStepPortfolio } from "@/polymet/components/hyvara-demo-step-portfolio";
+import { HyvaraDemoStepPartnerRecap } from "@/polymet/components/hyvara-demo-step-partner-recap";
 
 // Polymet usage anchor - ensures static analysis detects component usage
 const _polymetUsageAnchor = HyvaraDemoStepConnectionPartner;
@@ -65,6 +66,13 @@ export function HyvaraDemoPartner() {
         return <HyvaraDemoStepConnectionPartner />;
       case 6:
         return <HyvaraDemoStepPortfolio />;
+      case 7:
+        return (
+          <HyvaraDemoStepPartnerRecap
+            onActivate={() => setShowActivationModal(true)}
+            onViewPricing={() => setShowActivationModal(true)}
+          />
+        );
       default:
         return null;
     }
@@ -143,8 +151,8 @@ export function HyvaraDemoPartner() {
         {/* Step Content */}
         <div className="mb-8">{renderStep()}</div>
 
-        {/* Navigation - Hidden for Decision step */}
-        {currentStep !== 4 && (
+        {/* Navigation - Hidden for Decision and Recap steps */}
+        {currentStep !== 4 && currentStep !== 7 && (
           <div className="flex items-center justify-between pt-8 border-t border-border">
             <Button
               onClick={handlePrevious}
@@ -160,23 +168,39 @@ export function HyvaraDemoPartner() {
               Step {currentStep + 1} of {partnerDemoSteps.length}
             </div>
 
-            {currentStep < partnerDemoSteps.length - 1 ? (
-              <Button
-                onClick={handleNext}
-                className="bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 hover:from-orange-600 hover:via-amber-600 hover:to-orange-700 shadow-sm shadow-orange-500/20"
-              >
-                Next
-                <ArrowRightIcon className="w-4 h-4 ml-2" />
-              </Button>
-            ) : (
-              <Button
-                onClick={() => setShowActivationModal(true)}
-                className="bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 hover:from-orange-600 hover:via-amber-600 hover:to-orange-700 shadow-sm shadow-orange-500/20"
-              >
-                Finish Demo
-                <ArrowRightIcon className="w-4 h-4 ml-2" />
-              </Button>
-            )}
+            <Button
+              onClick={handleNext}
+              className="bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 hover:from-orange-600 hover:via-amber-600 hover:to-orange-700 shadow-sm shadow-orange-500/20"
+            >
+              Next
+              <ArrowRightIcon className="w-4 h-4 ml-2" />
+            </Button>
+          </div>
+        )}
+
+        {/* Recap Step - Previous Only */}
+        {currentStep === 7 && (
+          <div className="flex items-center justify-between pt-8 border-t border-border">
+            <Button
+              onClick={handlePrevious}
+              variant="outline"
+              className="border-border bg-card text-foreground hover:bg-popover hover:text-foreground hover:border-border"
+            >
+              <ArrowLeftIcon className="w-4 h-4 mr-2" />
+              Previous
+            </Button>
+
+            <div className="text-sm text-muted-foreground">
+              Step {currentStep + 1} of {partnerDemoSteps.length}
+            </div>
+
+            <Button
+              onClick={() => setShowActivationModal(true)}
+              className="bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 hover:from-orange-600 hover:via-amber-600 hover:to-orange-700 shadow-sm shadow-orange-500/20"
+            >
+              Finish Demo
+              <ArrowRightIcon className="w-4 h-4 ml-2" />
+            </Button>
           </div>
         )}
 
@@ -201,67 +225,85 @@ export function HyvaraDemoPartner() {
         )}
       </div>
 
-      {/* Activation Modal */}
+      {/* Activation Modal - Pricing & Signup Focus */}
       <Dialog open={showActivationModal} onOpenChange={setShowActivationModal}>
-        <DialogContent className="sm:max-w-[540px] bg-slate-950 border-slate-800">
+        <DialogContent className="sm:max-w-[580px] bg-slate-950 border-slate-800">
           <DialogHeader>
             <DialogTitle className="text-2xl font-bold text-white">
-              Ready to activate your Partner Advantage?
+              Start your 30-day pilot
             </DialogTitle>
             <DialogDescription className="text-slate-400 text-base mt-3">
-              Continuing requires login or signup to create your real partner workspace.
+              Trade access and proof for revenue — activate your Partner Advantage today.
             </DialogDescription>
           </DialogHeader>
 
-          <div className="space-y-4 py-6">
-            <div className="flex items-start gap-3">
-              <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center">
-                <CheckCircleIcon className="w-5 h-5 text-orange-400" />
+          <div className="space-y-6 py-6">
+            {/* Pricing Highlight */}
+            <div className="p-6 bg-gradient-to-br from-orange-950/30 to-amber-950/20 border border-orange-500/30 rounded-xl">
+              <div className="flex items-baseline gap-2 mb-3">
+                <span className="text-3xl font-bold text-white">$499</span>
+                <span className="text-slate-400">/month per partner org</span>
               </div>
-              <div>
-                <p className="text-sm font-semibold text-white mb-1">
-                  Access to Brand AEs
-                </p>
-                <p className="text-xs text-slate-400">
-                  Get inbound requests from Brand AEs who need your expertise
-                </p>
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 text-sm text-slate-300">
+                  <CheckCircleIcon className="w-4 h-4 text-orange-400" />
+                  <span>Unlimited Brand AE connections</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm text-slate-300">
+                  <CheckCircleIcon className="w-4 h-4 text-orange-400" />
+                  <span>Multi-brand coordination</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm text-slate-300">
+                  <CheckCircleIcon className="w-4 h-4 text-orange-400" />
+                  <span>Trust verification & memory</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm text-slate-300">
+                  <CheckCircleIcon className="w-4 h-4 text-orange-400" />
+                  <span>SOC 2 Type II security</span>
+                </div>
               </div>
             </div>
 
-            <div className="flex items-start gap-3">
-              <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center">
+            {/* What Happens Next */}
+            <div className="space-y-3">
+              <h4 className="text-sm font-semibold text-white">What happens next:</h4>
+              <div className="space-y-2">
+                <div className="flex items-start gap-3">
+                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-orange-500/20 border border-orange-500/30 flex items-center justify-center text-xs font-semibold text-orange-400">
+                    1
+                  </div>
+                  <p className="text-sm text-slate-300 pt-0.5">
+                    Create your partner account (no credit card required)
+                  </p>
+                </div>
+                <div className="flex items-start gap-3">
+                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-orange-500/20 border border-orange-500/30 flex items-center justify-center text-xs font-semibold text-orange-400">
+                    2
+                  </div>
+                  <p className="text-sm text-slate-300 pt-0.5">
+                    Connect your first Brand AE relationships
+                  </p>
+                </div>
+                <div className="flex items-start gap-3">
+                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-orange-500/20 border border-orange-500/30 flex items-center justify-center text-xs font-semibold text-orange-400">
+                    3
+                  </div>
+                  <p className="text-sm text-slate-300 pt-0.5">
+                    Start receiving inbound opportunities
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Trust Badge */}
+            <div className="p-4 bg-slate-900/50 border border-slate-800 rounded-lg">
+              <div className="flex items-center gap-3">
                 <ShieldCheckIcon className="w-5 h-5 text-orange-400" />
-              </div>
-              <div>
-                <p className="text-sm font-semibold text-white mb-1">
-                  Trust & Ownership
-                </p>
                 <p className="text-xs text-slate-400">
-                  Clear account ownership with verified trust signals
+                  30-day pilot • Cancel anytime • Enterprise security (SOC 2 Type II)
                 </p>
               </div>
             </div>
-
-            <div className="flex items-start gap-3">
-              <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center">
-                <ZapIcon className="w-5 h-5 text-orange-400" />
-              </div>
-              <div>
-                <p className="text-sm font-semibold text-white mb-1">
-                  Coordinated Execution
-                </p>
-                <p className="text-xs text-slate-400">
-                  Multi-brand leverage without channel conflict
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="p-4 bg-slate-900/50 border border-slate-800 rounded-lg">
-            <p className="text-xs text-slate-400">
-              This will create a real partner workspace where you can manage accounts,
-              coordinate with Brand AEs, and track your multi-brand opportunities.
-            </p>
           </div>
 
           <DialogFooter className="gap-3 sm:gap-3">
@@ -273,10 +315,10 @@ export function HyvaraDemoPartner() {
               Return to Demo
             </Button>
             <Button
-              onClick={() => window.open('https://hyvara.com/signup', '_blank')}
-              className="flex-1 sm:flex-initial bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 hover:from-orange-600 hover:via-amber-600 hover:to-orange-700 shadow-sm shadow-orange-500/20"
+              onClick={() => window.open('https://hyvara.com/signup?role=partner', '_blank')}
+              className="flex-1 sm:flex-initial bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 hover:from-orange-600 hover:via-amber-600 hover:to-orange-700 shadow-lg shadow-orange-500/30"
             >
-              Create Account
+              Start 30-day pilot
             </Button>
           </DialogFooter>
         </DialogContent>
