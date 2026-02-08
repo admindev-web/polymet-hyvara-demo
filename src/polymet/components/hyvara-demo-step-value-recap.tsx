@@ -4,15 +4,41 @@ import { Card } from "@/components/ui/card";
 import { Link } from "react-router-dom";
 
 export interface HyvaraDemoStepValueRecapProps {
+  role?: "brand" | "partner";
   onStartTrial?: () => void;
   onViewPricing?: () => void;
 }
 
 export function HyvaraDemoStepValueRecap({
+  role = "brand",
   onStartTrial,
   onViewPricing,
 }: HyvaraDemoStepValueRecapProps) {
-  const valueCards = [
+  const brandValueCards = [
+    {
+      icon: ShieldCheckIcon,
+      title: "See who's trusted (with proof)",
+      description:
+        "Trust scores backed by verified signals. No more guessing which partner can deliver.",
+      gradient: "from-orange-500/20 to-orange-600/10",
+    },
+    {
+      icon: CheckCircleIcon,
+      title: "Pick the right partner for this deal",
+      description:
+        "Clear explanations of partner fit. Make confident selections based on verified capabilities.",
+      gradient: "from-blue-500/20 to-blue-600/10",
+    },
+    {
+      icon: TrendingUpIcon,
+      title: "Activate faster with verified readiness",
+      description:
+        "Partners with proven track records. Reduce risk and accelerate deal execution.",
+      gradient: "from-green-500/20 to-green-600/10",
+    },
+  ];
+
+  const partnerValueCards = [
     {
       icon: CheckCircleIcon,
       title: "Know who owns the account",
@@ -36,15 +62,19 @@ export function HyvaraDemoStepValueRecap({
     },
   ];
 
+  const valueCards = role === "brand" ? brandValueCards : partnerValueCards;
+
   return (
     <div className="w-full max-w-5xl mx-auto space-y-12">
       {/* Header */}
       <div className="text-center space-y-4">
         <h2 className="text-4xl font-bold text-white">
-          Your Partner AE Advantage
+          {role === "brand" ? "Your Brand Advantage" : "Your Partner AE Advantage"}
         </h2>
         <p className="text-xl text-slate-400">
-          Stop guessing. Start earning trust.
+          {role === "brand"
+            ? "Choose partners with confidence. Reduce risk. Accelerate delivery."
+            : "Stop guessing. Start earning trust."}
         </p>
       </div>
 

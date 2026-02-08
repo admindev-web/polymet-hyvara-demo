@@ -45,10 +45,93 @@ export const demoSteps: DemoStep[] = [
   },
   {
     id: 7,
-    title: "The Partner Advantage",
-    subtitle: "Partner AE value & ROI",
+    title: "The Portfolio",
+    subtitle: "Unified view of all opportunities",
   },
   { id: 8, title: "The Recap", subtitle: "Value summary & next steps" },
+];
+
+export const brandDemoSteps: DemoStep[] = [
+  {
+    id: 0,
+    title: "The Problem",
+    subtitle: "Too many partners, no trust signal",
+  },
+  {
+    id: 1,
+    title: "The Ownership",
+    subtitle: "Identity revealed, action unlocked",
+  },
+  {
+    id: 2,
+    title: "The Foundation",
+    subtitle: "Data ingestion & neural network",
+  },
+  {
+    id: 3,
+    title: "The Trust Moment",
+    subtitle: "Narrowed by trust, not just overlap",
+  },
+  {
+    id: 4,
+    title: "The Decision",
+    subtitle: "Clear explanations, confident choice",
+  },
+  {
+    id: 5,
+    title: "The Connection",
+    subtitle: "Secure communication, clear ownership",
+  },
+  {
+    id: 6,
+    title: "The Memory",
+    subtitle: "Context preserved, relationships maintained",
+  },
+  {
+    id: 7,
+    title: "The Portfolio",
+    subtitle: "Unified view of all opportunities",
+  },
+  { id: 8, title: "The Recap", subtitle: "Value summary & next steps" },
+];
+
+export const partnerDemoSteps: DemoStep[] = [
+  {
+    id: 0,
+    title: "The Problem",
+    subtitle: "Too many partners, no trust signal",
+  },
+  {
+    id: 1,
+    title: "The Ownership",
+    subtitle: "Identity revealed, action unlocked",
+  },
+  {
+    id: 2,
+    title: "The Foundation",
+    subtitle: "Data ingestion & neural network",
+  },
+  {
+    id: 3,
+    title: "The Trust Moment",
+    subtitle: "Narrowed by trust, not just overlap",
+  },
+  {
+    id: 4,
+    title: "The Decision",
+    subtitle: "Clear explanations, confident choice",
+  },
+  {
+    id: 5,
+    title: "The Connection",
+    subtitle: "Secure communication, clear ownership",
+  },
+  {
+    id: 6,
+    title: "The Portfolio",
+    subtitle: "Unified view of all opportunities",
+  },
+  { id: 7, title: "The Recap", subtitle: "Value summary & next steps" },
 ];
 
 interface HyvaraDemoStepperProps {

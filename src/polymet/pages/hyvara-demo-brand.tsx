@@ -22,7 +22,7 @@ import {
 } from "lucide-react";
 import {
   HyvaraDemoStepper,
-  demoSteps,
+  brandDemoSteps,
 } from "@/polymet/components/hyvara-demo-stepper";
 import { HyvaraDemoStepIngestion } from "@/polymet/components/hyvara-demo-step-ingestion";
 import { HyvaraDemoStepProblem } from "@/polymet/components/hyvara-demo-step-problem";
@@ -57,14 +57,14 @@ export function HyvaraDemoBrand() {
       case 7:
         return <HyvaraDemoStepPortfolio />;
       case 8:
-        return <HyvaraDemoStepValueRecap />;
+        return <HyvaraDemoStepValueRecap role="brand" />;
       default:
         return null;
     }
   };
 
   const handleNext = () => {
-    if (currentStep < demoSteps.length - 1) {
+    if (currentStep < brandDemoSteps.length - 1) {
       setCurrentStep(currentStep + 1);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -125,6 +125,7 @@ export function HyvaraDemoBrand() {
           <HyvaraDemoStepper
             currentStep={currentStep}
             onStepClick={handleStepClick}
+            steps={brandDemoSteps}
           />
         </div>
 
@@ -144,10 +145,10 @@ export function HyvaraDemoBrand() {
           </Button>
 
           <div className="text-sm text-muted-foreground">
-            Step {currentStep + 1} of {demoSteps.length}
+            Step {currentStep + 1} of {brandDemoSteps.length}
           </div>
 
-          {currentStep < demoSteps.length - 1 ? (
+          {currentStep < brandDemoSteps.length - 1 ? (
             <Button
               onClick={handleNext}
               className="bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 hover:from-orange-600 hover:via-amber-600 hover:to-orange-700 shadow-sm shadow-orange-500/20"
@@ -172,7 +173,7 @@ export function HyvaraDemoBrand() {
         <DialogContent className="sm:max-w-[540px] bg-slate-950 border-slate-800">
           <DialogHeader>
             <DialogTitle className="text-2xl font-bold text-white">
-              Ready to activate your Partner Advantage?
+              Ready to activate your Brand Advantage?
             </DialogTitle>
             <DialogDescription className="text-slate-400 text-base mt-3">
               Continuing requires login or signup to create your real workspace.

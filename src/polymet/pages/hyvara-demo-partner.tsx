@@ -22,8 +22,7 @@ import {
 } from "lucide-react";
 import {
   HyvaraDemoStepper,
-  demoSteps,
-  type DemoStep,
+  partnerDemoSteps,
 } from "@/polymet/components/hyvara-demo-stepper";
 import { HyvaraDemoStepIngestion } from "@/polymet/components/hyvara-demo-step-ingestion";
 import { HyvaraDemoStepProblemPartner } from "@/polymet/components/hyvara-demo-step-problem-partner";
@@ -35,10 +34,6 @@ import { HyvaraDemoStepPortfolio } from "@/polymet/components/hyvara-demo-step-p
 
 // Polymet usage anchor - ensures static analysis detects component usage
 const _polymetUsageAnchor = HyvaraDemoStepConnectionPartner;
-
-// Partner-specific steps (excluding Memory at position 6 and Recap at position 8)
-// Partner flow ends at "The Partner Advantage" (step 7)
-const partnerDemoSteps: DemoStep[] = demoSteps.filter((step) => step.id !== 6 && step.id !== 8);
 
 export function HyvaraDemoPartner() {
   const [currentStep, setCurrentStep] = useState(0);
