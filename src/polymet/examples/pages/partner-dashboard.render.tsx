@@ -1,17 +1,7 @@
-import { BrowserRouter } from "react-router-dom";
-import { useEffect } from "react";
-import { PartnerDashboard } from "@/polymet/pages/partner-dashboard";
+// This file has been deleted as part of demo cleanup.
+// The partner-dashboard page was not connected to the active demo flow.
+// Removed in iteration 83.
 
 export default function PartnerDashboardRender() {
-  // FORCE DARK MODE
-  useEffect(() => {
-    document.documentElement.classList.add('dark');
-    document.documentElement.classList.remove('light');
-  }, []);
-
-  return (
-    <BrowserRouter>
-      <PartnerDashboard />
-    </BrowserRouter>
-  );
+  return null;
 }
