@@ -6,14 +6,14 @@ import { Link } from "react-router-dom";
 
 export interface HyvaraDemoStepValueRecapProps {
   role?: "brand" | "partner";
-  onStartTrial?: () => void;
-  onViewPricing?: () => void;
+  onActivate?: () => void;
+  onShareWithLeadership?: () => void;
 }
 
 export function HyvaraDemoStepValueRecap({
   role = "brand",
-  onStartTrial,
-  onViewPricing,
+  onActivate,
+  onShareWithLeadership,
 }: HyvaraDemoStepValueRecapProps) {
   const brandValueCards = [
     {
@@ -186,28 +186,14 @@ export function HyvaraDemoStepValueRecap({
         <Button
           size="lg"
           className="relative bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 hover:from-orange-600 hover:via-amber-600 hover:to-orange-700 text-white px-8 py-6 text-lg font-semibold rounded-lg shadow-lg shadow-orange-500/20 overflow-hidden group"
-          onClick={onStartTrial}
-          asChild={!onStartTrial}
+          onClick={onActivate}
         >
-          {onStartTrial ? (
-            <>
-              {/* Pulse animation */}
-              <span className="absolute inset-0 rounded-lg bg-orange-500 animate-ping opacity-20" />
-              <span className="relative z-10 flex items-center gap-2">
-                {role === "brand" ? "Activate trusted partner selection" : "Start your 30-day access"}
-                <ArrowRightIcon className="w-5 h-5" />
-              </span>
-            </>
-          ) : (
-            <Link to="/plan-selection" className="flex items-center gap-2">
-              {/* Pulse animation */}
-              <span className="absolute inset-0 rounded-lg bg-orange-500 animate-ping opacity-20" />
-              <span className="relative z-10 flex items-center gap-2">
-                {role === "brand" ? "Activate trusted partner selection" : "Start your 30-day access"}
-                <ArrowRightIcon className="w-5 h-5" />
-              </span>
-            </Link>
-          )}
+          {/* Pulse animation */}
+          <span className="absolute inset-0 rounded-lg bg-orange-500 animate-ping opacity-20" />
+          <span className="relative z-10 flex items-center gap-2">
+            {role === "brand" ? "Activate trusted partner selection" : "Start your 30-day access"}
+            <ArrowRightIcon className="w-5 h-5" />
+          </span>
         </Button>
 
         {/* Secondary CTA */}
@@ -215,20 +201,12 @@ export function HyvaraDemoStepValueRecap({
           size="lg"
           variant="outline"
           className="border-slate-700 text-slate-300 hover:bg-slate-800 hover:text-white hover:border-slate-600 px-8 py-6 text-lg font-semibold rounded-lg"
-          onClick={onViewPricing}
-          asChild={!onViewPricing}
+          onClick={onShareWithLeadership}
         >
-          {onViewPricing ? (
-            <span className="flex items-center gap-2">
-              <ShareIcon className="w-5 h-5" />
-              {role === "brand" ? "Share with leadership" : "View pricing"}
-            </span>
-          ) : (
-            <Link to="/plan-selection" className="flex items-center gap-2">
-              <ShareIcon className="w-5 h-5" />
-              {role === "brand" ? "Share with leadership" : "View pricing"}
-            </Link>
-          )}
+          <span className="flex items-center gap-2">
+            <ShareIcon className="w-5 h-5" />
+            {role === "brand" ? "Share with leadership" : "View pricing"}
+          </span>
         </Button>
       </div>
 

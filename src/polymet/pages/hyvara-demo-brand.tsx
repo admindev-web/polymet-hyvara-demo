@@ -19,6 +19,8 @@ import {
   CheckCircleIcon,
   ShieldCheckIcon,
   ZapIcon,
+  CreditCardIcon,
+  UsersIcon,
 } from "lucide-react";
 import {
   HyvaraDemoStepper,
@@ -57,7 +59,13 @@ export function HyvaraDemoBrand() {
       case 7:
         return <HyvaraDemoStepPortfolio />;
       case 8:
-        return <HyvaraDemoStepValueRecap role="brand" />;
+        return (
+          <HyvaraDemoStepValueRecap
+            role="brand"
+            onActivate={() => setShowActivationModal(true)}
+            onShareWithLeadership={() => setShowActivationModal(true)}
+          />
+        );
       default:
         return null;
     }
@@ -168,66 +176,112 @@ export function HyvaraDemoBrand() {
         </div>
       </div>
 
-      {/* Activation Modal */}
+      {/* Pricing & Activation Modal */}
       <Dialog open={showActivationModal} onOpenChange={setShowActivationModal}>
-        <DialogContent className="sm:max-w-[540px] bg-slate-950 border-slate-800">
+        <DialogContent className="sm:max-w-[600px] bg-slate-950 border-slate-800">
           <DialogHeader>
             <DialogTitle className="text-2xl font-bold text-white">
-              Ready to activate your Brand Advantage?
+              Activate trusted partner selection
             </DialogTitle>
             <DialogDescription className="text-slate-400 text-base mt-3">
-              Continuing requires login or signup to create your real workspace.
+              Choose your plan and create your account to start controlling partner risk.
             </DialogDescription>
           </DialogHeader>
 
           <div className="space-y-4 py-6">
-            <div className="flex items-start gap-3">
-              <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center">
-                <CheckCircleIcon className="w-5 h-5 text-orange-400" />
+            {/* Pricing Overview */}
+            <div className="grid grid-cols-2 gap-4">
+              <div className="p-4 bg-slate-900/50 border border-slate-800 rounded-lg space-y-3">
+                <div className="flex items-center justify-between">
+                  <h4 className="text-sm font-semibold text-white">Starter</h4>
+                  <Badge className="bg-slate-800 text-slate-300 border-slate-700">
+                    Individual
+                  </Badge>
+                </div>
+                <div className="space-y-1">
+                  <p className="text-2xl font-bold text-white">$99</p>
+                  <p className="text-xs text-slate-400">per user/month</p>
+                </div>
+                <ul className="space-y-2 text-xs text-slate-400">
+                  <li className="flex items-start gap-2">
+                    <CheckCircleIcon className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" />
+                    <span>Verified trust signals</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircleIcon className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" />
+                    <span>Partner selection layer</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircleIcon className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" />
+                    <span>Basic coordination</span>
+                  </li>
+                </ul>
               </div>
-              <div>
-                <p className="text-sm font-semibold text-white mb-1">
-                  Access to Trusted Partners
-                </p>
-                <p className="text-xs text-slate-400">
-                  Find and engage with verified partners who can help close deals
-                </p>
+
+              <div className="p-4 bg-gradient-to-br from-orange-500/10 to-amber-500/5 border border-orange-500/30 rounded-lg space-y-3 relative">
+                <Badge className="absolute -top-2 -right-2 bg-gradient-to-r from-orange-500 to-amber-500 text-white border-0">
+                  Recommended
+                </Badge>
+                <div className="flex items-center justify-between">
+                  <h4 className="text-sm font-semibold text-white">Enterprise</h4>
+                  <Badge className="bg-orange-500/20 text-orange-300 border-orange-500/30">
+                    Team
+                  </Badge>
+                </div>
+                <div className="space-y-1">
+                  <p className="text-2xl font-bold text-white">Custom</p>
+                  <p className="text-xs text-slate-400">volume pricing</p>
+                </div>
+                <ul className="space-y-2 text-xs text-slate-300">
+                  <li className="flex items-start gap-2">
+                    <CheckCircleIcon className="w-4 h-4 text-orange-400 flex-shrink-0 mt-0.5" />
+                    <span>Everything in Starter</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircleIcon className="w-4 h-4 text-orange-400 flex-shrink-0 mt-0.5" />
+                    <span>Institutional memory</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircleIcon className="w-4 h-4 text-orange-400 flex-shrink-0 mt-0.5" />
+                    <span>Team collaboration</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircleIcon className="w-4 h-4 text-orange-400 flex-shrink-0 mt-0.5" />
+                    <span>Advanced analytics</span>
+                  </li>
+                </ul>
               </div>
             </div>
 
-            <div className="flex items-start gap-3">
-              <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center">
-                <ShieldCheckIcon className="w-5 h-5 text-orange-400" />
-              </div>
-              <div>
-                <p className="text-sm font-semibold text-white mb-1">
-                  Trust & Transparency
-                </p>
-                <p className="text-xs text-slate-400">
-                  See verified trust signals and partner capabilities
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-3">
-              <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center">
-                <ZapIcon className="w-5 h-5 text-orange-400" />
-              </div>
-              <div>
-                <p className="text-sm font-semibold text-white mb-1">
-                  Coordinated Execution
-                </p>
-                <p className="text-xs text-slate-400">
-                  Work seamlessly with partners to accelerate deals
-                </p>
+            {/* What happens next */}
+            <div className="space-y-3 pt-2">
+              <h4 className="text-sm font-semibold text-white">What happens next:</h4>
+              <div className="space-y-2">
+                <div className="flex items-start gap-3">
+                  <div className="flex-shrink-0 w-8 h-8 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center">
+                    <CreditCardIcon className="w-4 h-4 text-orange-400" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium text-white">View full pricing details</p>
+                    <p className="text-xs text-slate-400">Compare plans and select what fits your team</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <div className="flex-shrink-0 w-8 h-8 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center">
+                    <UsersIcon className="w-4 h-4 text-orange-400" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium text-white">Create your account</p>
+                    <p className="text-xs text-slate-400">30-day pilot program with no credit card required</p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
 
           <div className="p-4 bg-slate-900/50 border border-slate-800 rounded-lg">
             <p className="text-xs text-slate-400">
-              This will create a real workspace where you can manage accounts,
-              coordinate with partners, and track your opportunities.
+              <strong className="text-slate-300">Enterprise security:</strong> SOC 2 Type II compliant • SSO available • Dedicated support
             </p>
           </div>
 
@@ -240,10 +294,11 @@ export function HyvaraDemoBrand() {
               Return to Demo
             </Button>
             <Button
-              onClick={() => window.open('https://hyvara.com/signup', '_blank')}
+              onClick={() => window.open('https://hyvara.com/pricing', '_blank')}
               className="flex-1 sm:flex-initial bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 hover:from-orange-600 hover:via-amber-600 hover:to-orange-700 shadow-sm shadow-orange-500/20"
             >
-              Create Account
+              View Pricing & Sign Up
+              <ArrowRightIcon className="w-4 h-4 ml-2" />
             </Button>
           </DialogFooter>
         </DialogContent>
