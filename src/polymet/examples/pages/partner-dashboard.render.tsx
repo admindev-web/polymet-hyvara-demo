@@ -1,7 +1,10 @@
-// This file has been deleted as part of demo cleanup.
-// The partner-dashboard page was not connected to the active demo flow.
-// Removed in iteration 83.
+import { BrowserRouter } from "react-router-dom";
+import { PartnerDashboard } from "@/polymet/pages/partner-dashboard";
 
 export default function PartnerDashboardRender() {
-  return null;
+  return (
+    <BrowserRouter>
+      <PartnerDashboard />
+    </BrowserRouter>
+  );
 }
