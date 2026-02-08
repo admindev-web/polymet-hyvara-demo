@@ -19,16 +19,15 @@ export function HyvaraDemoEntry() {
         <div className="max-w-7xl mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <Link to="/login">
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="text-muted-foreground hover:text-foreground hover:bg-popover"
-                >
-                  <XIcon className="w-4 h-4 mr-2" />
-                  Exit Demo
-                </Button>
-              </Link>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => window.location.href = 'https://hyvara.com'}
+                className="text-muted-foreground hover:text-foreground hover:bg-popover"
+              >
+                <XIcon className="w-4 h-4 mr-2" />
+                Exit Demo
+              </Button>
               <div className="h-6 w-px bg-border" />
               <Badge className="bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 text-white border-0 shadow-sm shadow-orange-500/20">
                 <PlayIcon className="w-3 h-3 mr-1" />

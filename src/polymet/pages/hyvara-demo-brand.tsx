@@ -238,13 +238,12 @@ export function HyvaraDemoBrand() {
             >
               Return to Demo
             </Button>
-            <Link to="/login" className="flex-1 sm:flex-initial">
-              <Button
-                className="w-full bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 hover:from-orange-600 hover:via-amber-600 hover:to-orange-700 shadow-sm shadow-orange-500/20"
-              >
-                Continue to Login / Signup
-              </Button>
-            </Link>
+            <Button
+              onClick={() => window.open('https://hyvara.com/signup', '_blank')}
+              className="flex-1 sm:flex-initial bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 hover:from-orange-600 hover:via-amber-600 hover:to-orange-700 shadow-sm shadow-orange-500/20"
+            >
+              Create Account
+            </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

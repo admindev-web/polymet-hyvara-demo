@@ -124,22 +124,11 @@ export function HyvaraDemoPartner() {
                 Read-only experience • Sample data
               </span>
             </div>
-            <div className="flex items-center gap-3">
-              <Link to="/partner/dashboard">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="border-orange-500/30 text-orange-400 hover:bg-orange-500/10 hover:border-orange-500/50"
-                >
-                  View Dashboard
-                </Button>
-              </Link>
-              <div className="flex items-center gap-2 px-3 py-1.5 bg-popover border border-border rounded-lg">
-                <UsersIcon className="w-4 h-4 text-orange-400" />
-                <span className="text-sm font-medium text-foreground">
-                  Partner Account Executive
-                </span>
-              </div>
+            <div className="flex items-center gap-2 px-3 py-1.5 bg-popover border border-border rounded-lg">
+              <UsersIcon className="w-4 h-4 text-orange-400" />
+              <span className="text-sm font-medium text-foreground">
+                Partner Account Executive
+              </span>
             </div>
           </div>
         </div>
@@ -288,13 +277,12 @@ export function HyvaraDemoPartner() {
             >
               Return to Demo
             </Button>
-            <Link to="/login" className="flex-1 sm:flex-initial">
-              <Button
-                className="w-full bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 hover:from-orange-600 hover:via-amber-600 hover:to-orange-700 shadow-sm shadow-orange-500/20"
-              >
-                Continue to Login / Signup
-              </Button>
-            </Link>
+            <Button
+              onClick={() => window.open('https://hyvara.com/signup', '_blank')}
+              className="flex-1 sm:flex-initial bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 hover:from-orange-600 hover:via-amber-600 hover:to-orange-700 shadow-sm shadow-orange-500/20"
+            >
+              Create Account
+            </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
