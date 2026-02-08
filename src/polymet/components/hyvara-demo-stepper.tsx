@@ -10,128 +10,140 @@ export interface DemoStep {
 export const demoSteps: DemoStep[] = [
   {
     id: 0,
-    title: "The Problem",
-    subtitle: "Too many partners, no trust signal",
+    title: "Problem",
+    subtitle: "Partner overload without trust signals",
   },
   {
     id: 1,
-    title: "The Ownership",
+    title: "Ownership",
     subtitle: "Identity revealed, action unlocked",
   },
   {
     id: 2,
-    title: "The Foundation",
-    subtitle: "Data ingestion & neural network",
+    title: "Foundation",
+    subtitle: "Data ingestion and neural network",
   },
   {
     id: 3,
-    title: "The Trust Moment",
-    subtitle: "Narrowed by trust, not just overlap",
+    title: "Trust Moment",
+    subtitle: "Filtered by trust, not just overlap",
   },
   {
     id: 4,
-    title: "The Decision",
+    title: "Decision",
     subtitle: "Clear explanations, confident choice",
   },
   {
     id: 5,
-    title: "The Connection",
-    subtitle: "Secure communication, clear ownership",
+    title: "Connection",
+    subtitle: "Secure communication and ownership",
   },
   {
     id: 6,
-    title: "The Memory",
-    subtitle: "Context preserved, relationships maintained",
+    title: "Memory",
+    subtitle: "Context preserved, relationships intact",
   },
   {
     id: 7,
-    title: "The Portfolio",
+    title: "Portfolio",
     subtitle: "Unified view of all opportunities",
   },
-  { id: 8, title: "The Recap", subtitle: "Value summary & next steps" },
+  {
+    id: 8,
+    title: "Recap",
+    subtitle: "Value summary and next steps",
+  },
 ];
 
 export const brandDemoSteps: DemoStep[] = [
   {
     id: 0,
-    title: "The Problem",
-    subtitle: "Too many partners, no trust signal",
+    title: "Problem",
+    subtitle: "Partner overload without trust signals",
   },
   {
     id: 1,
-    title: "The Ownership",
+    title: "Ownership",
     subtitle: "Identity revealed, action unlocked",
   },
   {
     id: 2,
-    title: "The Foundation",
-    subtitle: "Data ingestion & neural network",
+    title: "Foundation",
+    subtitle: "Data ingestion and neural network",
   },
   {
     id: 3,
-    title: "The Trust Moment",
-    subtitle: "Narrowed by trust, not just overlap",
+    title: "Trust Moment",
+    subtitle: "Filtered by trust, not just overlap",
   },
   {
     id: 4,
-    title: "The Decision",
+    title: "Decision",
     subtitle: "Clear explanations, confident choice",
   },
   {
     id: 5,
-    title: "The Connection",
-    subtitle: "Secure communication, clear ownership",
+    title: "Connection",
+    subtitle: "Secure communication and ownership",
   },
   {
     id: 6,
-    title: "The Memory",
-    subtitle: "Context preserved, relationships maintained",
+    title: "Memory",
+    subtitle: "Context preserved, relationships intact",
   },
   {
     id: 7,
-    title: "The Portfolio",
+    title: "Portfolio",
     subtitle: "Unified view of all opportunities",
   },
-  { id: 8, title: "The Recap", subtitle: "Value summary & next steps" },
+  {
+    id: 8,
+    title: "Recap",
+    subtitle: "Value summary and next steps",
+  },
 ];
 
 export const partnerDemoSteps: DemoStep[] = [
   {
     id: 0,
-    title: "The Problem",
-    subtitle: "Too many partners, no trust signal",
+    title: "Problem",
+    subtitle: "Partner overload without trust signals",
   },
   {
     id: 1,
-    title: "The Ownership",
+    title: "Ownership",
     subtitle: "Identity revealed, action unlocked",
   },
   {
     id: 2,
-    title: "The Foundation",
-    subtitle: "Data ingestion & neural network",
+    title: "Foundation",
+    subtitle: "Data ingestion and neural network",
   },
   {
     id: 3,
-    title: "The Trust Moment",
-    subtitle: "Narrowed by trust, not just overlap",
+    title: "Trust Moment",
+    subtitle: "Filtered by trust, not just overlap",
   },
   {
     id: 4,
-    title: "The Decision",
+    title: "Decision",
     subtitle: "Clear explanations, confident choice",
   },
   {
     id: 5,
-    title: "The Connection",
-    subtitle: "Secure communication, clear ownership",
+    title: "Connection",
+    subtitle: "Secure communication and ownership",
   },
   {
     id: 6,
-    title: "The Portfolio",
+    title: "Portfolio",
     subtitle: "Unified view of all opportunities",
   },
-  { id: 7, title: "The Recap", subtitle: "Value summary & next steps" },
+  {
+    id: 7,
+    title: "Recap",
+    subtitle: "Value summary and next steps",
+  },
 ];
 
 interface HyvaraDemoStepperProps {
@@ -188,7 +200,7 @@ export function HyvaraDemoStepper({
               <div className="text-center">
                 <div
                   className={cn(
-                    "text-base font-semibold",
+                    "text-sm font-semibold whitespace-nowrap",
                     step.id === currentStep
                       ? "text-orange-400"
                       : step.id < currentStep
@@ -200,7 +212,7 @@ export function HyvaraDemoStepper({
                 </div>
                 <div
                   className={cn(
-                    "text-xs max-w-[140px]",
+                    "text-xs max-w-[140px] mt-1 leading-tight",
                     step.id === currentStep
                       ? "text-slate-400"
                       : "text-slate-600"
