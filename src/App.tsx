@@ -1,13 +1,12 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { useEffect } from "react";
+import HyvaraDemoPrototype from "@/polymet/prototypes/hyvara-demo-prototype";
 
-function App() {
-  return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<div>Hello World</div>} />
-      </Routes>
-    </BrowserRouter>
-  );
+export default function HyvaraDemoPrototypeRender() {
+  // FORCE DARK MODE - Add 'dark' class to <html> element
+  useEffect(() => {
+    document.documentElement.classList.add('dark');
+    document.documentElement.classList.remove('light');
+  }, []);
+
+  return <HyvaraDemoPrototype />;
 }
-
-export default App;
