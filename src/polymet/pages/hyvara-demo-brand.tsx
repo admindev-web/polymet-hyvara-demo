@@ -27,7 +27,7 @@ import {
 import { HyvaraDemoStepIngestion } from "@/polymet/components/hyvara-demo-step-ingestion";
 import { HyvaraDemoStepProblem } from "@/polymet/components/hyvara-demo-step-problem";
 import { HyvaraDemoStepOwnership } from "@/polymet/components/hyvara-demo-step-ownership-copied";
-import { HyvaraDemoStepTrust } from "@/polymet/components/hyvara-demo-step-trust";
+import { HyvaraDemoStepTrust } from "@/polymet/components/hyvara-demo-step-trust-copied";
 import { HyvaraDemoStepDecision } from "@/polymet/components/hyvara-demo-step-decision";
 import { HyvaraDemoStepConnection } from "@/polymet/components/hyvara-demo-step-connection";
 import { HyvaraDemoStepMemory } from "@/polymet/components/hyvara-demo-step-memory";
@@ -47,7 +47,7 @@ export function HyvaraDemoBrand() {
       case 2:
         return <HyvaraDemoStepIngestion />;
       case 3:
-        return <HyvaraDemoStepTrust role="brand" />;
+        return <HyvaraDemoStepTrust />;
       case 4:
         return <HyvaraDemoStepDecision />;
       case 5:
