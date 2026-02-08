@@ -30,7 +30,7 @@ import { HyvaraDemoStepOwnership } from "@/polymet/components/hyvara-demo-step-o
 import { HyvaraDemoStepTrust } from "@/polymet/components/hyvara-demo-step-trust-copied";
 import { HyvaraDemoStepDecision } from "@/polymet/components/hyvara-demo-step-decision";
 import { HyvaraDemoStepConnection } from "@/polymet/components/hyvara-demo-step-connection";
-import { HyvaraDemoStepMemory } from "@/polymet/components/hyvara-demo-step-memory";
+import { HyvaraDemoStepMemory } from "@/polymet/components/hyvara-demo-step-memory-copied";
 import { HyvaraDemoStepPortfolio } from "@/polymet/components/hyvara-demo-step-portfolio";
 import { HyvaraDemoStepValueRecap } from "@/polymet/components/hyvara-demo-step-value-recap";
 
