@@ -31,7 +31,7 @@ import { HyvaraDemoStepTrust } from "@/polymet/components/hyvara-demo-step-trust
 import { HyvaraDemoStepDecision } from "@/polymet/components/hyvara-demo-step-decision";
 import { HyvaraDemoStepConnection } from "@/polymet/components/hyvara-demo-step-connection";
 import { HyvaraDemoStepMemory } from "@/polymet/components/hyvara-demo-step-memory-copied";
-import { HyvaraDemoStepPortfolio } from "@/polymet/components/hyvara-demo-step-portfolio";
+import { HyvaraDemoStepPortfolio } from "@/polymet/components/hyvara-demo-step-portfolio-copied";
 import { HyvaraDemoStepValueRecap } from "@/polymet/components/hyvara-demo-step-value-recap";
 
 export function HyvaraDemoBrand() {
